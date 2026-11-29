@@ -5008,8 +5008,8 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
   function snap(){return JSON.stringify({items:D.items,arrows:D.arrows});}
   function pushU(){undo.push(snap());if(undo.length>60)undo.shift();}
   var ROT=0;
-  function VB(mode){return mode==='half'?[19.4,-1.6,21.9,23.2]:[-1.6,-1.6,43.2,23.2];}
-  function VBR(mode){return mode==='half'?[-1.6,-41.3,23.2,21.9]:VB(mode);}
+  function VB(mode){return mode==='half'?[23.4,-1.6,17.9,23.2]:[-1.6,-1.6,43.2,23.2];}
+  function VBR(mode){return mode==='half'?[-1.6,-41.3,23.2,17.9]:VB(mode);}
   /* ----- terrain ----- */
   function court(g,mode){
     var vb=VB(mode);
@@ -5019,7 +5019,8 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       for(var gy=Math.ceil(vb[1]/5)*5;gy<vb[1]+vb[3];gy+=5)E('line',{x1:vb[0],y1:gy,x2:vb[0]+vb[2],y2:gy,stroke:'#b8c4d2','stroke-width':.08},g);
       return;
     }
-    E('rect',{x:0,y:0,width:40,height:20,fill:'#0a68fe'},g);
+    var X0=mode==='half'?25:0;
+    E('rect',{x:X0,y:0,width:40-X0,height:20,fill:'#0a68fe'},g);
     [1,-1].forEach(function(sg){
       function mx(p){return sg>0?p:[40-p[0],p[1]];}
       function poly(r,fill,dash){var pts=goalPts(r,40).map(function(q){var m=mx(q);return m[0]+','+m[1];}).join(' ');var el=E('polygon',{points:pts,fill:fill||'none',stroke:'#fff','stroke-width':.14},g);if(dash)el.setAttribute('stroke-dasharray','.5 .4');}
@@ -5028,8 +5029,8 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       a=mx([36,9.8]);b=mx([36,10.2]);E('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#fff','stroke-width':.14},g);
       E('rect',{x:sg>0?40:-.9,y:8.5,width:.9,height:3,fill:'none',stroke:'#e9eef5','stroke-width':.18},g);
     });
-    E('rect',{x:0,y:0,width:40,height:20,fill:'none',stroke:'#fff','stroke-width':.14},g);
-    E('line',{x1:20,y1:0,x2:20,y2:20,stroke:'#fff','stroke-width':.14},g);
+    E('rect',{x:X0,y:0,width:40-X0,height:20,fill:'none',stroke:'#fff','stroke-width':.14},g);
+    E('line',{x1:X0||20,y1:0,x2:X0||20,y2:20,stroke:'#fff','stroke-width':.14},g);
   }
   /* ----- éléments ----- */
   function drawItem(it,p,selected){
