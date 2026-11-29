@@ -950,11 +950,13 @@ body.phone .ivt{min-width:480px}
 body.phone .sgrid{grid-template-columns:1fr 1fr}
 body.phone .sxb{grid-template-columns:1fr}
 body.phone .sxf{grid-template-columns:1fr}
-/* fonds bleus de la charte (motif griffes) à la place du noir */
-.xwrapc,#sessRun,#tBil,#pdfView,#pmaPage .pbot,#fsVidCtl,body.vwork #vwHost #fsVidWrap,.htile,.fbtn,.stage.fs.split #fsVidWrap,.stage.fs.vonly #fsVidWrap{background:#143466 var(--motif) center/cover!important}
-html:has(#sessRun.on),html:has(#sessRun.on) body{background:#143466 var(--motif) center/cover!important}
+/* fonds bleus de la charte (dégradé + griffes, comme les tuiles de l'accueil) */
+.xwrapc,#sessRun,#tBil,#pdfView,#pmaPage .pbot,#fsVidCtl,body.vwork #vwHost #fsVidWrap,.stage.fs.split #fsVidWrap,.stage.fs.vonly #fsVidWrap{background:linear-gradient(100deg,#143466,#1c3f8c 60%,#3a5caf)!important;isolation:isolate}
+.xwrapc::before,#sessRun::before,#tBil::before,#pdfView::before,#pmaPage .pbot::before,.stage::before{content:"";position:absolute;right:6%;top:-10px;bottom:-10px;width:min(260px,40%);background:var(--griffes) center/contain no-repeat;opacity:.22;pointer-events:none;z-index:-1}
+.xwrapc,.stage,#pmaPage .pbot{position:relative;isolation:isolate}
+html:has(#sessRun.on),html:has(#sessRun.on) body{background:#143466!important}
 #xSvg g>rect:first-child{fill:transparent}
-.stage{background:#143466 var(--motif) center/cover}
+.stage{background:linear-gradient(100deg,#143466,#1c3f8c 60%,#3a5caf)}
 svg#board>rect{fill:transparent!important}
 .xwrapc{border-color:rgba(121,146,204,.55)}
 #tBil .tbch,#tBil .tbt{background:rgba(20,52,102,.75)}
