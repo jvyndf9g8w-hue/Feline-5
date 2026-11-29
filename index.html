@@ -4465,7 +4465,7 @@ $('#fsLibClose').addEventListener('click',closeFsLib);
   Array.prototype.forEach.call(document.querySelectorAll('[data-go]'),function(b){
     b.addEventListener('click',function(){var el=document.getElementById(b.getAttribute('data-go'));if(el)el.scrollIntoView({behavior:'smooth',block:'start'});});
   });
-  $('#vwToLib').addEventListener('click',function(e){e.preventDefault();var el=$('#vlibPanel');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});});
+  
 })();
 
 /* hauteur de la barre */
@@ -5240,6 +5240,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
   function bcol(i,n){var t=n>1?i/(n-1):0,a=[169,188,230],b=[20,52,102];return 'rgb('+a.map(function(v,k){return Math.round(v+(b[k]-v)*t);}).join(',')+')';}
   function bink(i,n){return (n>1?i/(n-1):0)<.5?'#0b1f44':'#fff';}
   function imgVar(nm){return new Promise(function(res){var v=getComputedStyle(document.documentElement).getPropertyValue(nm)||'',m=v.match(/url\(\s*["']?([^"')]+)["']?\s*\)/);if(!m){res(null);return;}var im=new Image();im.onload=function(){res(im);};im.onerror=function(){res(null);};im.src=m[1];});}
+  function capH(sv,mh){var vb=(sv.getAttribute('viewBox')||'').split(' ').map(Number);if(vb.length>=4&&vb[2]>0){var w=Math.round(mh*vb[2]/vb[3]);sv.style.width='min(100%,'+w+'px)';sv.style.height='auto';}return sv;}
   function halfCrop(sv){var vb=(sv.getAttribute('viewBox')||'').split(' ').map(Number);if(vb.length<4||vb[2]<40)return sv;var r0=sv.querySelector('rect');if(r0&&r0.getAttribute('fill')==='#d7dfe8')return sv;var sum=0,n=0;Array.prototype.forEach.call(sv.querySelectorAll('g[transform]'),function(g){var m=/translate\(([-\d.]+)/.exec(g.getAttribute('transform')||'');if(m){sum+=+m[1];n++;}});sv.setAttribute('viewBox',((n&&sum/n<20)?'-1.6':'19.4')+' -1.6 21.9 23.2');return sv;}
   function tcol(t){for(var i=0;i<TYPES.length;i++)if(TYPES[i][0]===t)return TYPES[i][1];return '#888';}
   var SES=[],cur=null,tmr=0;
@@ -5252,7 +5253,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
   var COLS=[['Rose féline','#ed1680'],['Bleu Féline','#1C3F8C'],['Rouge Ferrari','#d40000'],['Bleu clair','#7992CC'],['Vert','#16a34a'],['Jaune','#facc15'],['Orange','#f97316'],['Noir','#23252b'],['Blanc','#ffffff']];
   function defTeams(){return [{c:'#ed1680',t:''},{c:'#1C3F8C',t:''}];}
   function colName(c){for(var i=0;i<COLS.length;i++)if(COLS[i][1]===c)return COLS[i][0];return 'Équipe';}
-  function newEx(type,min){return {id:sid(),type:type||'Tactique',name:'',min:min||15,desc:'',vars:'',pts:'',mat:'',nb:'',lib:'',teams:defTeams()};}
+  function newEx(type,min){return {id:sid(),type:type||'Tactique',name:'',min:min||15,desc:'',vars:'',pts:'',reg:'',comp:'',mat:'',nb:'',lib:'',teams:defTeams()};}
   function teamsUI(e){
     if(!Array.isArray(e.teams))e.teams=defTeams();
     var wrap=document.createElement('div');wrap.className='xtm';
@@ -5382,8 +5383,8 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       var sc=document.createElement('div');sc.className='sxs';
       var le=e.lib?byId(e.lib):null;
       var dsel0=e.drill&&window.__drillThumb?window.__drillThumb(e.drill):null;
-      if(dsel0){var cd=document.createElement('div');cd.className='hint';cd.textContent='Schéma d\u2019entraînement';sc.appendChild(cd);halfCrop(dsel0);dsel0.addEventListener('click',function(){window.__exoOpen(s.id,e.id,e.drill,e.name);});sc.appendChild(dsel0);}
-      if(le){var tv=thumb(le);tv.addEventListener('click',function(){openSchema(s,e,'play');});var cd2=document.createElement('div');cd2.className='hint';cd2.textContent='Schéma tactique : « '+(le.title||'Sans titre')+' » · '+le.frames.length+' étape'+(le.frames.length>1?'s':'');sc.appendChild(cd2);sc.appendChild(tv);}
+      if(dsel0){var cd=document.createElement('div');cd.className='hint';cd.textContent='Schéma d\u2019entraînement';sc.appendChild(cd);halfCrop(dsel0);capH(dsel0,150);dsel0.addEventListener('click',function(){window.__exoOpen(s.id,e.id,e.drill,e.name);});sc.appendChild(dsel0);}
+      if(le){var tv=thumb(le);capH(tv,150);tv.addEventListener('click',function(){openSchema(s,e,'play');});var cd2=document.createElement('div');cd2.className='hint';cd2.textContent='Schéma tactique : « '+(le.title||'Sans titre')+' » · '+le.frames.length+' étape'+(le.frames.length>1?'s':'');sc.appendChild(cd2);sc.appendChild(tv);}
       if(!dsel0&&!le){var no=document.createElement('div');no.className='none';no.textContent='Aucun schéma associé';sc.appendChild(no);}
       var dsel=document.createElement('select');drillOptions(dsel,e.drill);dsel.setAttribute('aria-label','Schéma d\u2019entraînement');
       dsel.addEventListener('change',function(){e.drill=dsel.value;save();renderEx();});sc.appendChild(dsel);
@@ -5404,6 +5405,8 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       ta('Organisation / consigne','desc','Ex. : 2 files, passe et va, finition en appui…');
       ta('Variables','vars','Ex. : ajouter un défenseur, limiter à 2 touches de balle…');
       ta('Points de coaching / critères de réussite','pts','Ex. : timing de l\u2019appel, orientation du corps…');
+      ta('Régulation','reg','Ex. : si la défense ferme, jouer en retrait ; si surnombre, accélérer…');
+      ta('Comportements attendus','comp','Ex. : communiquer, repli rapide, passes courtes et tranchantes…');
       var l2=document.createElement('label');l2.textContent='Matériel et effectif';var m2=document.createElement('input');m2.type='text';m2.value=e.mat||'';m2.placeholder='Ex. : 6 plots, 8 ballons, chasubles';m2.addEventListener('input',function(){e.mat=m2.value;save();});l2.appendChild(m2);
       var n2=document.createElement('input');n2.type='text';n2.value=e.nb||'';n2.placeholder='Joueuses : ex. 12 en 2 groupes';n2.addEventListener('input',function(){e.nb=n2.value;save();});l2.appendChild(n2);f.appendChild(l2);
       f.appendChild(teamsUI(e));b.appendChild(f);card.appendChild(b);
@@ -5448,6 +5451,8 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       if(e.desc)t+='   '+e.desc.replace(/\n/g,'\n   ')+'\n';
       if(e.vars)t+='   Variables : '+e.vars.replace(/\n/g,' ')+'\n';
       if(e.pts)t+='   À travailler : '+e.pts.replace(/\n/g,' ')+'\n';
+      if(e.reg)t+='   Régulation : '+e.reg.replace(/\n/g,' ')+'\n';
+      if(e.comp)t+='   Comportements attendus : '+e.comp.replace(/\n/g,' ')+'\n';
       if(e.mat)t+='   Matériel : '+e.mat+'\n';
       var le=e.lib?byId(e.lib):null;if(le)t+='   Schéma : '+(le.title||'Sans titre')+'\n';
       stLines(s,e).forEach(function(l){t+='   '+l+'\n';});
@@ -5481,12 +5486,13 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     insMode=mode;insSel=[];insTheme='*';tlLoad();$('#insQ').value='';$('#insT').textContent=mode==='new'?'Séance rapide : choisis tes exercices':'Insérer depuis la bibliothèque';
     $('#insLib').hidden=false;insRender();
   }
+  function insPool(){var out=[];TL.items.forEach(function(it){if(it.kind==='ex')out.push(it);else if(it.kind==='ses'&&it.data&&Array.isArray(it.data.ex)){it.data.ex.forEach(function(e,i){out.push({id:it.id+':'+i,kind:'ex',title:(e.name||e.title||'Exercice')+' ('+(it.title||it.data.title||'séance')+')',theme:it.theme||'',data:e});});}});return out;}
   function insRender(){
     var th=$('#insTh');th.innerHTML='';
     function chip(l,v){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=l;b.setAttribute('aria-current',String(insTheme===v));b.addEventListener('click',function(){insTheme=v;insRender();});th.appendChild(b);}
     chip('Tous','*');TL.themes.forEach(function(t){chip(t,t);});chip('Sans thématique','');
     var qq=($('#insQ').value||'').toLowerCase(),ul=$('#insL');ul.innerHTML='';
-    var items=TL.items.filter(function(it){return it.kind==='ex'&&(insTheme==='*'||(it.theme||'')===insTheme)&&(!qq||(it.title||'').toLowerCase().indexOf(qq)>=0);});
+    var items=insPool().filter(function(it){return (insTheme==='*'||(it.theme||'')===insTheme)&&(!qq||(it.title||'').toLowerCase().indexOf(qq)>=0);});
     if(!items.length){var li=document.createElement('li');li.className='hint';li.textContent=TL.items.some(function(i){return i.kind==='ex';})?'Aucun exercice dans cette sélection.':'Aucun exercice enregistré : sur un exercice de séance, touche « ★ Biblio » pour l\u2019ajouter ici.';ul.appendChild(li);}
     items.forEach(function(it){
       var li=document.createElement('li');li.className='insi';var k=insSel.indexOf(it.id);li.setAttribute('aria-selected',String(k>=0));
@@ -5503,7 +5509,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
   $('#insOk').addEventListener('click',function(){
     var s=insMode==='add'?cs():null;
     if(!s){s=newSes();s.title='Séance rapide';SES.push(s);cur=s.id;}
-    insSel.forEach(function(id){for(var i=0;i<TL.items.length;i++)if(TL.items[i].id===id){var c=JSON.parse(JSON.stringify(TL.items[i].data));c.id=sid();delete c.st;if(!Array.isArray(c.teams))c.teams=defTeams();s.ex.push(c);}});
+    var pool=insPool();insSel.forEach(function(id){for(var i=0;i<pool.length;i++)if(pool[i].id===id){var c=JSON.parse(JSON.stringify(pool[i].data));c.id=sid();delete c.st;if(!Array.isArray(c.teams))c.teams=defTeams();s.ex.push(c);}});
     s.updated=Date.now();store();$('#insLib').hidden=true;renderAll();msg(insSel.length+' exercice'+(insSel.length>1?'s':'')+' inséré'+(insSel.length>1?'s':'')+'.');
     setTimeout(function(){var c=document.querySelectorAll('#sEx .sx');if(c.length)c[c.length-1].scrollIntoView({behavior:'smooth',block:'center'});},50);
   });
@@ -5532,7 +5538,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       var d=document.createElement('div');d.className='pe';d.style.setProperty('--tc',bcol(i,s.ex.length));
       var tf=thumbFor(e);var l=document.createElement('div');if(tf)l.appendChild(tf);d.appendChild(l);
       var r=document.createElement('div');var h2=document.createElement('h2');h2.textContent=(i+1)+'. '+(e.name||e.type)+' — '+e.type+' · '+(+e.min||0)+' min ('+clock(s.start,acc)+')';r.appendChild(h2);
-      [['Organisation',e.desc],['Variables',e.vars],['À travailler',e.pts],['Matériel',e.mat],['Effectif',e.nb]].forEach(function(x){if(x[1]){var q=document.createElement('p');q.className='pl';q.textContent=x[0]+' : '+x[1];r.appendChild(q);}});
+      [['Organisation',e.desc],['Variables',e.vars],['À travailler',e.pts],['Régulation',e.reg],['Comportements attendus',e.comp],['Matériel',e.mat],['Effectif',e.nb]].forEach(function(x){if(x[1]){var q=document.createElement('p');q.className='pl';q.textContent=x[0]+' : '+x[1];r.appendChild(q);}});
       if(teamTxt(e)){var qt=document.createElement('p');qt.className='pl';qt.textContent='Équipes : '+teamTxt(e);r.appendChild(qt);}
       stLines(s,e).forEach(function(z){var q=document.createElement('p');q.className='pl';q.textContent=z;r.appendChild(q);});
       d.appendChild(r);p.appendChild(d);acc+=(+e.min||0);
@@ -5608,7 +5614,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
 
     tbx.appendChild(ctl);var alb2=bn('\uD83D\uDD14 Temps écoulé : arrêter la sonnerie',function(){try{if(run.ac&&run.ac.close){run.ac.close();run.ac=null;}}catch(_){}try{if(navigator.vibrate)navigator.vibrate(0);}catch(_){}alb2.hidden=true;},'primary');alb2.id='runAl';alb2.hidden=!(run.left<=0&&!run.on&&run.i>=0&&run.alarm);tbx.appendChild(alb2);L.appendChild(tbx);
 
-    var tx=dv();[['Organisation',e.desc],['Variables',e.vars],['À travailler',e.pts],['Matériel',e.mat],['Effectif',e.nb]].forEach(function(z){if(z[1]){var p=document.createElement('p');var b=document.createElement('b');b.textContent=z[0]+' : ';p.appendChild(b);p.appendChild(document.createTextNode(z[1]));tx.appendChild(p);}});
+    var tx=dv();[['Organisation',e.desc],['Variables',e.vars],['À travailler',e.pts],['Régulation',e.reg],['Comportements attendus',e.comp],['Matériel',e.mat],['Effectif',e.nb]].forEach(function(z){if(z[1]){var p=document.createElement('p');var b=document.createElement('b');b.textContent=z[0]+' : ';p.appendChild(b);p.appendChild(document.createTextNode(z[1]));tx.appendChild(p);}});
     var nx=s.ex[run.i+1];if(nx){var n2=dv('',('Ensuite : '+(nx.name||nx.type)+' ('+(+nx.min||0)+' min)'));n2.style.opacity='.75';tx.appendChild(n2);}
     L.appendChild(tx);g.appendChild(L);
     /* colonne droite : cases tactiles (appui = +1, appui long = -1) */
@@ -5734,10 +5740,11 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     var acc=0;
     for(var i=0;i<s.ex.length;i++){
       var e=s.ex[i],le=thumbFor(e);
-      var TW=le?420:0,TH=0,gap=le?24:0,txW=PW-2*M-TW-gap-20;
-      if(le){var vbp=(le.getAttribute('viewBox')||'0 0 1.38 1').split(' ');TH=Math.min(420,Math.round(TW*(+vbp[3])/(+vbp[2])));}
+      var TW=le?420:0,TH=0,gap=le?24:0;
+      if(le){var vbp=(le.getAttribute('viewBox')||'0 0 1.38 1').split(' '),rt=(+vbp[3])/(+vbp[2]);TH=Math.round(TW*rt);if(TH>270){TH=270;TW=Math.round(TH/rt);}}
+      var txW=PW-2*M-TW-gap-20;
       var lines=[];
-      [['Organisation',e.desc],['Variables',e.vars],['À travailler',e.pts],['Matériel',e.mat],['Effectif',e.nb]].forEach(function(z){if(z[1])lines.push([z[0]+' : ',z[1]]);});
+      [['Organisation',e.desc],['Variables',e.vars],['À travailler',e.pts],['Régulation',e.reg],['Comportements attendus',e.comp],['Matériel',e.mat],['Effectif',e.nb]].forEach(function(z){if(z[1])lines.push([z[0]+' : ',z[1]]);});
       var sl=stLines(s,e);
       font('500',26);
       var rows=[],labs=[];lines.forEach(function(l){wrapTxt(x,l[0]+l[1],txW).forEach(function(w,wi){rows.push(w);labs.push(wi===0?l[0].length:0);});});
