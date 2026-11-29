@@ -1392,6 +1392,8 @@ svg#board>rect{fill:transparent!important}
     <div class="panel" style="display:grid;gap:10px">
       <div class="libhead"><h2>Mes séances</h2><span class="grow"></span><button type="button" class="btn" id="bsImp">&#128229; Importer</button><input id="bsSearch" type="search" placeholder="Rechercher…" aria-label="Rechercher une séance"></div>
       <div class="slist" id="bsThemes" role="group" aria-label="Thématiques"></div>
+      <div class="slist" id="bsSubs" role="group" aria-label="Sous-thématiques"></div>
+      <div class="slist" id="bsCats" role="group" aria-label="Catégories"></div>
       <p class="hint" id="bsMsg" aria-live="polite"></p>
       <ul class="liblist" id="bsList" style="display:grid;gap:8px;margin:0;padding:0"></ul>
     </div>
@@ -5890,7 +5892,16 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
   });
   /* ===== bibliothèque d'entraînement (thématiques) ===== */
   var TK='handball-trainlib-v1',TL={themes:['Attaque placée','Jeu rapide / contre-attaque','Défense','Gardiennes','Échauffement','Physique','Jeu réduit'],items:[]},tlSel='*';
-  function tlLoad(){try{var r=JSON.parse(localStorage.getItem(TK)||'null');if(r&&Array.isArray(r.items)&&Array.isArray(r.themes))TL=r;}catch(_){}}
+  var SUBT={'Attaque placée':['sur homme à homme','sur zone','relation arrière – pivot','relation arrière – ailière','relation ailière – pivot','relation arrière – arrière','relation demi-centre – pivot','relation demi-centre – arrière'],
+    'Défense':['homme à homme','zone','3/3','1/5','0-6']};
+  var CATS=['-11','-13','-15','-17','-18','Senior'];
+  var SEP=' › ';
+  function tlMerge(){Object.keys(SUBT).forEach(function(p){var i=TL.themes.indexOf(p);if(i<0){TL.themes.push(p);i=TL.themes.length-1;}
+    SUBT[p].forEach(function(c){var full=p+SEP+c;if(TL.themes.indexOf(full)<0){var j=i;while(TL.themes[j+1]&&TL.themes[j+1].indexOf(p+SEP)===0)j++;TL.themes.splice(j+1,0,full);}});});}
+  function themeIcon(t){var p=String(t||'').split(SEP)[0];return {'Attaque placée':'\uD83C\uDFAF','Jeu rapide / contre-attaque':'\u26A1','Défense':'\uD83D\uDEE1\uFE0F','Gardiennes':'\uD83E\uDDE4','Échauffement':'\uD83D\uDD25','Physique':'\uD83D\uDCAA','Jeu réduit':'\uD83E\uDD3E'}[p]||'\uD83D\uDCCB';}
+  function themeMatch(sel,t){t=t||'';return sel==='*'||(sel===''?t==='':(t===sel||t.indexOf(sel+SEP)===0));}
+  function themeLabel(t){var a=String(t).split(SEP);return a.length>1?'\u00A0\u00A0\u2013 '+a[1]:t;}
+  function tlLoad(){try{var r=JSON.parse(localStorage.getItem(TK)||'null');if(r&&Array.isArray(r.items)&&Array.isArray(r.themes))TL=r;}catch(_){}tlMerge();}
   function tlStore(){try{localStorage.setItem(TK,JSON.stringify(TL));}catch(_){$('#tlMsg').textContent='Stockage plein.';}}
   function tm(t){$('#tlMsg').textContent=t||'';}
   function curTheme(){return (tlSel==='*'||tlSel==='')?'':tlSel;}
@@ -5948,7 +5959,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
   tlLoad();$('#tlHost').appendChild($('#tlib'));
   window.addEventListener('hashchange',function(){if(!/^#page=terrain/.test(location.hash||'')&&$('#sessRun').classList.contains('on')){stopRun();window.__fieldQuit=false;}});
   /* ===== page Bibliothèque séances ===== */
-  var bsSel='*';
+  var bsSel='*',bsCat='';
   async function pdfView(sx){
     var pv=$('#pdfView'),body=$('#pvBody');pv.hidden=false;body.innerHTML='<p style="color:#fff;padding:20px">Création du PDF…</p>';$('#pvTitle').textContent=sx.title||'Séance';
     try{
@@ -6044,18 +6055,23 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
   function bsRender(){
     load();tlLoad();
     var rows=[];
-    SES.forEach(function(x){rows.push({mine:true,s:x,theme:x.theme||'',title:x.title||'Séance sans titre',upd:x.updated||0});});
-    TL.items.forEach(function(it){if(it.kind==='ses')rows.push({mine:false,it:it,s:it.data,theme:it.theme||'',title:it.title||'Séance',upd:it.updated||0});});
-    var th=$('#bsThemes');th.innerHTML='';
-    function chip(label,val,n){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=label+' ('+n+')';b.setAttribute('aria-current',String(bsSel===val));b.addEventListener('click',function(){bsSel=val;bsRender();});th.appendChild(b);}
-    function cnt(v){return rows.filter(function(r){return v==='*'||r.theme===v;}).length;}
-    chip('Toutes','*',cnt('*'));TL.themes.forEach(function(t){chip(t,t,cnt(t));});chip('Sans thématique','',cnt(''));
+    SES.forEach(function(x){rows.push({mine:true,s:x,cat:x.cat||'',theme:x.theme||'',title:x.title||'Séance sans titre',upd:x.updated||0});});
+    TL.items.forEach(function(it){if(it.kind==='ses')rows.push({mine:false,it:it,s:it.data,cat:it.cat||'',theme:it.theme||'',title:it.title||'Séance',upd:it.updated||0});});
+    var th=$('#bsThemes');th.innerHTML='';var sb=$('#bsSubs');sb.innerHTML='';var ct=$('#bsCats');ct.innerHTML='';
+    function chip(label,val,n,host){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=label+' ('+n+')';b.setAttribute('aria-current',String(bsSel===val));b.addEventListener('click',function(){bsSel=val;bsRender();});(host||th).appendChild(b);}
+    function cnt(v){return rows.filter(function(r){return themeMatch(v,r.theme)&&(!bsCat||r.cat===bsCat);}).length;}
+    chip('Toutes','*',cnt('*'));TL.themes.forEach(function(t){if(t.indexOf(SEP)<0)chip(themeIcon(t)+' '+t,t,cnt(t));});chip('Sans thématique','',cnt(''));
+    var par=bsSel==='*'||bsSel===''?null:String(bsSel).split(SEP)[0];
+    if(par&&SUBT[par]){chip('Tout '+par,par,cnt(par),sb);TL.themes.forEach(function(t){if(t.indexOf(par+SEP)===0)chip(t.split(SEP)[1],t,cnt(t),sb);});}
+    function ccnt(c){return rows.filter(function(r){return themeMatch(bsSel,r.theme)&&(!c||r.cat===c);}).length;}
+    function cchip(label,val){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=label+' ('+ccnt(val)+')';b.setAttribute('aria-current',String(bsCat===val));b.addEventListener('click',function(){bsCat=val;bsRender();});ct.appendChild(b);}
+    cchip('Toutes catégories','');CATS.forEach(function(c){cchip(c,c);});
     var q=($('#bsSearch').value||'').trim().toLowerCase(),ul=$('#bsList');ul.innerHTML='';
-    rows=rows.filter(function(r){return (bsSel==='*'||r.theme===bsSel)&&(!q||r.title.toLowerCase().indexOf(q)>=0);}).sort(function(a,b){return b.upd-a.upd;});
+    rows=rows.filter(function(r){return themeMatch(bsSel,r.theme)&&(!bsCat||r.cat===bsCat)&&(!q||r.title.toLowerCase().indexOf(q)>=0);}).sort(function(a,b){return b.upd-a.upd;});
     if(!rows.length){var li0=document.createElement('li');li0.className='hint';li0.textContent='Aucune séance ici. Crée-en une dans « Séances d’entraînement ».';ul.appendChild(li0);return;}
     rows.forEach(function(r){
       var li=document.createElement('li');li.className='tl-i';li.style.setProperty('--tc','#1c3f8c');
-      var ic=document.createElement('div');ic.className='ic';ic.textContent='📋';li.appendChild(ic);
+      var ic=document.createElement('div');ic.className='ic';ic.textContent=themeIcon(r.theme);li.appendChild(ic);
       var tb=document.createElement('div');tb.className='tb';
       var t=document.createElement('div');t.className='tt';t.textContent=r.title;tb.appendChild(t);
       var m=document.createElement('div');m.className='tm';var ex=(r.s.ex||[]);
@@ -6063,8 +6079,10 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       var a=document.createElement('div');a.className='ta';
       var sel=document.createElement('select');sel.setAttribute('aria-label','Thématique');
       var o0=document.createElement('option');o0.value='';o0.textContent='Sans thématique';sel.appendChild(o0);
-      TL.themes.forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=x;sel.appendChild(o);});sel.value=r.theme;
+      TL.themes.forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=themeLabel(x);sel.appendChild(o);});sel.value=r.theme;
       sel.addEventListener('change',function(){if(r.mine){r.s.theme=sel.value;store();}else{r.it.theme=sel.value;tlStore();}bsRender();});a.appendChild(sel);
+      var sc=document.createElement('select');sc.setAttribute('aria-label','Catégorie');var c0=document.createElement('option');c0.value='';c0.textContent='Catégorie';sc.appendChild(c0);CATS.forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=x;sc.appendChild(o);});sc.value=r.cat;
+      sc.addEventListener('change',function(){if(r.mine){r.s.cat=sc.value;store();}else{r.it.cat=sc.value;tlStore();}bsRender();});a.appendChild(sc);
       function bt(l,fn,cls){var b=document.createElement('button');b.type='button';b.className='btn'+(cls?' '+cls:'');b.textContent=l;b.addEventListener('click',fn);a.appendChild(b);return b;}
       bt('📄 Voir le PDF',function(){if(!ex.length){bsMsg('Cette séance n’a pas encore d’exercice.');return;}pdfView(r.s);},'primary');
       bt('\uD83D\uDCE4 PDF',function(){sendPdf(r.s,bsMsg);});
