@@ -459,6 +459,11 @@ body.swork #sessBanner{display:none!important}
 #sessBanner .btn{min-height:40px}
 #sessRun{position:fixed;inset:0;z-index:95;display:none;flex-direction:column;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 30px) 14px 14px;background:#0b1020;color:#fff;overflow:auto}
 #sessRun.on{display:flex}
+#sessRun.tmode{background:linear-gradient(180deg,rgba(8,22,50,.55),rgba(8,22,50,.78)),#143466 var(--motif) center/cover no-repeat!important}
+#sessRun.tmode::before{display:none!important}
+#sessRun .snav .btn{background:#7992CC;color:#0e2347;border-color:transparent;font-weight:800;min-height:44px;font-size:1em}
+#sessRun .snav strong{font-size:22px}
+#sessRun.tmode>.snav{flex:none}
 #sessRun .rt{font:800 clamp(64px,18vw,180px)/1 ui-monospace,Menlo,monospace;text-align:center;font-variant-numeric:tabular-nums}
 #sessRun .rn{font:800 clamp(26px,5vw,44px)/1.1 var(--disp);text-transform:uppercase}
 #sessRun .rb{display:grid;gap:12px;grid-template-columns:minmax(220px,420px) 1fr;align-items:start}
@@ -747,6 +752,15 @@ body.phone .calgrid .cs small{display:none}
 #bsThemes .chip,#bsSubs .chip,#bsCats .chip,#tlThemes .chip,#tlSubs .chip{flex:none;min-height:36px;padding:0 12px;font-size:14px;white-space:nowrap}
 #bsSubs .chip,#tlSubs .chip{min-height:32px;font-size:13px}
 .slist .chip.z{opacity:.45}
+
+/* exercices épurés + fond charte dans les champs */
+.sx{border-left-width:5px;box-shadow:none;gap:12px}
+.sx .sxf label{font:700 11px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:#3a5caf;gap:5px}
+.sx .sxf textarea,.sx .sxf input[type=text]{background:linear-gradient(100deg,#143466,#1c3f8c 60%,#3a5caf)!important;color:#fff!important;border:0!important;border-radius:10px;font-size:15px;padding:10px 12px}
+.sx .sxf textarea{min-height:64px}
+.sx .sxs>.hint{display:none}
+.sx .sxs .none{border-style:solid;border-color:transparent;background:rgba(121,146,204,.12)}
+.sx .sxs select{border-color:transparent;background:rgba(121,146,204,.14)}
 #pdfView{position:fixed;inset:0;z-index:130;background:#0b1020;display:flex;flex-direction:column}
 #pdfView[hidden]{display:none}
 #pdfView .pvh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:calc(env(safe-area-inset-top,0px) + 26px) 14px 10px;color:#fff}
@@ -1073,12 +1087,12 @@ svg#board>rect{fill:transparent!important}
   </section>
 
   <section id="pmaPage" aria-label="PMA Intermittent">
-    <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><strong>PMA &ndash; Intermittent</strong><span class="grow"></span><a class="btn" href="#page=indiv">&#128100; Individualisation</a><a class="btn" href="#page=tests">&#128202; Résultats tests</a><button type="button" class="btn" id="pmaCfgBtn">&#9881; Réglages</button></div>
+    <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><strong>PMA &ndash; Intermittent</strong><span class="grow"></span><button type="button" class="btn" id="pmaRst">&#8634; Reset</button><a class="btn" href="#page=indiv">&#128100; Individualisation</a><a class="btn" href="#page=tests">&#128202; Résultats tests</a><button type="button" class="btn" id="pmaCfgBtn">&#9881; Réglages</button></div>
     <div class="pcfg" id="pmaCfg"></div>
     <div class="pinfo"><strong id="pmaTot">00:00</strong><span id="pmaSub" style="opacity:.85"></span></div>
     <div class="pphase" id="pmaPh"><div class="pn" id="pmaPn">Prêt</div><div class="pt" id="pmaPt">00:00</div></div>
     <div class="pnext" id="pmaNx"><div class="pn" id="pmaNn">Suivant</div><div class="pt" id="pmaNt">00:00</div></div>
-    <div class="pbot"><div class="pk" style="text-align:center"><b id="pmaRemT" style="color:#fff"></b><span>Temps restant série</span></div><button type="button" class="pgo" id="pmaGo" aria-label="Démarrer">&#9654;</button><div class="pside"><button type="button" class="btn" id="pmaSkip">&#9197; Passer</button><button type="button" class="btn" id="pmaRst">&#8634; Reset</button></div></div>
+    <div class="pbot"><div class="pk" style="text-align:center"><b id="pmaRemT" style="color:#fff"></b><span>Temps restant série</span></div><button type="button" class="pgo" id="pmaGo" aria-label="Démarrer">&#9654;</button><div class="pside"><button type="button" class="btn" id="pmaSkip" hidden style="display:none">&#9197; Passer</button></div></div>
   </section>
 
   <section class="panel bar" aria-label="Réglages du terrain">
@@ -1273,7 +1287,7 @@ svg#board>rect{fill:transparent!important}
     </div>
     <div class="field">
       <label class="lbl" for="note">Consigne de l'étape</label>
-      <textarea id="note" placeholder="Ex. : passe de l'arrière à l'ailière, le pivot glisse en 3-3."></textarea>
+      <textarea id="note"></textarea>
     </div>
     <p class="hint" id="hint" aria-live="polite"></p>
     <div class="legend">
@@ -1286,7 +1300,7 @@ svg#board>rect{fill:transparent!important}
     <div class="field">
       <label class="lbl" for="titleIn">Titre de l'action</label>
       <div class="row">
-        <input id="titleIn" type="text" maxlength="80" placeholder="Ex. : Croisé DC / ARG sur 0-6" autocomplete="off">
+        <input id="titleIn" type="text" maxlength="80" autocomplete="off">
         <button type="button" class="btn primary" id="btnSave">Enregistrer</button>
         <button type="button" class="btn" id="btnSaveCopy" hidden>Enregistrer une copie</button>
         <button type="button" class="btn" id="btnNew">Nouvelle action</button>
@@ -1427,7 +1441,7 @@ svg#board>rect{fill:transparent!important}
     <div class="xret" id="xRet"><span id="xRetT"></span><button type="button" class="btn" id="xRetOk">Enregistrer et revenir à la séance</button><button type="button" class="btn" id="xRetNo">Annuler</button></div>
     <div class="panel" style="display:grid;gap:10px">
       <div class="sgrid">
-        <label>Titre du schéma<input id="xTitle" type="text" maxlength="80" placeholder="Ex. : Atelier passes et déplacements"></label>
+        <label>Titre du schéma<input id="xTitle" type="text" maxlength="80"></label>
         <label>Terrain<select id="xMode"><option value="half">Demi-terrain</option><option value="full">Terrain entier</option><option value="free">Sans lignes (gymnase / physique)</option></select></label>
       </div>
       <div class="xpal" id="xPal"></div>
@@ -1477,16 +1491,16 @@ svg#board>rect{fill:transparent!important}
     </div>
     <div class="panel" id="sEdit" style="display:grid;gap:12px" hidden>
       <div class="sgrid">
-        <label>Titre de la séance<input id="sTitle" type="text" maxlength="80" placeholder="Ex. : Sortie de balle et jeu rapide"></label>
+        <label>Titre de la séance<input id="sTitle" type="text" maxlength="80"></label>
         <label>Date<input id="sDate" type="date"></label>
         <label>Heure de début<input id="sStart" type="time" value="18:30"></label>
         <label>Heure de fin<input id="sEndT" type="time"></label>
-        <label>Équipe / catégorie<input id="sTeam" type="text" maxlength="60" placeholder="Ex. : Seniors F"></label>
-        <label>Lieu<input id="sPlace" type="text" maxlength="60" placeholder="Ex. : Gymnase"></label>
+        <label>Équipe / catégorie<input id="sTeam" type="text" maxlength="60"></label>
+        <label>Lieu<input id="sPlace" type="text" maxlength="60"></label>
         <label>Joueuses présentes<input id="sNb" type="number" min="0" max="40" inputmode="numeric" placeholder="14"></label>
       </div>
       <div class="sgrid" style="grid-template-columns:1fr">
-        <label>Objectif / thème de la séance<textarea id="sGoal" class="zname" style="min-height:70px;padding:8px 10px" maxlength="500" placeholder="Ex. : Améliorer la relance après but encaissé, travailler les croisés DC / ARG."></textarea></label>
+        <label>Objectif / thème de la séance<textarea id="sGoal" class="zname" style="min-height:70px;padding:8px 10px" maxlength="500"></textarea></label>
       </div>
       <div style="display:grid;gap:6px"><div class="stl" id="sTl" aria-label="Répartition du temps" hidden></div><div class="hint"><span class="stot" id="sTot"></span> <span id="sEnd"></span></div></div>
       <div style="display:grid;gap:6px"><strong>Ajouter un exercice</strong><div class="qadd" id="sQuick"></div>
@@ -5390,7 +5404,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
         sel.value=t.c;
         function paint(){if(typeof inp!=='undefined'&&inp)inp.style.color=(t.c==='#ffffff'||t.c==='#facc15')?'':t.c;sel.style.background=t.c;sel.style.color=(t.c==='#ffffff'||t.c==='#facc15'||t.c==='#7992CC')?'#111':'#fff';box.style.borderColor=t.c;}
         sel.addEventListener('change',function(){t.c=sel.value;save();paint();});paint();
-        var inp=document.createElement('textarea');inp.rows=1;inp.maxLength=300;inp.value=t.t||'';inp.placeholder='Ex. : 6 joueuses + 1 gardienne';
+        var inp=document.createElement('textarea');inp.rows=1;inp.maxLength=300;inp.value=t.t||'';
         function fit(){inp.style.height='auto';inp.style.height=Math.max(36,inp.scrollHeight)+'px';}
         inp.addEventListener('input',function(){t.t=inp.value;save();fit();});paint();
         var x=document.createElement('button');x.type='button';x.className='btn';x.textContent='\u2715';x.setAttribute('aria-label','Supprimer l\u2019équipe');x.addEventListener('click',function(){e.teams.splice(k,1);save();draw();});
@@ -5559,12 +5573,12 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       sc.appendChild(r);b.appendChild(sc);
       var f=document.createElement('div');f.className='sxf';
       function ta(lab,key,ph){var l=document.createElement('label');l.textContent=lab;var t=document.createElement('textarea');t.value=e[key]||'';t.placeholder=ph;t.maxLength=1500;t.addEventListener('input',function(){e[key]=t.value;save();});l.appendChild(t);f.appendChild(l);}
-      ta('Organisation / consigne','desc','Ex. : 2 files, passe et va, finition en appui…');
-      ta('Évolution','vars','Ex. : ajouter un défenseur, limiter à 2 touches de balle…');
-      ta('Régulation','reg','Ex. : si la défense ferme, jouer en retrait ; si surnombre, accélérer…');
-      ta('Comportements attendus','comp','Ex. : communiquer, repli rapide, passes courtes et tranchantes…');
-      var l2=document.createElement('label');l2.textContent='Matériel et effectif';var m2=document.createElement('input');m2.type='text';m2.value=e.mat||'';m2.placeholder='Ex. : 6 plots, 8 ballons, chasubles';m2.addEventListener('input',function(){e.mat=m2.value;save();});l2.appendChild(m2);
-      var n2=document.createElement('input');n2.type='text';n2.value=e.nb||'';n2.placeholder='Joueuses : ex. 12 en 2 groupes';n2.addEventListener('input',function(){e.nb=n2.value;save();});l2.appendChild(n2);f.appendChild(l2);
+      ta('Organisation / consigne','desc','');
+      ta('Évolution','vars','');
+      ta('Régulation','reg','');
+      ta('Comportements attendus','comp','');
+      var l2=document.createElement('label');l2.textContent='Matériel et effectif';var m2=document.createElement('input');m2.type='text';m2.value=e.mat||'';m2.addEventListener('input',function(){e.mat=m2.value;save();});l2.appendChild(m2);
+      var n2=document.createElement('input');n2.type='text';n2.value=e.nb||'';n2.addEventListener('input',function(){e.nb=n2.value;save();});l2.appendChild(n2);f.appendChild(l2);
       f.appendChild(teamsUI(e));b.appendChild(f);card.appendChild(b);
       var sv=document.createElement('button');sv.type='button';sv.className='btn primary xsave';
       function svLab(){sv.textContent=e.tlId?'\u2714 Enregistré dans la bibliothèque \u00B7 mettre à jour':'\u2605 Enregistrer cet exercice dans la bibliothèque';}
@@ -5748,7 +5762,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
   }
   function beep(){try{var AC=window.AudioContext||window.webkitAudioContext,a=new AC(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.25;o.start();setTimeout(function(){o.stop();a.close();},700);}catch(_){}try{if(navigator.vibrate)navigator.vibrate([300,100,300]);}catch(_){}}
   function runUI(){
-    var s=cs(),r=$('#sessRun');r.innerHTML='';if(!s||!s.ex.length)return;
+    var s=cs(),r=$('#sessRun');r.innerHTML='';r.classList.remove('tmode');if(!s||!s.ex.length)return;
     var e=s.ex[run.i],st=stOf(e),tn=teamN(s);
     function dv(c,t){var d=document.createElement('div');if(c)d.className=c;if(t!=null)d.textContent=t;return d;}
     function bn(l,fn,cls){var b=document.createElement('button');b.type='button';b.className='btn'+(cls?' '+cls:'');b.textContent=l;b.addEventListener('click',fn);return b;}
@@ -6186,8 +6200,8 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     var r=$('#sessRun');r.innerHTML='';var T=TT;
     function dv(c,t){var d=document.createElement('div');if(c)d.className=c;if(t!=null)d.textContent=t;return d;}
     function bn(l,fn,cls){var x=document.createElement('button');x.type='button';x.className='btn'+(cls?' '+cls:'');x.textContent=l;x.addEventListener('click',fn);return x;}
-    var top=dv('rrow');top.appendChild(bn('🏠 Accueil',function(){location.hash='#page=home';}));top.appendChild(bn('Bilan',function(){tBilan();}));r.appendChild(top);
-    var nm=dv('rn','Mode terrain');nm.style.color='#7992CC';nm.style.textAlign='center';r.appendChild(nm);
+    r.classList.add('tmode');
+    var top=dv('snav');top.appendChild(bn('\u2190 Accueil',function(){location.hash='#page=home';}));var tst=document.createElement('strong');tst.textContent='Mode terrain';top.appendChild(tst);var tgr=dv('grow');top.appendChild(tgr);top.appendChild(bn('Bilan',function(){tBilan();}));r.appendChild(top);
     var g=dv('rgrid');var L=dv();L.style.display='grid';L.style.gap='12px';
     var tbx=dv('rtimer');var tm=dv('rt','');tm.id='runT';tbx.appendChild(tm);
     var ctl=dv('rrow');
@@ -6408,7 +6422,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   $('#pmaRst').onclick=function(){reset();$('#pmaCfg').classList.remove('off');};
   $('#pmaSkip').onclick=function(){if(!ph[idx])return;audio();var w=on;next();if(w&&!done){t0=Date.now();}};
   $('#pmaCfgBtn').onclick=function(){$('#pmaCfg').classList.toggle('off');};
-  window.__pmaShow=function(){if(!/^#page=pma/.test(location.hash||'')){if(on)pause();return;}if(!ph.length){cfgUI();reset();}};
+  window.__pmaShow=function(){if(!/^#page=pma/.test(location.hash||'')){if(on)pause();return;}if(!ph.length){cfgUI();reset();}if(!window.__pmaOpened){window.__pmaOpened=1;$('#pmaCfg').classList.add('off');}};
   window.__pmaShow();
 })();
 
