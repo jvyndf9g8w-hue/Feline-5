@@ -772,6 +772,8 @@ body.phone .calgrid .cs small{display:none}
 .sx .sxf textarea,.sx .sxf input[type=text]{color:#fff!important}
 .sx .sxf label,.sx .sxh label,.sx label{color:#143466}
 .sx .sxf label{color:#3a5caf}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sgrid label{color:#fff!important}}
+:root[data-theme="dark"] .sgrid label{color:#fff!important}
 #pdfView{position:fixed;inset:0;z-index:130;background:#0b1020;display:flex;flex-direction:column}
 #pdfView[hidden]{display:none}
 #pdfView .pvh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:calc(env(safe-area-inset-top,0px) + 26px) 14px 10px;color:#fff}
@@ -5398,7 +5400,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
   function getS(id){for(var i=0;i<SES.length;i++)if(SES[i].id===id)return SES[i];return null;}
   function cs(){return getS(cur);}
   var COLS=[['Rose féline','#ed1680'],['Bleu Féline','#1C3F8C'],['Rouge Ferrari','#d40000'],['Bleu clair','#7992CC'],['Vert','#16a34a'],['Jaune','#facc15'],['Orange','#f97316'],['Noir','#23252b'],['Blanc','#ffffff']];
-  function defTeams(){return [{c:'#ed1680',t:''},{c:'#1C3F8C',t:''}];}
+  function defTeams(){return [];}
   function colName(c){for(var i=0;i<COLS.length;i++)if(COLS[i][1]===c)return COLS[i][0];return 'Équipe';}
   function newEx(type,min){return {id:sid(),type:type||'Tactique',name:'',min:min||15,desc:'',vars:'',pts:'',reg:'',comp:'',mat:'',nb:'',lib:'',teams:defTeams()};}
   function teamsUI(e){
@@ -5557,17 +5559,27 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       var armed=0;bt('\u2715',function(ev){var x=ev.currentTarget;if(!armed){armed=1;x.textContent='Sûr ?';setTimeout(function(){armed=0;x.textContent='\u2715';},2500);return;}s.ex.splice(i,1);save();renderAll();},'Supprimer l\u2019exercice');
       card.appendChild(h);
       (function(){tlLoad();var rw=document.createElement('div');rw.className='sxthc';
-        function mk(lbl,opts,key,ph){var w=document.createElement('label');w.className='sxtl';var sp=document.createElement('span');sp.textContent=lbl;w.appendChild(sp);var sl=document.createElement('select');
-          var o0=document.createElement('option');o0.value='';o0.textContent=ph;sl.appendChild(o0);opts.forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=x;sl.appendChild(o);});sl.value=e[key]||'';
-          sl.addEventListener('change',function(){e[key]=sl.value;save();});w.appendChild(sl);rw.appendChild(w);}
-        mk('Thématique',TL.themes,'th','—');mk('Catégorie',CATS,'cat','—');card.appendChild(rw);})();
+        function mk(lbl,opts,key,ph,fn){var w=document.createElement('label');w.className='sxtl';var sp=document.createElement('span');sp.textContent=lbl;w.appendChild(sp);var sl=document.createElement('select');
+          var o0=document.createElement('option');o0.value='';o0.textContent=ph;sl.appendChild(o0);opts.forEach(function(x){var o=document.createElement('option');o.value=Array.isArray(x)?x[0]:x;o.textContent=Array.isArray(x)?x[1]:x;sl.appendChild(o);});w.appendChild(sl);rw.appendChild(w);return sl;}
+        var par=(e.th||'').split(SEP)[0],sub=(e.th||'').indexOf(SEP)>=0?e.th:'';
+        var tops=TL.themes.filter(function(t){return t.indexOf(SEP)<0;});
+        var s1=mk('Thématique',tops,'th','—');s1.value=par;
+        var s2=mk('Sous-thématique',[],'th','—');
+        function fillSub(){s2.innerHTML='';var o0=document.createElement('option');o0.value='';o0.textContent='—';s2.appendChild(o0);
+          TL.themes.filter(function(t){return t.indexOf((s1.value||'\u0000')+SEP)===0;}).forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent=t.split(SEP)[1];s2.appendChild(o);});
+          s2.disabled=s2.options.length<2;s2.value=(e.th&&e.th.indexOf(SEP)>=0&&e.th.split(SEP)[0]===s1.value)?e.th:'';}
+        s1.addEventListener('change',function(){e.th=s1.value;save();fillSub();});
+        s2.addEventListener('change',function(){e.th=s2.value||s1.value;save();});
+        fillSub();
+        var sc2=mk('Catégorie',CATS,'cat','—');sc2.value=e.cat||'';sc2.addEventListener('change',function(){e.cat=sc2.value;save();});
+        card.appendChild(rw);})();
       var b=document.createElement('div');b.className='sxb';b.hidden=!!e.col;
       var sc=document.createElement('div');sc.className='sxs';
       var le=e.lib?byId(e.lib):null;
       var dsel0=e.drill&&window.__drillThumb?window.__drillThumb(e.drill):null;
       if(dsel0){var cd=document.createElement('div');cd.className='hint';cd.textContent='Schéma d\u2019entraînement';sc.appendChild(cd);halfCrop(dsel0);capH(dsel0,112);dsel0.addEventListener('click',function(){window.__exoOpen(s.id,e.id,e.drill,e.name);});sc.appendChild(dsel0);}
-      if(le){var tv=thumb(le);capH(tv,150);tv.addEventListener('click',function(){openSchema(s,e,'play');});var cd2=document.createElement('div');cd2.className='hint';cd2.textContent='Schéma tactique : « '+(le.title||'Sans titre')+' » · '+le.frames.length+' étape'+(le.frames.length>1?'s':'');sc.appendChild(cd2);sc.appendChild(tv);}
-      if(!dsel0&&!le){var no=document.createElement('div');no.className='none';no.textContent='Aucun schéma associé';sc.appendChild(no);}
+
+      if(!dsel0){var no=document.createElement('div');no.className='none';no.textContent='Aucun schéma associé';sc.appendChild(no);}
       var dsel=document.createElement('select');drillOptions(dsel,e.drill);dsel.setAttribute('aria-label','Schéma d\u2019entraînement');
       dsel.addEventListener('change',function(){e.drill=dsel.value;save();renderEx();});sc.appendChild(dsel);
       var r0=document.createElement('div');r0.className='row';
@@ -5575,21 +5587,21 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       if(e.drill&&dsel0)sb0('Modifier le schéma d\u2019entraînement',function(){window.__exoOpen(s.id,e.id,e.drill,e.name);},'primary');
       sb0('Nouveau schéma d\u2019entraînement',function(){window.__exoOpen(s.id,e.id,'',e.name);});
       sc.appendChild(r0);
-      var sel=document.createElement('select');libOptions(sel,e.lib);sel.setAttribute('aria-label','Schéma tactique de la bibliothèque');
-      sel.addEventListener('change',function(){e.lib=sel.value;save();renderEx();});sc.appendChild(sel);
-      var r=document.createElement('div');r.className='row';
-      function sb(l,fn,cls){var x=document.createElement('button');x.type='button';x.className='btn'+(cls?' '+cls:'');x.textContent=l;x.addEventListener('click',fn);r.appendChild(x);}
-      if(le){sb('Modifier le schéma tactique',function(){openSchema(s,e,'edit');},'');sb('Jouer',function(){openSchema(s,e,'play');});}
-      sb('Nouveau schéma tactique',function(){newSchema(s,e);});
-      sc.appendChild(r);b.appendChild(sc);
+
+
+
+
+
+
+      b.appendChild(sc);
       var f=document.createElement('div');f.className='sxf';
       function ta(lab,key,ph){var l=document.createElement('label');l.textContent=lab;var t=document.createElement('textarea');t.value=e[key]||'';t.placeholder=ph;t.maxLength=1500;t.addEventListener('input',function(){e[key]=t.value;save();});l.appendChild(t);f.appendChild(l);}
       ta('Organisation / consigne','desc','');
       ta('Évolution','vars','');
       ta('Régulation','reg','');
       ta('Comportements attendus','comp','');
-      var l2=document.createElement('label');l2.textContent='Matériel et effectif';var m2=document.createElement('input');m2.type='text';m2.value=e.mat||'';m2.addEventListener('input',function(){e.mat=m2.value;save();});l2.appendChild(m2);
-      var n2=document.createElement('input');n2.type='text';n2.value=e.nb||'';n2.addEventListener('input',function(){e.nb=n2.value;save();});l2.appendChild(n2);f.appendChild(l2);
+      function inp1(lab,key){var l=document.createElement('label');l.textContent=lab;var m=document.createElement('input');m.type='text';m.value=e[key]||'';m.addEventListener('input',function(){e[key]=m.value;save();});l.appendChild(m);f.appendChild(l);}
+      inp1('Matériel','mat');inp1('Effectif','nb');
       f.appendChild(teamsUI(e));b.appendChild(f);card.appendChild(b);
       var sv=document.createElement('button');sv.type='button';sv.className='btn primary xsave';
       function svLab(){sv.textContent=e.tlId?'\u2714 Enregistré dans la bibliothèque \u00B7 mettre à jour':'\u2605 Enregistrer cet exercice dans la bibliothèque';}
