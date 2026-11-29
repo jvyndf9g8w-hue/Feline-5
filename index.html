@@ -5383,7 +5383,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       var sc=document.createElement('div');sc.className='sxs';
       var le=e.lib?byId(e.lib):null;
       var dsel0=e.drill&&window.__drillThumb?window.__drillThumb(e.drill):null;
-      if(dsel0){var cd=document.createElement('div');cd.className='hint';cd.textContent='Schéma d\u2019entraînement';sc.appendChild(cd);halfCrop(dsel0);capH(dsel0,150);dsel0.addEventListener('click',function(){window.__exoOpen(s.id,e.id,e.drill,e.name);});sc.appendChild(dsel0);}
+      if(dsel0){var cd=document.createElement('div');cd.className='hint';cd.textContent='Schéma d\u2019entraînement';sc.appendChild(cd);halfCrop(dsel0);capH(dsel0,112);dsel0.addEventListener('click',function(){window.__exoOpen(s.id,e.id,e.drill,e.name);});sc.appendChild(dsel0);}
       if(le){var tv=thumb(le);capH(tv,150);tv.addEventListener('click',function(){openSchema(s,e,'play');});var cd2=document.createElement('div');cd2.className='hint';cd2.textContent='Schéma tactique : « '+(le.title||'Sans titre')+' » · '+le.frames.length+' étape'+(le.frames.length>1?'s':'');sc.appendChild(cd2);sc.appendChild(tv);}
       if(!dsel0&&!le){var no=document.createElement('div');no.className='none';no.textContent='Aucun schéma associé';sc.appendChild(no);}
       var dsel=document.createElement('select');drillOptions(dsel,e.drill);dsel.setAttribute('aria-label','Schéma d\u2019entraînement');
@@ -5741,7 +5741,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     for(var i=0;i<s.ex.length;i++){
       var e=s.ex[i],le=thumbFor(e);
       var TW=le?420:0,TH=0,gap=le?24:0;
-      if(le){var vbp=(le.getAttribute('viewBox')||'0 0 1.38 1').split(' '),rt=(+vbp[3])/(+vbp[2]);TH=Math.round(TW*rt);if(TH>270){TH=270;TW=Math.round(TH/rt);}}
+      if(le){var vbp=(le.getAttribute('viewBox')||'0 0 1.38 1').split(' '),rt=(+vbp[3])/(+vbp[2]);TH=Math.round(TW*rt);if(TH>203){TH=203;TW=Math.round(TH/rt);}}
       var txW=PW-2*M-TW-gap-20;
       var lines=[];
       [['Organisation',e.desc],['Variables',e.vars],['À travailler',e.pts],['Régulation',e.reg],['Comportements attendus',e.comp],['Matériel',e.mat],['Effectif',e.nb]].forEach(function(z){if(z[1])lines.push([z[0]+' : ',z[1]]);});
