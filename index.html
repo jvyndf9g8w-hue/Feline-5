@@ -774,6 +774,12 @@ body.phone .calgrid .cs small{display:none}
 .sx .sxf label{color:#3a5caf}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sgrid label{color:#fff!important}}
 :root[data-theme="dark"] .sgrid label{color:#fff!important}
+
+#insTh{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+#insTh .insfs{display:grid;gap:3px;font:700 11px/1 var(--disp);letter-spacing:.07em;text-transform:uppercase;min-width:130px;flex:1 1 130px}
+#insTh select{width:100%;min-height:42px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font:500 15px/1 system-ui}
+#insTh .insrs{min-height:42px}
+.sxf .sxkw{grid-column:1/-1}
 #pdfView{position:fixed;inset:0;z-index:130;background:#0b1020;display:flex;flex-direction:column}
 #pdfView[hidden]{display:none}
 #pdfView .pvh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:calc(env(safe-area-inset-top,0px) + 26px) 14px 10px;color:#fff}
@@ -1585,7 +1591,7 @@ svg#board>rect{fill:transparent!important}
 <div id="sessBanner" role="status"><span id="sbTxt"></span><button type="button" class="btn primary" id="sbOk">Associer ce schéma et revenir à la séance</button><button type="button" class="btn" id="sbNo">Annuler</button></div>
   <div id="pdfView" role="dialog" aria-modal="true" aria-label="Aperçu PDF" hidden><div class="pvh"><button type="button" class="btn" id="pvClose">&#10005; Fermer</button><strong id="pvTitle"></strong><span class="grow"></span><button type="button" class="btn primary" id="pvShare">Envoyer / enregistrer le PDF</button></div><div class="pvb" id="pvBody"></div></div>
 <div id="impBox" role="dialog" aria-modal="true" aria-label="Importer" hidden><div class="insbox"><div class="insh"><strong>Importer une séance ou un exercice</strong><span class="grow"></span><button type="button" class="btn" id="impX">&#10005; Fermer</button></div><p class="hint">Colle un lien reçu, ou choisis un PDF envoyé depuis cette appli.</p><textarea id="impTxt" rows="3" placeholder="Colle le lien ici…"></textarea><div class="autorow"><button type="button" class="btn" id="impRead">Lire le lien</button><label class="btn" for="impFile">&#128196; Choisir un PDF</label><input id="impFile" type="file" accept="application/pdf,.pdf" hidden></div><p class="hint" id="impPrev" aria-live="polite"></p><div class="insf"><span class="grow"></span><button type="button" class="btn primary" id="impOk" disabled>Ajouter à ma bibliothèque</button></div></div></div>
-<div id="insLib" role="dialog" aria-modal="true" aria-label="Insérer des exercices" hidden><div class="insbox"><div class="insh"><strong id="insT">Insérer depuis la bibliothèque</strong><span class="grow"></span><button type="button" class="btn" id="insX">&#10005; Fermer</button></div><input id="insQ" type="search" placeholder="Rechercher un exercice…" aria-label="Rechercher"><div class="slist" id="insTh"></div><ul class="liblist" id="insL"></ul><div class="insf"><span class="hint" id="insN"></span><span class="grow"></span><button type="button" class="btn primary" id="insOk">Insérer</button></div></div></div>
+<div id="insLib" role="dialog" aria-modal="true" aria-label="Insérer des exercices" hidden><div class="insbox"><div class="insh"><strong id="insT">Insérer depuis la bibliothèque</strong><span class="grow"></span><button type="button" class="btn" id="insX">&#10005; Fermer</button></div><input id="insQ" type="search" placeholder="Rechercher (titre, mot-clé…)" aria-label="Rechercher"><div class="slist" id="insTh"></div><ul class="liblist" id="insL"></ul><div class="insf"><span class="hint" id="insN"></span><span class="grow"></span><button type="button" class="btn primary" id="insOk">Insérer</button></div></div></div>
 <div id="sessRun" role="dialog" aria-modal="true" aria-label="Séance en cours"></div>
 <div id="sessPrint"></div>
 <script>
@@ -5609,7 +5615,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       ta('Régulation','reg','');
       ta('Comportements attendus','comp','');
       function inp1(lab,key){var l=document.createElement('label');l.textContent=lab;var m=document.createElement('input');m.type='text';m.value=e[key]||'';m.addEventListener('input',function(){e[key]=m.value;save();});l.appendChild(m);f.appendChild(l);}
-      inp1('Matériel','mat');inp1('Effectif','nb');
+      inp1('Matériel','mat');inp1('Effectif','nb');inp1('Mots-clés (séparés par des virgules)','kw');f.lastChild.className='sxkw';
       f.appendChild(teamsUI(e));b.appendChild(f);card.appendChild(b);
       var sv=document.createElement('button');sv.type='button';sv.className='btn primary xsave';
       function svLab(){sv.textContent=e.tlId?'\u2714 Enregistré dans la bibliothèque \u00B7 mettre à jour':'\u2605 Enregistrer cet exercice dans la bibliothèque';}
@@ -5683,21 +5689,34 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
   /* insertion d'exercices de la bibliothèque */
   var insMode='add',insSel=[],insTheme='*';
   function openIns(mode){
-    insMode=mode;insSel=[];insTheme='*';tlLoad();$('#insQ').value='';$('#insT').textContent=mode==='new'?'Séance rapide : choisis tes exercices':'Insérer depuis la bibliothèque';
+    insMode=mode;insSel=[];insTheme='*';insCat='';insKw='';tlLoad();$('#insQ').value='';$('#insT').textContent=mode==='new'?'Séance rapide : choisis tes exercices':'Insérer depuis la bibliothèque';
     $('#insLib').hidden=false;insRender();
   }
-  function insPool(){var out=[];TL.items.forEach(function(it){if(it.kind==='ex')out.push(it);else if(it.kind==='ses'&&it.data&&Array.isArray(it.data.ex)){it.data.ex.forEach(function(e,i){out.push({id:it.id+':'+i,kind:'ex',title:(e.name||e.title||'Exercice')+' ('+(it.title||it.data.title||'séance')+')',theme:it.theme||'',data:e});});}});return out;}
+  function insPool(){var out=[];TL.items.forEach(function(it){if(it.kind==='ex')out.push(it);else if(it.kind==='ses'&&it.data&&Array.isArray(it.data.ex)){it.data.ex.forEach(function(e,i){out.push({id:it.id+':'+i,kind:'ex',title:(e.name||e.title||'Exercice')+' ('+(it.title||it.data.title||'séance')+')',theme:e.th||it.theme||'',cat:e.cat||it.cat||'',data:e});});}});return out;}
+  function kwList(d){return String((d&&d.kw)||'').split(/[,;\n]+/).map(function(x){return x.trim();}).filter(Boolean);}
+  function exMatch(it,q){if(!q)return true;var d=it.data||{};var h=((it.title||'')+' '+(d.kw||'')+' '+(d.desc||'')+' '+(d.type||'')+' '+(it.theme||d.th||'')).toLowerCase();return q.split(/\s+/).every(function(w){return h.indexOf(w)>=0;});}
+  var insCat='',insKw='';
   function insRender(){
     var th=$('#insTh');th.innerHTML='';
-    function chip(l,v){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=l;b.setAttribute('aria-current',String(insTheme===v));b.addEventListener('click',function(){insTheme=v;insRender();});th.appendChild(b);}
-    chip('Tous','*');TL.themes.forEach(function(t){chip(t,t);});chip('Sans thématique','');
+    function sel(lab,opts,val,fn){var w=document.createElement('label');w.className='insfs';var sp=document.createElement('span');sp.textContent=lab;w.appendChild(sp);var x=document.createElement('select');opts.forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];x.appendChild(op);});x.value=val;x.addEventListener('change',function(){fn(x.value);insRender();});w.appendChild(x);th.appendChild(w);return x;}
+    var pool0=insPool();
+    function cntT(v){return pool0.filter(function(it){return themeMatch(v,it.theme||'');}).length;}
+    var par=insTheme==='*'||insTheme===''?insTheme:String(insTheme).split(SEP)[0];
+    var tops=[['*','Toutes']].concat(TL.themes.filter(function(t){return t.indexOf(SEP)<0;}).map(function(t){return [t,t+' ('+cntT(t)+')'];})).concat([['','Sans thématique']]);
+    sel('Thématique',tops,par,function(v){insTheme=v;});
+    var subs=(par&&par!=='*'&&par!=='')?TL.themes.filter(function(t){return t.indexOf(par+SEP)===0;}):[];
+    if(subs.length)sel('Sous-thématique',[[par,'Toutes']].concat(subs.map(function(t){return [t,t.split(SEP)[1]+' ('+cntT(t)+')'];})),insTheme,function(v){insTheme=v;});
+    sel('Catégorie',[['','Toutes']].concat(CATS.map(function(c){return [c,c];})),insCat,function(v){insCat=v;});
+    var kws={};pool0.forEach(function(it){kwList(it.data).forEach(function(k){kws[k.toLowerCase()]=k;});});
+    var kl=Object.keys(kws).sort();if(kl.length)sel('Mot-clé',[['','Tous']].concat(kl.map(function(k){return [k,kws[k]];})),insKw,function(v){insKw=v;});
+    var rs=document.createElement('button');rs.type='button';rs.className='btn insrs';rs.textContent='Réinitialiser';rs.addEventListener('click',function(){insTheme='*';insCat='';insKw='';$('#insQ').value='';insRender();});th.appendChild(rs);
     var qq=($('#insQ').value||'').toLowerCase(),ul=$('#insL');ul.innerHTML='';
-    var items=insPool().filter(function(it){return (insTheme==='*'||(it.theme||'')===insTheme)&&(!qq||(it.title||'').toLowerCase().indexOf(qq)>=0);});
+    var items=pool0.filter(function(it){return themeMatch(insTheme,it.theme||'')&&(!insCat||(it.cat||(it.data&&it.data.cat)||'')===insCat)&&(!insKw||kwList(it.data).some(function(k){return k.toLowerCase()===insKw.toLowerCase();}))&&exMatch(it,qq);});
     if(!items.length){var li=document.createElement('li');li.className='hint';li.textContent=TL.items.some(function(i){return i.kind==='ex';})?'Aucun exercice dans cette sélection.':'Aucun exercice enregistré : sur un exercice de séance, touche « ★ Biblio » pour l\u2019ajouter ici.';ul.appendChild(li);}
     items.forEach(function(it){
       var li=document.createElement('li');li.className='insi';var k=insSel.indexOf(it.id);li.setAttribute('aria-selected',String(k>=0));
       var nb=document.createElement('span');nb.className='insn';nb.textContent=k>=0?String(k+1):'+';li.appendChild(nb);
-      var tx=document.createElement('span');tx.className='inst';tx.innerHTML='<b></b><small></small>';tx.firstChild.textContent=it.title||'Exercice';tx.lastChild.textContent=(it.data.type||'')+' · '+(+it.data.min||0)+' min'+(it.theme?' · '+it.theme:'');li.appendChild(tx);
+      var tx=document.createElement('span');tx.className='inst';tx.innerHTML='<b></b><small></small>';tx.firstChild.textContent=it.title||'Exercice';tx.lastChild.textContent=(it.data.type||'')+' · '+(+it.data.min||0)+' min'+(it.theme?' · '+it.theme.replace(SEP,' – '):'')+(kwList(it.data).length?' · #'+kwList(it.data).join(' #'):'');li.appendChild(tx);
       li.addEventListener('click',function(){var j=insSel.indexOf(it.id);if(j>=0)insSel.splice(j,1);else insSel.push(it.id);insRender();});
       ul.appendChild(li);
     });
@@ -6047,7 +6066,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     if(tpar&&SUBT[tpar]){chip('Tout '+tpar,tpar,cnt(tpar),tsb);TL.themes.forEach(function(t){if(t.indexOf(tpar+SEP)===0)chip(t.split(SEP)[1],t,cnt(t),tsb);});}
     $('#tlRenTheme').disabled=$('#tlDelTheme').disabled=(tlSel==='*'||tlSel==='');
     var q=($('#tlSearch').value||'').trim().toLowerCase(),ul=$('#tlList');ul.innerHTML='';
-    var items=TL.items.filter(function(i){return i.kind==='ex'&&themeMatch(tlSel,i.theme||'')&&(!q||(i.title||'').toLowerCase().indexOf(q)>=0);});
+    var items=TL.items.filter(function(i){return i.kind==='ex'&&themeMatch(tlSel,i.theme||'')&&exMatch(i,q);});
     if(!items.length){var li=document.createElement('li');li.className='hint';li.textContent=TL.items.length?'Rien dans cette thématique.':'Aucun exercice enregistré : touche ★ sur un exercice de ta séance.';ul.appendChild(li);return;}
     items.forEach(function(it){
       var li=document.createElement('li');li.className='tl-i';li.style.setProperty('--tc',it.kind==='ex'?tcol(it.data.type):'#0a6b87');
