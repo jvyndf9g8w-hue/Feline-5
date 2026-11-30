@@ -1532,8 +1532,8 @@ svg#board>rect{fill:transparent!important}
         <button type="button" class="btn" id="sPrint">Imprimer</button>
         <button type="button" class="btn" id="sLink">&#128279; Envoyer par lien</button>
         <button type="button" class="btn" id="sImp">&#128229; Importer (lien ou PDF)</button>
-        <button type="button" class="btn primary" id="sUpd" hidden>&#128190; Mettre à jour la séance enregistrée</button>
-        <button type="button" class="btn" id="sToLib">Enregistrer la séance en bibliothèque</button>
+        <button type="button" class="btn primary" id="sUpd">&#128190; Enregistrer la séance complète</button>
+        <button type="button" class="btn" id="sToLib" hidden style="display:none">Enregistrer la séance en bibliothèque</button>
         <a class="btn wa" id="sWa" target="_blank" rel="noopener">Résumé WhatsApp</a>
         <button type="button" class="btn" id="sCopy">Copier le résumé</button>
         <button type="button" class="btn" id="sDup">Dupliquer la séance</button>
@@ -6057,7 +6057,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
   function findLib(s){tlLoad();for(var i=0;i<TL.items.length;i++)if(s.tlId&&TL.items[i].id===s.tlId&&TL.items[i].kind==='ses')return TL.items[i];return null;}
   window.__sUpdBtn=function(){updBtn();};
   document.addEventListener('click',function(){setTimeout(updBtn,0);},true);
-  function updBtn(){var b=$('#sUpd');if(!b)return;var s=cs(),it=s&&findLib(s);var dirty=!!(it&&s.tlSig!==sesSig(s));b.hidden=!dirty;}
+  function updBtn(){var b=$('#sUpd');if(!b)return;var s=cs(),it=s&&findLib(s);var dirty=!!(it&&s.tlSig!==sesSig(s));b.hidden=!s;b.textContent=!it?'\uD83D\uDCBE Enregistrer la séance complète':(dirty?'\uD83D\uDCBE Mettre à jour la séance enregistrée':'\u2714 Séance enregistrée \u00B7 mettre à jour');b.className='btn'+(!it||dirty?' primary':'');}
   function saveSesLib(s){
     var c=JSON.parse(JSON.stringify(s));delete c.tlId;delete c.tlSig;c.id=sid();c.ex.forEach(function(e){e.id=sid();delete e.st;delete e.tlId;});
     var it=findLib(s);
