@@ -5917,6 +5917,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
   function svgImg(svg,w,h){
     return new Promise(function(res){
       var c=svg.cloneNode(true);c.setAttribute('width',w);c.setAttribute('height',h);
+      Array.prototype.forEach.call(c.querySelectorAll('rect,polygon'),function(el){var f=(el.getAttribute('fill')||'').toLowerCase();if(f==='#143466'||f==='#0a68fe'||f==='#e9147f'||f==='#d7dfe8')el.setAttribute('fill-opacity','0.7');});
       var xml=new XMLSerializer().serializeToString(c);
       var im=new Image();im.onload=function(){res(im);};im.onerror=function(){res(null);};
       im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
