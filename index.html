@@ -1015,6 +1015,13 @@ body.awork #sessBanner{display:none!important}
 .vsrow .dot{width:12px;height:12px;border-radius:50%;background:#5576C6;flex:none}.vsrow .dot.t2{background:#ed1680}
 .vsrow .p{flex:1;min-width:0}.vsrow .x{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:50%;width:28px;height:28px;cursor:pointer}
 .vslog table{width:100%;border-collapse:collapse}.vslog td,.vslog th{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.15);text-align:left}.vslog td.n,.vslog th.n{text-align:center;width:60px}
+.vspos{background:rgba(0,0,0,.2);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.vsph{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}
+.vspb{display:grid;grid-template-columns:1fr auto 1fr;gap:6px}
+.vspb .vb{min-height:48px}.vspb .p1.on{background:#3A5CAF;color:#fff;outline:3px solid #fff}.vspb .p2.on{background:#ed1680;color:#fff;outline:3px solid #fff}.vspb .vb.on{outline:3px solid #fff}
+.vsbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:rgba(255,255,255,.15)}.vsbar i{display:block;height:100%}
+.vsruler b.ps{position:absolute;bottom:0;height:5px;opacity:.9}
+.vsman{display:flex;gap:6px;flex-wrap:wrap}.vsman input{flex:1 1 100px;min-width:0;border-radius:8px;border:0;padding:0 8px;min-height:38px}
 @media(max-width:1000px){.vsgrid{grid-template-columns:1fr 1fr}.vscenter{grid-column:1/3;grid-row:1}}
 @media(max-width:620px){.vsgrid{grid-template-columns:1fr}.vscenter{grid-column:1}}
 #testPage{display:none;gap:10px;color:#fff}
@@ -1159,6 +1166,7 @@ svg#board>rect{fill:transparent!important}
           <input type="range" id="vsSeek" min="0" max="1000" value="0" aria-label="Position dans la vidéo">
           <div class="vsruler" id="vsRuler"></div>
           <div class="vsbtns"><button type="button" class="vb" id="vsB5">&#9198; &minus;5 s</button><button type="button" class="vb" id="vsBf">&#9664;|</button><button type="button" class="vb big" id="vsPlay">&#9654;</button><button type="button" class="vb" id="vsFf">|&#9654;</button><button type="button" class="vb" id="vsF5">+5 s &#9197;</button><button type="button" class="vb" id="vsRate">×1</button><span class="vst" id="vsTime">0:00</span></div>
+          <div class="vspos" id="vsPos"><div class="vsph"><b>⚪ Possession de balle</b><span id="vsPosT"></span></div><div class="vspb"><button type="button" class="vb p1" id="vsP1">Équipe 1</button><button type="button" class="vb" id="vsP0">Balle libre / arrêt</button><button type="button" class="vb p2" id="vsP2">Équipe 2</button></div><div class="vsbar" id="vsBar"></div></div>
           <div class="vsmk"><input type="text" id="vsMkN" placeholder="Nom du marqueur (optionnel)"><button type="button" class="vb" id="vsMkAdd">&#9873; Marqueur</button></div>
           <div class="vsmks" id="vsMks"></div>
         </div>
@@ -3962,7 +3970,7 @@ $('#fsLibClose').addEventListener('click',closeFsLib);
   drop.addEventListener('drop',function(e){load(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]);});
   vid.addEventListener('loadeddata',function(){try{if(vid.currentTime<0.05)vid.currentTime=0.05;}catch(_){}});
   vid.addEventListener('loadedmetadata',function(){seek.max=String(Math.round((vid.duration||0)*10));});
-  vid.addEventListener('timeupdate',function(){
+  vid.addEventListener('timeupdate',function(){posUi();
     $('#vidTime').textContent=fmt(vid.currentTime)+' / '+fmt(vid.duration||0);
     seek.value=String(Math.round(vid.currentTime*10));
   });
@@ -6640,6 +6648,10 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   function L(n,c){return {n:n,c:c||[],lock:true};}
   function mk(a,f){return a.map(function(n){return L(n,f?f():[]);});}
+  function errDef(){
+    var cons=function(){return mk(['But encaissé','Jet de 7 m concédé','Exclusion 2 min','Sans conséquence']);};
+    return L('Erreur défensive',mk(['Perte de duel','Mauvaise entraide','But sur décalage','Défaut d’alignement','Retard de sortie / aide tardive','Défaut de communication','Repli défensif trop lent'],cons));
+  }
   function defTree(){
     var res=['But','Arrêt gardienne','Poteau / barre','Dehors','Contré'];
     var R=function(){return mk(res);};
@@ -6650,7 +6662,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     return [
       L('Tir',[L('À 6 m',S1()),L('À 9 m',S1()),L('Aile',S1()),L('Jet de 7 m',R()),L('Contre-attaque',mk(['1re vague','2e vague','Montée de balle'],R))]),
       L('Perte de balle',mk(['Passe ratée','Marcher','Reprise de dribble','Passage en force','Interception adverse','Ballon sorti','Faute en attaque'],perte)),
-      L('Défense',mk(['Interception','Contre','Récupération de balle','Faute provoquée','Jet de 7 m provoqué'])),
+      L('Défense',mk(['Interception','Contre','Récupération de balle','Faute provoquée','Jet de 7 m provoqué']).concat([errDef()])),
       L('Gardienne',[L('Arrêt',mk(['À 6 m','À 9 m','Aile','Jet de 7 m','Contre-attaque'])),L('Relance rapide',mk(['Réussie','Perdue']))]),
       L('Sanction',mk(['Exclusion 2 min','Carton jaune','Carton rouge','Jet de 7 m concédé','Temps mort']))
     ];
@@ -6659,7 +6671,9 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k));if(v)return v;}catch(_){}return d;}
   function sv(){try{localStorage.setItem(K,JSON.stringify(tree));localStorage.setItem(KC,JSON.stringify(cur));}catch(_){}}
   tree=ld(K,null)||defTree();
-  cur=ld(KC,null)||{n1:'Équipe 1',n2:'Équipe 2',ev:[],mk:[],id:1,vn:''};
+  (function(){for(var i=0;i<tree.length;i++)if(tree[i].n==='Défense'){var f=false;tree[i].c.forEach(function(c){if(c.n==='Erreur défensive')f=true;});if(!f)tree[i].c.push(errDef());}})();
+  cur=ld(KC,null)||{n1:'Équipe 1',n2:'Équipe 2',ev:[],mk:[],id:1,vn:'',ps:[]};
+  if(!cur.ps)cur.ps=[];
   function nodeAt(p){var l=tree;for(var i=0;i<p.length;i++){var f=null;for(var j=0;j<l.length;j++)if(l[j].n===p[i]){f=l[j];break;}if(!f)return [];l=f.c;}return l;}
   function fmt(t){t=Math.max(0,t||0);var m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(0).replace(/^(\d)$/,'$1');}
   function fmt2(t){t=Math.max(0,t||0);var m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s;}
@@ -6691,6 +6705,11 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
         e.appendChild(lk);e.appendChild(x);w.appendChild(e);}
       g.appendChild(w);});
     host.appendChild(g);
+    var mn=el('div','vsman'),mi=el('input');mi.placeholder=p.length?'Action manuelle dans « '+p[p.length-1]+' »':'Action manuelle (texte libre)';
+    var mb=el('button','vb','✔ Enregistrer'),mg=el('button','vb','+ Garder comme ligne');mb.type=mg.type='button';
+    mb.onclick=function(){var t=mi.value.trim();if(!t){mi.focus();return;}log(team,p.concat(t));};
+    mg.onclick=function(){var t=mi.value.trim();if(!t){mi.focus();return;}list.push({n:t,c:[],lock:false});sv();all();};
+    mi.onkeydown=function(e){if(e.key==='Enter')mb.onclick();};mn.appendChild(mi);mn.appendChild(mb);mn.appendChild(mg);host.appendChild(mn);
     if(edit){var a=el('div','vsadd'),ai=el('input');ai.placeholder=p.length?'Nouvelle précision dans « '+p[p.length-1]+' »':'Nouvelle ligne de stat (virgules = plusieurs)';
       var ab=el('button','vb','+');ab.type='button';
       ab.onclick=function(){ai.value.split(',').forEach(function(t){t=t.trim();if(t)list.push({n:t,c:[],lock:false});});sv();all();};
@@ -6700,6 +6719,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   function ruler(){
     var r=$('#vsRuler');r.innerHTML='';var d=vid.duration;if(!d||!isFinite(d))return;
     function tick(t,c,title){var i=el('i',c);i.style.left=(t/d*100)+'%';i.title=title;i.onclick=function(){vid.currentTime=Math.max(0,t-3);};r.appendChild(i);}
+    cur.ps.forEach(function(g){var e=g.e==null?Math.max(g.s,vid.currentTime||0):g.e,b=el('b','ps');b.style.left=(g.s/d*100)+'%';b.style.width=(Math.max(0,e-g.s)/d*100)+'%';b.style.background=g.team===2?'#ed1680':'#5576C6';r.appendChild(b);});
     cur.ev.forEach(function(e){tick(e.t,e.team===2?'t2':'',fmt2(e.t)+' '+e.p.join(' › '));});
     cur.mk.forEach(function(m){tick(m.t,'mk',fmt2(m.t)+' '+m.n);});
   }
@@ -6716,6 +6736,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
       var m={};ev.forEach(function(e){var k=e.p.join(' › ');(m[k]=m[k]||{1:0,2:0})[e.team]++;});
       var t=el('table'),th=el('tr');th.appendChild(el('th',null,'Action'));th.appendChild(el('th','n',cur.n1));th.appendChild(el('th','n',cur.n2));t.appendChild(th);
       Object.keys(m).sort().forEach(function(k){var tr=el('tr');tr.appendChild(el('td',null,k));tr.appendChild(el('td','n',String(m[k][1]||'')));tr.appendChild(el('td','n',String(m[k][2]||'')));t.appendChild(tr);});
+      var pa=tot();if(pa[1]||pa[2]){var tr=el('tr');tr.appendChild(el('td',null,'Possession de balle (min:s)'));tr.appendChild(el('td','n',fmt2(pa[1])));tr.appendChild(el('td','n',fmt2(pa[2])));t.insertBefore(tr,t.children[1]||null);}
       h.appendChild(t);return;}
     ev.slice().sort(function(a,b){return a.t-b.t;}).forEach(function(e){
       var r=el('div','vsrow'),tm=el('button','tm',fmt2(e.t));tm.type='button';tm.onclick=function(){vid.currentTime=Math.max(0,e.t-3);};
@@ -6723,7 +6744,17 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
       r.appendChild(el('span','p',(e.team===1?cur.n1:cur.n2)+' · '+e.p.join(' › ')));
       var x=el('button','x','×');x.type='button';x.onclick=function(){cur.ev.splice(cur.ev.indexOf(e),1);sv();all();};r.appendChild(x);h.appendChild(r);});
   }
-  function all(){panel(1);panel(2);ruler();marks();logv();}
+  function openSeg(){var l=cur.ps[cur.ps.length-1];return l&&l.e==null?l:null;}
+  function setPos(team){var t=Math.round(now()*10)/10,o=openSeg();if(o){if(o.team===team)return;o.e=Math.max(o.s,t);}if(team)cur.ps.push({team:team,s:t,e:null});sv();posUi();ruler();logv();}
+  function tot(){var a={1:0,2:0},t=now();cur.ps.forEach(function(g){var e=g.e==null?Math.max(g.s,t):g.e;a[g.team]+=Math.max(0,e-g.s);});return a;}
+  function posUi(){var o=openSeg(),a=tot(),sum=a[1]+a[2];
+    $('#vsP1').className='vb p1'+(o&&o.team===1?' on':'');$('#vsP2').className='vb p2'+(o&&o.team===2?' on':'');$('#vsP0').className='vb'+(!o?' on':'');
+    $('#vsP1').textContent=cur.n1;$('#vsP2').textContent=cur.n2;
+    var p1=sum?Math.round(a[1]/sum*100):0,p2=sum?100-p1:0;
+    $('#vsPosT').textContent=(o?'Balle : '+(o.team===1?cur.n1:cur.n2)+' · ':'Balle libre · ')+cur.n1+' '+fmt2(a[1])+' ('+p1+' %) — '+cur.n2+' '+fmt2(a[2])+' ('+p2+' %)';
+    var b=$('#vsBar');b.innerHTML='';[[1,'#3A5CAF',p1],[2,'#ed1680',p2]].forEach(function(x){var i=el('i');i.style.width=x[2]+'%';i.style.background=x[1];b.appendChild(i);});}
+  $('#vsP1').onclick=function(){setPos(1);};$('#vsP2').onclick=function(){setPos(2);};$('#vsP0').onclick=function(){setPos(0);};
+  function all(){panel(1);panel(2);ruler();marks();logv();posUi();}
   function load(f){
     if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);vid.src=url;vid.hidden=false;$('#vsCtl').hidden=false;$('#vsDrop').style.display='none';
     cur.vn=f.name;sv();$('#vsNote').textContent='Vidéo : '+f.name;
@@ -6745,7 +6776,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   $('#vsNew').onclick=function(){
     if(!confirm('Effacer les actions et marqueurs de cette analyse ?\nLes lignes de stats verrouillées 🔒 sont conservées, les autres sont retirées.'))return;
     (function pr(l){for(var i=l.length-1;i>=0;i--){if(!l[i].lock)l.splice(i,1);else pr(l[i].c);}})(tree);
-    cur.ev=[];cur.mk=[];cur.id=1;pos={1:[],2:[]};sv();all();};
+    cur.ev=[];cur.mk=[];cur.ps=[];cur.id=1;pos={1:[],2:[]};sv();all();};
   $('#vsCsv').onclick=function(){
     var rows=['temps_s;temps;equipe;action'];cur.ev.slice().sort(function(a,b){return a.t-b.t;}).forEach(function(e){rows.push([e.t,fmt2(e.t),(e.team===1?cur.n1:cur.n2),e.p.join(' > ')].join(';'));});
     var b=new Blob(['﻿'+rows.join('\n')],{type:'text/csv'}),a=el('a');a.href=URL.createObjectURL(b);a.download='stats-video.csv';document.body.appendChild(a);a.click();a.remove();};
