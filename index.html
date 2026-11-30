@@ -1532,6 +1532,7 @@ svg#board>rect{fill:transparent!important}
         <button type="button" class="btn" id="sPrint">Imprimer</button>
         <button type="button" class="btn" id="sLink">&#128279; Envoyer par lien</button>
         <button type="button" class="btn" id="sImp">&#128229; Importer (lien ou PDF)</button>
+        <button type="button" class="btn primary" id="sUpd" hidden>&#128190; Mettre à jour la séance enregistrée</button>
         <button type="button" class="btn" id="sToLib">Enregistrer la séance en bibliothèque</button>
         <a class="btn wa" id="sWa" target="_blank" rel="noopener">Résumé WhatsApp</a>
         <button type="button" class="btn" id="sCopy">Copier le résumé</button>
@@ -5408,7 +5409,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
   function tcol(t){for(var i=0;i<TYPES.length;i++)if(TYPES[i][0]===t)return TYPES[i][1];return '#888';}
   var SES=[],cur=null,tmr=0;
   function load(){try{var r=localStorage.getItem(SK);SES=r?JSON.parse(r):[];if(!Array.isArray(SES))SES=[];}catch(_){SES=[];}}
-  function store(){try{localStorage.setItem(SK,JSON.stringify(SES));}catch(_){msg('Stockage plein : la séance n\u2019a pas pu être enregistrée.');}}
+  function store(){try{localStorage.setItem(SK,JSON.stringify(SES));}catch(_){msg('Stockage plein : la séance n\u2019a pas pu être enregistrée.');}if(window.__sUpdBtn)window.__sUpdBtn();}
   function msg(t){var m=$('#sMsg');if(m)m.textContent=t||'';}
   function sid(){return 's'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
   function getS(id){for(var i=0;i<SES.length;i++)if(SES[i].id===id)return SES[i];return null;}
@@ -5739,7 +5740,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     [['Échauffement',15,'Échauffement général','Footing, mobilité, jeux de passes.'],['Échauffement',15,'Échauffement avec ballon','Passes en mouvement, tirs d\u2019échauffement, gardiennes comprises.'],['Technique',20,'Atelier technique',''],['Tactique',25,'Exercice tactique (schéma)',''],['Jeu / opposition',10,'Jeu réduit / opposition',''],['Retour au calme',5,'Retour au calme et étirements','']].forEach(function(r){var e=newEx(r[0],r[1]);e.name=r[2];e.desc=r[3];s.ex.push(e);});
     save();renderAll();
   });
-  $('#sDup').addEventListener('click',function(){var s=cs();if(!s)return;var c=JSON.parse(JSON.stringify(s));c.id=sid();c.title=(s.title||'Sans titre')+' (copie)';c.ex.forEach(function(e){e.id=sid();});SES.push(c);cur=c.id;c.updated=Date.now();store();renderAll();msg('Séance dupliquée.');});
+  $('#sDup').addEventListener('click',function(){var s=cs();if(!s)return;var c=JSON.parse(JSON.stringify(s));c.id=sid();delete c.tlId;delete c.tlSig;c.title=(s.title||'Sans titre')+' (copie)';c.ex.forEach(function(e){e.id=sid();});SES.push(c);cur=c.id;c.updated=Date.now();store();renderAll();msg('Séance dupliquée.');});
   var dArm=0;
   $('#sDel').addEventListener('click',function(){var s=cs();if(!s)return;var b=this;if(!dArm){dArm=1;b.textContent='Confirmer la suppression';setTimeout(function(){dArm=0;b.textContent='Supprimer la séance';},3000);return;}
     dArm=0;b.textContent='Supprimer la séance';SES=SES.filter(function(x){return x.id!==s.id;});cur=SES.length?SES[0].id:null;store();renderAll();});
@@ -6052,12 +6053,21 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     TL.items.unshift(it);e.tlId=it.id;save();tlStore();tlRender();
     msg('Exercice « '+it.title+' » enregistré dans la bibliothèque'+(curTheme()?' (thématique « '+curTheme()+' »)':'')+'.');return false;
   }
+  function sesSig(s){var c=JSON.parse(JSON.stringify(s));delete c.id;delete c.updated;delete c.tlId;delete c.tlSig;(c.ex||[]).forEach(function(e){delete e.st;delete e.tlId;});return JSON.stringify(c);}
+  function findLib(s){tlLoad();for(var i=0;i<TL.items.length;i++)if(s.tlId&&TL.items[i].id===s.tlId&&TL.items[i].kind==='ses')return TL.items[i];return null;}
+  window.__sUpdBtn=function(){updBtn();};
+  document.addEventListener('click',function(){setTimeout(updBtn,0);},true);
+  function updBtn(){var b=$('#sUpd');if(!b)return;var s=cs(),it=s&&findLib(s);var dirty=!!(it&&s.tlSig!==sesSig(s));b.hidden=!dirty;}
   function saveSesLib(s){
-    var c=JSON.parse(JSON.stringify(s));c.id=sid();c.ex.forEach(function(e){e.id=sid();delete e.st;});
-    TL.items.unshift({id:sid(),kind:'ses',theme:curTheme(),title:s.title||'Séance',data:c,updated:Date.now()});tlStore();tlRender();
+    var c=JSON.parse(JSON.stringify(s));delete c.tlId;delete c.tlSig;c.id=sid();c.ex.forEach(function(e){e.id=sid();delete e.st;delete e.tlId;});
+    var it=findLib(s);
+    if(it){it.data=c;it.title=s.title||'Séance';it.updated=Date.now();s.tlSig=sesSig(s);tlStore();store();tlRender();updBtn();msg('Séance « '+it.title+' » mise à jour dans la bibliothèque.');return;}
+    it={id:sid(),kind:'ses',theme:curTheme(),title:s.title||'Séance',data:c,updated:Date.now()};
+    TL.items.unshift(it);s.tlId=it.id;s.tlSig=sesSig(s);tlStore();store();tlRender();updBtn();
     msg('Séance enregistrée dans la bibliothèque d\u2019entraînement'+(curTheme()?' (thématique « '+curTheme()+' »)':'')+'.');
   }
   $('#sToLib').addEventListener('click',function(){var s=cs();if(s)saveSesLib(s);});
+  $('#sUpd').addEventListener('click',function(){var s=cs();if(s)saveSesLib(s);});
   function tlRender(){
     var host=$('#tlHost'),pan=$('#tlib');if(pan.parentNode!==host)host.appendChild(pan);pan.hidden=!cs()&&false;pan.hidden=false;
     var th=$('#tlThemes');th.innerHTML='';var tsb=$('#tlSubs');tsb.innerHTML='';
