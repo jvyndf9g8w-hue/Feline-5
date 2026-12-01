@@ -6823,6 +6823,34 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   (function(){for(var i=0;i<tree.length;i++)if(tree[i].n==='Défense'){var f=false;tree[i].c.forEach(function(c){if(c.n==='Erreur défensive')f=true;});if(!f)tree[i].c.push(errDef());}})();
   cur=ld(KC,null)||{n1:'Équipe 1',n2:'Équipe 2',ev:[],mk:[],id:1,vn:'',ps:[]};
   if(!cur.ps)cur.ps=[];
+  function parseNames(txt){
+    var lines=txt.split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean),out=[],seen={};
+    var HD=/^(n°|n°\.|no|num|numéro|numero|nom|prénom|prenom|joueuse|joueuses|name|poste|maillot|#)$/i,PO=/^(ailier|arri[eè]re|demi|pivot|gardienne|gardien|gb|ag|ad|ar|pv|dc|poste)\b/i;
+    function cellsOf(l){return l.split(/\t|;|,/).map(function(c){return c.replace(/^"|"$/g,'').trim();}).filter(Boolean);}
+    if(lines.length===1){cellsOf(lines[0]).forEach(function(c){add(c);});return out;}
+    lines.forEach(function(l,i){var cs=cellsOf(l);if(!cs.length)return;if(i===0&&cs.some(function(c){return HD.test(c);}))return;
+      var num='',tx=[];cs.forEach(function(c){if(/^\d{1,3}$/.test(c)){if(!num)num=c;}else if(!PO.test(c))tx.push(c);});
+      if(!tx.length)return;add(tx.join(' ')+(num?' ('+num+')':''));});
+    function add(n){n=n.trim().slice(0,40);if(n&&!seen[n.toLowerCase()]){seen[n.toLowerCase()]=1;out.push(n);}}
+    return out;
+  }
+  function openImport(team){
+    var ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:150;background:rgba(5,15,40,.8);display:flex;align-items:center;justify-content:center;padding:14px';
+    var bx=document.createElement('div');bx.style.cssText='background:linear-gradient(100deg,#143466,#1c3f8c 60%,#3a5caf);border:1px solid rgba(121,146,204,.6);border-radius:18px;padding:16px;width:min(560px,100%);max-height:92vh;overflow:auto;color:#fff;display:flex;flex-direction:column;gap:10px';
+    bx.innerHTML='<h3 style="margin:0;font:800 20px var(--disp);text-transform:uppercase">Importer mes joueuses</h3><p style="margin:0;font-size:14px;opacity:.9">Colle ton tableau (depuis Excel, Numbers, Sheets…) ou choisis un fichier CSV / TXT. Une joueuse par ligne ; les colonnes Nom, Prénom, N° et Poste sont reconnues.</p><textarea id="vsImT" rows="7" placeholder="N°\tNom\tPrénom\tPoste&#10;7\tMartin\tLéa\tAilier G&#10;12\tDurand\tInès\tPivot" style="border-radius:10px;border:0;padding:10px;font:15px system-ui;color:#14202b"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="btn" style="cursor:pointer;background:#7992CC;color:#0e2347;font-weight:800">📁 Choisir un fichier<input type="file" id="vsImF" accept=".csv,.txt,.tsv,text/plain,text/csv" hidden></label><select id="vsImTeam" style="min-height:40px;border-radius:10px;border:0;padding:0 8px;color:#143466;font-weight:700"><option value="1">Pour : Équipe 1</option><option value="2">Pour : Équipe 2</option><option value="12">Pour : les deux équipes</option></select><label style="font-size:14px"><input type="checkbox" id="vsImR"> Remplacer la liste actuelle</label></div><div id="vsImP" style="font-size:14px;min-height:20px;opacity:.95"></div><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" id="vsImX" style="background:#7992CC;color:#0e2347;font-weight:800">Annuler</button><button type="button" class="btn" id="vsImOk" style="background:#fff;color:#143466;font-weight:800">Importer</button></div>';
+    ov.appendChild(bx);document.body.appendChild(ov);
+    var ta=bx.querySelector('#vsImT'),tm=bx.querySelector('#vsImTeam'),pv=bx.querySelector('#vsImP');
+    tm.value=String(team);
+    function upd(){var n=parseNames(ta.value);pv.textContent=n.length?n.length+' joueuse(s) détectée(s) : '+n.slice(0,8).join(', ')+(n.length>8?'…':''):'Aucune joueuse détectée pour l’instant.';}
+    ta.oninput=upd;upd();
+    bx.querySelector('#vsImF').onchange=async function(){var f=this.files&&this.files[0];if(!f)return;var buf=await f.arrayBuffer(),t=new TextDecoder('utf-8').decode(buf);if(t.indexOf('\ufffd')>=0){try{t=new TextDecoder('windows-1252').decode(buf);}catch(_){}}
+      if(/\.xlsx?$/i.test(f.name)){pv.textContent='Fichier Excel : ouvre-le, copie les cellules puis colle-les ci-dessus (ou enregistre-le en CSV).';return;}ta.value=t;upd();};
+    function close(){ov.remove();}
+    bx.querySelector('#vsImX').onclick=close;ov.onclick=function(e){if(e.target===ov)close();};
+    bx.querySelector('#vsImOk').onclick=function(){var n=parseNames(ta.value);if(!n.length){ta.focus();return;}var ts=tm.value==='12'?[1,2]:[+tm.value],rp=bx.querySelector('#vsImR').checked;
+      ts.forEach(function(t){if(rp){RO[t]=[];pl[t]='';}n.forEach(function(x){if(RO[t].indexOf(x)<0)RO[t].push(x);});});
+      svr();close();flash(n.length+' joueuse(s) importée(s)');all();};
+  }
   function nodeAt(p){var l=tree;for(var i=0;i<p.length;i++){var f=null;for(var j=0;j<l.length;j++)if(l[j].n===p[i]){f=l[j];break;}if(!f)return [];l=f.c;}return l;}
   function fmt(t){t=Math.max(0,t||0);var m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(0).replace(/^(\d)$/,'$1');}
   function fmt2(t){t=Math.max(0,t||0);var m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s;}
@@ -6844,6 +6872,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     pa.onkeydown=function(e){if(e.key==='Enter'){pa.value.split(',').forEach(function(t){t=t.trim();if(t&&RO[team].indexOf(t)<0)RO[team].push(t);});svr();panel(team);}};
     pa.onchange=function(){pa.value.split(',').forEach(function(t){t=t.trim();if(t&&RO[team].indexOf(t)<0)RO[team].push(t);});svr();panel(team);};
     pr.appendChild(pa);
+    var ib=el('button','c','⇪ Importer un tableau');ib.type='button';ib.onclick=function(){openImport(team);};pr.appendChild(ib);
     if(edit){var im=el('button','c','⇩ Importer mes joueuses');im.type='button';im.onclick=function(){var o=ld('hb-indiv-v1',null),n=0;((o&&o.ps)||[]).forEach(function(q){var t=(q.n||'').trim();if(t&&RO[team].indexOf(t)<0){RO[team].push(t);n++;}});svr();flash(n+' joueuse(s) importée(s)');panel(team);};pr.appendChild(im);}
     host.appendChild(pr);
     var cr=el('div','vscr');
