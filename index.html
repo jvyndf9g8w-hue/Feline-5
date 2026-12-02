@@ -654,7 +654,12 @@ header h1::before{content:"";flex:none;width:42px;height:48px;background:var(--t
 
 body.hwork::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,22,50,.55),rgba(8,22,50,.78));pointer-events:none}
 #homePage{gap:12px}
-.hh{display:flex;align-items:center;gap:16px;color:#fff}
+.hh{display:flex;align-items:center;gap:16px;color:#fff;position:relative}
+.hgear{margin-left:auto;flex:none;width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.06));color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .25s}
+.hgear svg{width:26px;height:26px}.hgear[aria-expanded=true]{background:#ed1680;border-color:#ed1680;transform:rotate(60deg)}
+.hmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;min-width:250px;background:#fff;color:#143466;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,20,.45);padding:8px;display:grid;gap:4px}.hmenu[hidden]{display:none}
+.hmt{font:800 12px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#5576c6;padding:6px 8px}
+.hmenu button{min-height:44px;border:0;border-radius:10px;background:#eef2fb;color:#143466;font:700 15px system-ui;text-align:left;padding:0 12px;cursor:pointer}.hmenu button:active{background:#dbe5f7}
 .hlogo{flex:none;width:62px;height:72px;background:var(--tete-w) center/contain no-repeat}
 .hsep{flex:none;width:2px;align-self:stretch;background:rgba(255,255,255,.7);margin:4px 0}
 .hname h1{margin:0;font-size:clamp(20px,3.6vw,34px);line-height:.98;font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.01em;color:#fff;display:block}
@@ -1093,6 +1098,9 @@ body.lwork #sessBanner{display:none!important}
 .lvseg button.on{background:#f7b500;color:#111}
 .lvqr{left:max(12px,env(safe-area-inset-left));bottom:max(24px,env(safe-area-inset-bottom));min-height:46px;font-size:14px;padding:0 14px}
 .lvqa{left:calc(max(12px,env(safe-area-inset-left)) + 150px)}.lvqr .ic{width:30px;height:30px}.lvqr .ic svg{width:18px;height:18px}
+.lvrew{position:absolute;left:max(12px,env(safe-area-inset-left));right:calc(min(26vw,200px) + 30px);bottom:calc(92px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:6px 12px}
+.lvrew .lvrl{grid-column:1/-1;font-size:13px;font-weight:700}.lvrew input{width:100%;margin:0;accent-color:#ed1680;height:34px}.lvrew button{min-height:36px;border:0;border-radius:10px;background:#ed1680;color:#fff;font-weight:800;padding:0 12px}.lvrew.off button{opacity:.35}
+#livePage[data-st="delay"].lk .lvrew,#livePage.split .lvrew{display:none}
 .lvbot3{position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:10px}
 .lvbot3 .lvgl{position:static;flex:1;min-height:58px;font-size:clamp(16px,2.4vw,22px)}
 .lvbot3 i{display:inline-flex;width:24px;height:24px}.lvbot3 i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1281,7 +1289,7 @@ svg#board>rect{fill:transparent!important}
 
 
   <section id="homePage" aria-label="Accueil">
-    <div class="hh"><span class="devseg" id="devSeg" role="group" aria-label="Affichage"><button type="button" data-dev="phone" title="Affichage téléphone">&#128241; Téléphone</button><button type="button" data-dev="ipad" title="Affichage iPad">iPad</button><button type="button" data-dev="desktop" title="Affichage ordinateur">&#128187; Ordinateur</button></span><span class="hlogo"></span><span class="hsep"></span><div class="hname"><h1>Tactique<br> Training<br> <em>Féline</em></h1><p>Coaching &bull; Handball &bull; Performance</p></div></div>
+    <div class="hh"><span class="devseg" id="devSeg" role="group" aria-label="Affichage"><button type="button" data-dev="phone" title="Affichage téléphone">&#128241; Téléphone</button><button type="button" data-dev="ipad" title="Affichage iPad">iPad</button><button type="button" data-dev="desktop" title="Affichage ordinateur">&#128187; Ordinateur</button></span><span class="hlogo"></span><span class="hsep"></span><div class="hname"><h1>Tactique<br> Training<br> <em>Féline</em></h1><p>Coaching &bull; Handball &bull; Performance</p></div><button type="button" class="hgear" id="hGear" aria-label="Paramètres" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.5 2.3a7.4 7.4 0 011.9.8l2.6-.6 1.6 2.8-1.8 2a7.4 7.4 0 010 2.2l1.8 2-1.6 2.8-2.6-.6a7.4 7.4 0 01-1.9.8L12 21.2l-1.5-2.3a7.4 7.4 0 01-1.9-.8l-2.6.6-1.6-2.8 1.8-2a7.4 7.4 0 010-2.2l-1.8-2 1.6-2.8 2.6.6a7.4 7.4 0 011.9-.8z"/></svg></button><div class="hmenu" id="hMenu" hidden role="menu"><div class="hmt">Paramètres</div><button type="button" role="menuitem" id="hbBackup">&#128190; Sauvegarde &amp; restauration</button></div></div>
     <div class="hheroes">
     <div class="hhero"><div class="hhtxt"><span class="hpill">Accès rapide</span><h2>Créer un schéma tactique</h2><p>Dessiner, animer et préparer tes systèmes de jeu.</p><div class="hbtns"><a class="hcta" href="#page=main">&#9654; Ouvrir l&rsquo;atelier tactique &rarr;</a><button type="button" class="hcta ghost" id="hFs">&#9974; Grand écran</button></div></div><svg viewBox="0 0 360 230" aria-hidden="true" class="htab"><rect x="14" y="14" width="332" height="202" rx="22" fill="#0d2550" stroke="#7992CC" stroke-width="5"/><rect x="26" y="26" width="308" height="178" rx="12" fill="#143466" stroke="#3A5CAF" stroke-width="2"/><g fill="none" stroke="#7992CC" stroke-width="2.4"><path d="M60 190V70h240v120"/><path d="M130 70a50 50 0 00100 0" stroke-dasharray="6 5"/><path d="M110 70a70 70 0 00140 0" stroke="#5576C6"/></g><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M110 150l32-34 28-18"/><path d="M200 150l-14-30 4-28"/><path d="M250 138l-30-24"/></g><g fill="#143466" stroke="#fff" stroke-width="2.6"><circle cx="110" cy="150" r="7"/><circle cx="170" cy="98" r="7"/><circle cx="200" cy="150" r="7"/><circle cx="190" cy="92" r="7"/><circle cx="250" cy="138" r="7"/><circle cx="220" cy="114" r="7"/></g><path d="M300 120l46-48" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div>
     <div class="hhero hhero2"><div class="hhtxt"><span class="hpill">Accès rapide</span><h2>Créer une séance d&rsquo;entraînement</h2><p>Construire, modifier et lancer tes séances.</p><div class="hbtns"><button type="button" class="hcta" id="hNewSes">&#43; Nouvelle séance</button><a class="hcta ghost" href="#page=seance">&#9998; Modifier une séance</a></div></div><svg viewBox="0 0 120 120" class="htab" aria-hidden="true"><g fill="none" stroke="#7992CC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="16" width="72" height="92" rx="10" fill="#0d2550"/><path d="M46 16v-6h28v6"/><path d="M40 46h12M40 66h12M40 86h12" stroke="#fff"/><path d="M60 46h20M60 66h20M60 86h14"/></g></svg></div>
@@ -1296,7 +1304,6 @@ svg#board>rect{fill:transparent!important}
       <a class="ht2 hterr" href="#page=terrain"><span class="ti"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="44" height="28" rx="2"/><path d="M24 2v28"/><circle cx="24" cy="16" r="4"/><path d="M2 9a8 8 0 010 14M46 9a8 8 0 000 14"/></svg></span><span class="hterrt"><b>Mode terrain</b><span class="td">Chrono, score et stats en direct sur le terrain.</span></span><span class="hdirect">&#9679; Direct</span></a>
 <a class="ht2 hterr hpma" href="#page=pma"><span class="ti"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="18" r="11"/><path d="M24 18l5-6M21 3h6M24 3v4"/></svg></span><span class="hterrt"><b>PMA &ndash; Intermittent</b><span class="td">Chrono fractionné, buzz de fin.</span></span></a>
     </div>
-    <div class="hbk"><button type="button" class="btn" id="hbBackup">&#128190; Sauvegarde &amp; restauration</button></div>
   </section>
 
   <section id="fieldPage" aria-label="Mode terrain">
@@ -1351,8 +1358,8 @@ svg#board>rect{fill:transparent!important}
       <div class="g g-live lvtb right" id="lvTorchB" hidden><button type="button" class="tb" id="lvTorch" data-ic="torch"><span class="ic"></span><span>Lampe</span></button></div>
       <div class="g g-replay lvtb right rpl"><button type="button" class="tb" id="lvDrawR" data-ic="pen"><span class="ic"></span><span>Dessin</span></button><button type="button" class="tb" id="lvSnapR" data-ic="dl"><span class="ic"></span><span>Capture</span></button></div>
       <div class="g g-live lvbot"><button type="button" class="lvbig" id="lvLaunch">LANCER LE DIFFÉRÉ</button><div class="lvseg"><button type="button" class="on" id="lvSegD">DIFFÉRÉ</button><button type="button" id="lvSegR">RALENTI</button></div></div>
-      <button type="button" class="g g-live lvgl lvqr" id="lvQuick" data-ic="loop"><span class="ic"></span><span>REPLAY</span></button><button type="button" class="g g-live lvgl lvqr lvqa" id="lvAuto" title="Replay des dernières secondes puis retour automatique au direct"><span>&#9889; REPLAY AUTO</span></button>
-      <div class="g g-delay lvbot3"><button type="button" class="lvgl" id="lvPause"><i></i><span>PAUSE</span></button><button type="button" class="lvgl" id="lvReplay"><i data-ic="loop"></i><span>REPLAY</span></button><button type="button" class="lvgl" id="lvClip"><i data-ic="clip"></i><span>CLIP</span></button></div>
+      <button type="button" hidden style="display:none!important" class="g g-live lvgl lvqr" id="lvQuick" data-ic="loop"><span class="ic"></span><span>REPLAY</span></button><button type="button" hidden style="display:none!important" class="g g-live lvgl lvqr lvqa" id="lvAuto" title="Replay des dernières secondes puis retour automatique au direct"><span>&#9889; REPLAY AUTO</span></button>
+      <div class="g g-delay lvrew" id="lvRewB"><span class="lvrl" id="lvRewL">&#9194; Reculer dans le différé</span><input type="range" id="lvRew" min="0" max="1000" step="1" value="1000" aria-label="Reculer rapidement dans le différé"><button type="button" id="lvRewR">&#10227; Différé</button></div><div class="g g-delay lvbot3"><button type="button" class="lvgl" id="lvPause"><i></i><span>PAUSE</span></button><button type="button" class="lvgl" id="lvReplay"><i data-ic="loop"></i><span>REPLAY</span></button><button type="button" class="lvgl" id="lvClip"><i data-ic="clip"></i><span>CLIP</span></button></div>
       <div class="g g-replay lvrp" id="lvRp">
         <div class="lvstrip" id="lvStrip"><canvas id="lvThumbs"></canvas><div class="lvreg" id="lvReg"></div><i class="lvh a" id="lvA">A</i><i class="lvh b" id="lvB">B</i><i class="lvph" id="lvPh"><u id="lvPt">0.000s</u></i></div>
         <div class="lvwheel" id="lvWheel"><span>&#9664; molette ultra-précise &#9654;</span></div>
@@ -1372,7 +1379,7 @@ svg#board>rect{fill:transparent!important}
       <button type="button" class="lvrowb" id="lvTot"><span>Durée totale</span><b id="lvTotV">3 min</b></button></div>
     <div class="lvsheet" id="lvShS" hidden><div class="lvgrab"></div><h3>Réglages</h3>
       <label class="lvrowb"><span>Qualité</span><select id="lvQ"><option value="640">Éco (640 px)</option><option value="854">Standard (854 px)</option><option value="1280">HD (1280 px)</option></select></label>
-      <label class="lvrowb"><span>Replay auto : retour au direct après</span><select id="lvAutoS"><option value="8">8 s</option><option value="12">12 s</option><option value="20">20 s</option><option value="30">30 s</option></select></label>
+      <label class="lvrowb" hidden style="display:none"><span>Replay auto : retour au direct après</span><select id="lvAutoS"><option value="8">8 s</option><option value="12">12 s</option><option value="20">20 s</option><option value="30">30 s</option></select></label>
       <label class="lvrowb"><span>Images par seconde</span><select id="lvFps"><option>10</option><option>15</option><option>25</option></select></label>
       <button type="button" class="lvrowb red" id="lvOff"><span>Couper la caméra</span><b>&#9632;</b></button>
       <button type="button" class="lvbig" data-close="1">FERMER</button></div>
@@ -7205,7 +7212,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   function svg(n){return '<svg viewBox="0 0 24 24">'+(IC[n]||'')+'</svg>';}
   document.querySelectorAll('#livePage [data-ic]').forEach(function(b){var t=b.querySelector('.ic')||b;t.innerHTML=svg(b.getAttribute('data-ic'));if(b.tagName==='I'&&!b.querySelector('svg'))b.innerHTML=svg(b.getAttribute('data-ic'));});
   var stream=null,track=null,frames=[],bytes=0,timer=null,busy=false,raf=0,face='environment',MAXS=P.tot*1000,qual=P.q,fps=P.fps;
-  var mode='idle',follow=true,delay=0,pend=false,ralenti=false,playing=false,rate=1,tp=0,tpD=0,lastT=0,shownF=null,lastUi=0,prevMode='live';
+  var mode='idle',follow=true,delay=0,pend=false,ralenti=false,playing=false,rate=1,tp=0,tpD=0,lastT=0,shownF=null,lastUi=0,prevMode='live',back=0,rewDrag=false;
   var wLo=0,wHi=0,aLo=0,aHi=0,lp=true,msPx=0.5,zoom=1,zNative=false,mir=1,pal=false,shapes=[],tool='pen',col='#ed1680',finger=false,drawing=null;
   var rec=null,recCh=[],clipBusy=false,torchOn=false;
   function fp(n){return ('0'+n).slice(-2);}
@@ -7256,7 +7263,8 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
       if(playing){tp+=dt*rate;if(tp>=aHi){if(lp)tp=aLo;else{tp=aHi;playing=false;}}}
       if(tp<wLo)tp=wLo;if(tp>wHi)tp=wHi;showC=true;
     }else if(mode==='delay'){
-      var tgt=now-delay*1000;
+      if(follow&&!pend&&back>0){var mb=Math.max(0,(now-oldest)/1000-delay);if(back>mb)back=mb;}
+      var tgt=now-(delay+(follow&&!pend?back:0))*1000;
       if(pend){if(tgt>=oldest){pend=false;follow=false;playing=true;rate=0.5;tp=tgt;}else wait=true;}
       else if(follow){tp=tgt;wait=tgt<oldest;}
       else if(playing){tp+=dt*rate;if(tp>=newest){tp=newest;playing=false;}}
@@ -7273,12 +7281,15 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   function ui(now){
     $('#lvZoomL').textContent='Zoom : '+zoom.toFixed(1);
     $('#lvRes').innerHTML='<b>'+qual+'</b><small>PX</small> <b>'+fps+'</b><small>IPS</small>';
-    var d=mode==='delay'?(follow&&!pend?delay:(pend?delay:(now-tp)/1000)):0;
+    var d=mode==='delay'?(follow&&!pend?delay+back:(pend?delay:(now-tp)/1000)):0;
     $('#lvClock').innerHTML=d.toFixed(1)+'s <span class="ic" style="width:34px;height:34px">'+svg('clock')+'</span>';
     var ps=$('#lvPause');ps.querySelector('i').innerHTML=svg(follow||playing?'pause':'play');ps.querySelector('span').textContent=follow||playing?'PAUSE':'LECTURE';
     ['#lvRecL','#lvRecD'].forEach(function(q){var b=$(q);b.classList.toggle('on',!!rec);b.lastElementChild.textContent=rec?'STOP':'REC';});
     var pb=$('#lvPlay');pb.querySelector('.ic').innerHTML=svg(playing?'pause':'play');pb.lastElementChild.textContent=playing?'Pause':'Lecture';
     $('#lvSpdL').textContent='Vitesse de lecture : '+rate.toFixed(2);
+    if(mode==='delay'){var rb=$('#lvRewB'),mx=Math.max(0,(now-(frames.length?frames[0].t:now))/1000-delay);rb.classList.toggle('off',!(follow&&!pend)||mx<1);
+      if(!rewDrag)$('#lvRew').value=String(mx>0?Math.round((1-Math.min(back,mx)/mx)*1000):1000);
+      $('#lvRewL').innerHTML=back>0.05?'&#9194; Retard supplémentaire : −'+back.toFixed(1)+' s (total '+(delay+back).toFixed(1)+' s)':'&#9194; Reculer dans le différé (jusqu’à −'+Math.floor(mx)+' s)';}
     if(mode==='replay'){$('#lvWheel').style.backgroundPosition=(-tp/msPx%140)+'px 100%,'+(-tp/msPx%14)+'px 100%';}
   }
   /* ---------- barre d'images (replay) ---------- */
@@ -7356,9 +7367,18 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   $('#lvClock').onclick=function(){sheetD();openSheet('#lvShD');};
   $('#lvSegD').onclick=function(){ralenti=false;$('#lvSegD').classList.add('on');$('#lvSegR').classList.remove('on');$('#lvLaunch').textContent='LANCER LE DIFFÉRÉ';};
   $('#lvSegR').onclick=function(){ralenti=true;$('#lvSegR').classList.add('on');$('#lvSegD').classList.remove('on');$('#lvLaunch').textContent='LANCER LE RALENTI';};
-  $('#lvGo').onclick=function(){closeSheets();delay=P.d;follow=true;pend=ralenti;playing=false;rate=ralenti?0.5:1;shapes=[];redraw();pal=false;page.setAttribute('data-pal','0');$('#lvPal').hidden=true;setMode('delay');};
-  function goLive(){mode='live';follow=true;delay=0;pend=false;playing=false;rate=1;shapes=[];redraw();pal=false;page.setAttribute('data-pal','0');$('#lvPal').hidden=true;page.classList.remove('split','lk','hid');setMode('live');}
-  $('#lvX').onclick=goLive;pip.onclick=goLive;
+  $('#lvGo').onclick=function(){closeSheets();back=0;delay=P.d;follow=true;pend=ralenti;playing=false;rate=ralenti?0.5:1;shapes=[];redraw();pal=false;page.setAttribute('data-pal','0');$('#lvPal').hidden=true;setMode('delay');};
+  function goLive(){back=0;mode='live';follow=true;delay=0;pend=false;playing=false;rate=1;shapes=[];redraw();pal=false;page.setAttribute('data-pal','0');$('#lvPal').hidden=true;page.classList.remove('split','lk','hid');setMode('live');}
+  var rw=$('#lvRew');
+  function rewSet(){var now=performance.now(),mx=Math.max(0,(now-(frames.length?frames[0].t:now))/1000-delay);if(!(follow&&!pend))return;back=(1-(+rw.value)/1000)*mx;}
+  rw.addEventListener('pointerdown',function(){rewDrag=true;});
+  rw.addEventListener('input',rewSet);
+  ['pointerup','pointercancel','change'].forEach(function(ev){rw.addEventListener(ev,function(){rewDrag=false;});});
+  $('#lvRewR').onclick=function(){back=0;};
+  function relaunch(){
+    closeSheets();back=0;delay=P.d;follow=true;pend=ralenti;playing=false;rate=ralenti?0.5:1;shapes=[];redraw();pal=false;page.setAttribute('data-pal','0');$('#lvPal').hidden=true;page.classList.remove('hid');clearAuto();setMode('delay');
+  }
+  $('#lvX').onclick=goLive;pip.onclick=function(){if(mode==='delay'||mode==='replay')relaunch();else goLive();};
   var stg=$('#lvStage'),sw=null;
   stg.addEventListener('pointerdown',function(e){if(pal||e.target===pip||!stream||mode==='idle')return;sw={x:e.clientX,moved:false};try{stg.setPointerCapture(e.pointerId);}catch(_){}});
   stg.addEventListener('pointermove',function(e){if(!sw)return;var dx=e.clientX-sw.x;if(!sw.moved&&Math.abs(dx)<8)return;
@@ -7399,10 +7419,10 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   ann.onpointerdown=function(e){if(!pal)return;if(e.pointerType==='touch'&&!finger)return;e.preventDefault();try{ann.setPointerCapture(e.pointerId);}catch(_){}drawing={k:tool,c:col,w:+$('#lvW').value,p:[loc(e)]};redraw();};
   ann.onpointermove=function(e){if(!drawing)return;var q=loc(e);if(drawing.k==='pen')drawing.p.push(q);else drawing.p[1]=q;redraw();};
   ann.onpointerup=ann.onpointercancel=function(){if(!drawing)return;shapes.push(drawing);drawing=null;redraw();};
-  function togglePal(){if(mode==='delay'&&(follow||pend))freeze();pal=!pal;page.setAttribute('data-pal',pal?'1':'0');$('#lvPal').hidden=!pal;if(pal){playing=false;}}
+  function togglePal(){if(mode==='delay'&&(follow||pend))freeze();pal=!pal;page.setAttribute('data-pal',pal?'1':'0');$('#lvPal').hidden=!pal;if(pal){playing=false;finger=true;$('#lvFinger').classList.add('on');}}
   $('#lvDrawD').onclick=togglePal;$('#lvDrawR').onclick=togglePal;
   document.querySelectorAll('#lvPal [data-t]').forEach(function(b){b.onclick=function(){tool=b.getAttribute('data-t');document.querySelectorAll('#lvPal [data-t]').forEach(function(x){x.classList.toggle('on',x===b);});};});
-  document.querySelectorAll('#lvCols i').forEach(function(i){i.onclick=function(){col=i.style.background;document.querySelectorAll('#lvCols i').forEach(function(x){x.classList.toggle('on',x===i);});};});
+  document.querySelectorAll('#lvCols i').forEach(function(i){i.onclick=function(){col=i.style.background;finger=true;$('#lvFinger').classList.add('on');document.querySelectorAll('#lvCols i').forEach(function(x){x.classList.toggle('on',x===i);});};});
   $('#lvFinger').onclick=function(){finger=!finger;this.classList.toggle('on',finger);};
   if(document.body.classList.contains('phone')){finger=true;$('#lvFinger').classList.add('on');}
   $('#lvUndo').onclick=function(){shapes.pop();redraw();};$('#lvClr').onclick=function(){shapes=[];redraw();};
@@ -7470,7 +7490,11 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   box.innerHTML='<div class="bkc"><h3>&#128190; Sauvegarde &amp; restauration</h3><p>Toutes tes données (séances, bibliothèques, schémas, stats, réglages) sont enregistrées <b>sur cet appareil</b>. Fais une sauvegarde régulièrement et avant de changer d’appareil.</p><div class="bkr"><button type="button" class="btn primary" id="bkExp">&#11015; Sauvegarder (fichier)</button><button type="button" class="btn" id="bkImp">&#11014; Restaurer un fichier</button><button type="button" class="btn" id="bkX">Fermer</button></div><p class="bkm" id="bkM"></p><p style="font-size:12px;color:#556">Les vidéos importées (vidéothèque) sont trop lourdes pour le fichier : conserve-les sur l’appareil ou dans Fichiers.</p><input type="file" id="bkF" accept=".json,application/json" hidden></div>';
   document.body.appendChild(box);
   var M=function(t){$('#bkM').textContent=t;};
-  $('#hbBackup').onclick=function(){M('');box.hidden=false;};$('#bkX').onclick=function(){box.hidden=true;};
+  var gb=$('#hGear'),hm=$('#hMenu');
+  function cm(){hm.hidden=true;gb.setAttribute('aria-expanded','false');}
+  gb.onclick=function(e){e.stopPropagation();var o=hm.hidden;hm.hidden=!o;gb.setAttribute('aria-expanded',String(o));};
+  document.addEventListener('click',function(e){if(!hm.hidden&&!hm.contains(e.target))cm();});
+  $('#hbBackup').onclick=function(){cm();M('');box.hidden=false;};$('#bkX').onclick=function(){box.hidden=true;};
   box.addEventListener('click',function(e){if(e.target===box)box.hidden=true;});
   $('#bkExp').onclick=async function(){var o={app:'tactique-training-feline',v:1,date:new Date().toISOString(),data:{}};
     try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);o.data[k]=localStorage.getItem(k);}}catch(e){M('Lecture impossible');return;}
