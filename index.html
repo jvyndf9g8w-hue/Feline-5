@@ -518,9 +518,14 @@ body.xwork #sessBanner{display:none!important}
 .tl-i{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-left:6px solid var(--tc,#888);border-radius:10px;background:var(--bg);list-style:none}
 .tl-i svg{width:120px;height:auto;border-radius:6px;border:1px solid var(--line)}
 .tl-i .ic{width:120px;height:60px;display:flex;align-items:center;justify-content:center;font-size:28px;border:1px dashed var(--line);border-radius:6px}
-.tl-i .tb{display:grid;gap:4px;min-width:0}
+.tl-i .tb{display:grid;gap:4px;min-width:0;color:var(--fg,#14202b);font:inherit;align-items:stretch;padding:0;cursor:auto}
 .tl-i .tt{font-weight:800}
 .tl-i .tm{opacity:.75;font-size:.9em}
+.kwbar{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.kwbar button{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:3px 10px;font:600 13px system-ui;min-height:30px;cursor:pointer}.kwbar button.on{background:#ed1680;border-color:#ed1680;color:#fff}.kwbar .kwl{font-size:12px;opacity:.7;align-self:center}
+.tl-i .kws{display:flex;flex-wrap:wrap;gap:4px}.tl-i .kws span{font-size:12px;background:rgba(237,22,128,.12);color:#c2106a;border-radius:999px;padding:1px 8px;font-weight:700}
+#bsList .tl-i{grid-template-columns:auto 1fr;padding:4px 8px;gap:8px;border-left-width:5px}#bsList .tl-i .ic{width:34px;height:34px;font-size:20px;border:0}
+#bsList .tl-i .tb{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 10px}#bsList .tl-i .tt{flex:1 1 200px;font-size:15px}#bsList .tl-i .tm{font-size:12px}#bsList .tl-i .bsdt{display:none}
+#bsList .tl-i .ta{flex:1 1 100%;gap:4px}#bsList .tl-i .btn,#bsList .tl-i select{min-height:32px;padding:0 8px;font-size:13px}#bsList .tl-i .kws{flex:1 1 100%}
 .tl-i .ta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .tl-i .btn,.tl-i select{min-height:40px;padding:0 10px}
 .tl-i select{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font:inherit}
@@ -1291,7 +1296,7 @@ svg#board>rect{fill:transparent!important}
 
 
   <section id="homePage" aria-label="Accueil">
-    <div class="hh"><span class="devseg" id="devSeg" role="group" aria-label="Affichage"><button type="button" data-dev="phone" title="Affichage téléphone">&#128241; Téléphone</button><button type="button" data-dev="ipad" title="Affichage iPad">iPad</button><button type="button" data-dev="desktop" title="Affichage ordinateur">&#128187; Ordinateur</button></span><span class="hlogo"></span><span class="hsep"></span><div class="hname"><h1>Tactique<br> Training<br> <em>Féline</em></h1><p>Coaching &bull; Handball &bull; Performance</p></div><button type="button" class="hgear" id="hGear" aria-label="Paramètres" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.5 2.3a7.4 7.4 0 011.9.8l2.6-.6 1.6 2.8-1.8 2a7.4 7.4 0 010 2.2l1.8 2-1.6 2.8-2.6-.6a7.4 7.4 0 01-1.9.8L12 21.2l-1.5-2.3a7.4 7.4 0 01-1.9-.8l-2.6.6-1.6-2.8 1.8-2a7.4 7.4 0 010-2.2l-1.8-2 1.6-2.8 2.6.6a7.4 7.4 0 011.9-.8z"/></svg></button><div class="hmenu" id="hMenu" hidden role="menu"><div class="hmt">Paramètres</div><label class="hmchk" id="hCamL"><input type="checkbox" id="hCam"><span>&#128247; Autoriser la caméra<small id="hCamS">Démarrage automatique dans Vidéo instantanée</small></span></label><button type="button" role="menuitem" id="hbBackup">&#128190; Sauvegarde &amp; restauration</button></div></div>
+    <div class="hh"><span class="devseg" id="devSeg" role="group" aria-label="Affichage"><button type="button" data-dev="phone" title="Affichage téléphone">&#128241; Téléphone</button><button type="button" data-dev="ipad" title="Affichage iPad">iPad</button><button type="button" data-dev="desktop" title="Affichage ordinateur">&#128187; Ordinateur</button></span><span class="hlogo"></span><span class="hsep"></span><div class="hname"><h1>Tactique<br> Training<br> <em>Féline</em></h1><p>Coaching &bull; Handball &bull; Performance</p></div><button type="button" class="hgear" id="hGear" aria-label="Paramètres" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.5 2.3a7.4 7.4 0 011.9.8l2.6-.6 1.6 2.8-1.8 2a7.4 7.4 0 010 2.2l1.8 2-1.6 2.8-2.6-.6a7.4 7.4 0 01-1.9.8L12 21.2l-1.5-2.3a7.4 7.4 0 01-1.9-.8l-2.6.6-1.6-2.8 1.8-2a7.4 7.4 0 010-2.2l-1.8-2 1.6-2.8 2.6.6a7.4 7.4 0 011.9-.8z"/></svg></button><div class="hmenu" id="hMenu" hidden role="menu"><div class="hmt">Paramètres</div><label class="hmchk" id="hCamL"><input type="checkbox" id="hCam"><span>&#128247; Autoriser la caméra<small id="hCamS">Démarrage auto. Safari : aA › Réglages du site web › Caméra › Autoriser pour ne plus avoir la question</small></span></label><button type="button" role="menuitem" id="hbBackup">&#128190; Sauvegarde &amp; restauration</button></div></div>
     <div class="hheroes">
     <div class="hhero"><div class="hhtxt"><span class="hpill">Accès rapide</span><h2>Créer un schéma tactique</h2><p>Dessiner, animer et préparer tes systèmes de jeu.</p><div class="hbtns"><a class="hcta" href="#page=main">&#9654; Ouvrir l&rsquo;atelier tactique &rarr;</a><button type="button" class="hcta ghost" id="hFs">&#9974; Grand écran</button></div></div><svg viewBox="0 0 360 230" aria-hidden="true" class="htab"><rect x="14" y="14" width="332" height="202" rx="22" fill="#0d2550" stroke="#7992CC" stroke-width="5"/><rect x="26" y="26" width="308" height="178" rx="12" fill="#143466" stroke="#3A5CAF" stroke-width="2"/><g fill="none" stroke="#7992CC" stroke-width="2.4"><path d="M60 190V70h240v120"/><path d="M130 70a50 50 0 00100 0" stroke-dasharray="6 5"/><path d="M110 70a70 70 0 00140 0" stroke="#5576C6"/></g><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M110 150l32-34 28-18"/><path d="M200 150l-14-30 4-28"/><path d="M250 138l-30-24"/></g><g fill="#143466" stroke="#fff" stroke-width="2.6"><circle cx="110" cy="150" r="7"/><circle cx="170" cy="98" r="7"/><circle cx="200" cy="150" r="7"/><circle cx="190" cy="92" r="7"/><circle cx="250" cy="138" r="7"/><circle cx="220" cy="114" r="7"/></g><path d="M300 120l46-48" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div>
     <div class="hhero hhero2"><div class="hhtxt"><span class="hpill">Accès rapide</span><h2>Créer une séance d&rsquo;entraînement</h2><p>Construire, modifier et lancer tes séances.</p><div class="hbtns"><button type="button" class="hcta" id="hNewSes">&#43; Nouvelle séance</button><a class="hcta ghost" href="#page=seance">&#9998; Modifier une séance</a></div></div><svg viewBox="0 0 120 120" class="htab" aria-hidden="true"><g fill="none" stroke="#7992CC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="16" width="72" height="92" rx="10" fill="#0d2550"/><path d="M46 16v-6h28v6"/><path d="M40 46h12M40 66h12M40 86h12" stroke="#fff"/><path d="M60 46h20M60 66h20M60 86h14"/></g></svg></div>
@@ -1779,7 +1784,7 @@ svg#board>rect{fill:transparent!important}
   <div class="snav" id="bsNav"><a class="btn" href="#page=home">&#127968; Accueil</a><strong>Bibliothèque de séances d&rsquo;entraînement</strong><span class="grow"></span><a class="btn" href="#page=seance">&#127947; Séances d&rsquo;entraînement</a></div>
   <section id="bsPage" aria-label="Bibliothèque de séances d&rsquo;entraînement">
     <div class="panel" style="display:grid;gap:10px">
-      <div class="libhead"><h2>Mes séances</h2><span class="grow"></span><button type="button" class="btn" id="bsImp">&#128229; Importer</button><input id="bsSearch" type="search" placeholder="Rechercher…" aria-label="Rechercher une séance"></div>
+      <div class="libhead"><h2>Mes séances</h2><span class="grow"></span><button type="button" class="btn" id="bsImp">&#128229; Importer</button><input id="bsSearch" type="search" placeholder="Rechercher par mots-clés…" aria-label="Rechercher une séance par mots-clés"></div>
       <div class="slist" id="bsThemes" role="group" aria-label="Thématiques"></div>
       <div class="slist" id="bsSubs" role="group" aria-label="Sous-thématiques"></div>
       <div class="slist" id="bsCats" role="group" aria-label="Catégories"></div>
@@ -1841,7 +1846,7 @@ svg#board>rect{fill:transparent!important}
   </section>
 
   <section class="panel" id="tlib" style="display:grid;gap:10px" hidden>
-    <div class="libhead"><h2>Bibliothèque d'exercices</h2><span class="grow"></span><input id="tlSearch" type="search" placeholder="Rechercher…" aria-label="Rechercher"></div>
+    <div class="libhead"><h2>Bibliothèque d'exercices</h2><span class="grow"></span><input id="tlSearch" type="search" placeholder="Rechercher par mots-clés…" aria-label="Rechercher par mots-clés"></div>
     <div class="slist" id="tlThemes" role="group" aria-label="Thématiques"></div>
     <div class="slist" id="tlSubs" role="group" aria-label="Sous-thématiques"></div>
     <div class="autorow">
@@ -5912,7 +5917,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       ta('Régulation','reg','');
       ta('Comportements attendus','comp','');
       function inp1(lab,key){var l=document.createElement('label');l.textContent=lab;var m=document.createElement('input');m.type='text';m.value=e[key]||'';m.addEventListener('input',function(){e[key]=m.value;save();});l.appendChild(m);f.appendChild(l);}
-      inp1('Matériel','mat');inp1('Effectif','nb');inp1('Mots-clés (séparés par des virgules)','kw');f.lastChild.className='sxkw';
+      inp1('Matériel','mat');inp1('Effectif','nb');inp1('Mots-clés pour la recherche (virgules) — absents du PDF','kw');f.lastChild.className='sxkw';
       f.appendChild(teamsUI(e));b.appendChild(f);card.appendChild(b);
       var sv=document.createElement('button');sv.type='button';sv.className='btn primary xsave';
       function svLab(){sv.textContent=e.tlId?'\u2714 Enregistré dans la bibliothèque \u00B7 mettre à jour':'\u2605 Enregistrer cet exercice dans la bibliothèque';}
@@ -6374,6 +6379,15 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
   }
   $('#sToLib').addEventListener('click',function(){var s=cs();if(s)saveSesLib(s);});
   $('#sUpd').addEventListener('click',function(){var s=cs();if(s)saveSesLib(s);});
+  function kwBar(host,all,inp,rerender){
+    var old=host._kb;if(old&&old.parentNode)old.parentNode.removeChild(old);
+    var keys=Object.keys(all).sort(function(a,b){return all[b].n-all[a].n||a.localeCompare(b);}).slice(0,40);if(!keys.length){host._kb=null;return;}
+    var bar=document.createElement('div');bar.className='kwbar';var l=document.createElement('span');l.className='kwl';l.textContent='Mots-clés :';bar.appendChild(l);
+    var q=(inp.value||'').toLowerCase().split(/\s+/);
+    keys.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=all[k].l;var on=q.indexOf(k)>=0;b.className=on?'on':'';b.onclick=function(){var w=(inp.value||'').trim().split(/\s+/).filter(Boolean),i=w.map(function(x){return x.toLowerCase();}).indexOf(k);if(i>=0)w.splice(i,1);else w.push(k);inp.value=w.join(' ');rerender();};bar.appendChild(b);});
+    host.parentNode.insertBefore(bar,host);host._kb=bar;
+  }
+  function kwsSes(sx){var o={};((sx&&sx.ex)||[]).forEach(function(e){String(e.kw||'').split(/[,;\n]+/).forEach(function(x){x=x.trim();if(x)o[x.toLowerCase()]=x;});});return Object.keys(o).map(function(k){return o[k];});}
   function tlRender(){
     var host=$('#tlHost'),pan=$('#tlib');if(pan.parentNode!==host)host.appendChild(pan);pan.hidden=!cs()&&false;pan.hidden=false;
     var th=$('#tlThemes');th.innerHTML='';var tsb=$('#tlSubs');tsb.innerHTML='';
@@ -6384,6 +6398,8 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     if(tpar&&SUBT[tpar]){chip('Tout '+tpar,tpar,cnt(tpar),tsb);TL.themes.forEach(function(t){if(t.indexOf(tpar+SEP)===0)chip(t.split(SEP)[1],t,cnt(t),tsb);});}
     $('#tlRenTheme').disabled=$('#tlDelTheme').disabled=(tlSel==null||tlSel==='*'||tlSel==='');
     var q=($('#tlSearch').value||'').trim().toLowerCase(),ul=$('#tlList');ul.innerHTML='';
+    var allk={};TL.items.forEach(function(i){if(i.kind==='ex')String((i.data&&i.data.kw)||'').split(/[,;\n]+/).forEach(function(x){x=x.trim();if(x){var k=x.toLowerCase();allk[k]=allk[k]||{l:x,n:0};allk[k].n++;}});});
+    kwBar(ul,allk,$('#tlSearch'),tlRender);
     if(tlSel==null&&!q){var h0=document.createElement('li');h0.className='hint';h0.textContent='Choisis une thématique (ou « Tout ») pour afficher les exercices, ou tape un mot dans la recherche.';ul.appendChild(h0);return;}
     var items=TL.items.filter(function(i){return i.kind==='ex'&&(tlSel==null||themeMatch(tlSel,i.theme||''))&&exMatch(i,q);});
     if(!items.length){var li=document.createElement('li');li.className='hint';li.textContent=TL.items.length?'Rien dans cette thématique.':'Aucun exercice enregistré : touche ★ sur un exercice de ta séance.';ul.appendChild(li);return;}
@@ -6395,6 +6411,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       var t=document.createElement('div');t.className='tt';t.textContent=it.title;tb.appendChild(t);
       var m=document.createElement('div');m.className='tm';
       m.textContent=it.kind==='ex'?('Exercice · '+it.data.type+' · '+(+it.data.min||0)+' min'):('Séance · '+it.data.ex.length+' exercices · '+fmtMin(total(it.data)));tb.appendChild(m);
+      var kk=it.kind==='ex'?String(it.data.kw||'').split(/[,;\n]+/).map(function(x){return x.trim();}).filter(Boolean):[];if(kk.length){var kd=document.createElement('div');kd.className='kws';kk.forEach(function(x){var sp=document.createElement('span');sp.textContent='#'+x;kd.appendChild(sp);});tb.appendChild(kd);}
       var a=document.createElement('div');a.className='ta';
       var sel=document.createElement('select');sel.setAttribute('aria-label','Thématique');
       var o0=document.createElement('option');o0.value='';o0.textContent='Sans thématique';sel.appendChild(o0);
@@ -6525,7 +6542,11 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     function cchip(label,val){var b=document.createElement('button');b.type='button';b.className='chip'+(ccnt(val)===0?' z':'');b.textContent=label+' ('+ccnt(val)+')';b.setAttribute('aria-current',String(bsCat===val));b.addEventListener('click',function(){bsCat=val;bsRender();});ct.appendChild(b);}
     cchip('Toutes catégories','');CATS.forEach(function(c){cchip(c,c);});
     var q=($('#bsSearch').value||'').trim().toLowerCase(),ul=$('#bsList');ul.innerHTML='';
-    rows=rows.filter(function(r){return themeMatch(bsSel,r.theme)&&(!bsCat||r.cat===bsCat)&&(!q||r.title.toLowerCase().indexOf(q)>=0);}).sort(function(a,b){return b.upd-a.upd;});
+    var allb={};rows.forEach(function(r){r.kws=kwsSes(r.s);r.kws.forEach(function(x){var k=x.toLowerCase();allb[k]=allb[k]||{l:x,n:0};allb[k].n++;});
+      r.hay=(r.title+' '+r.kws.join(' ')+' '+(r.s.ex||[]).map(function(e){return (e.name||'')+' '+(e.type||'')+' '+(e.kw||'')+' '+(e.desc||'');}).join(' ')).toLowerCase();});
+    kwBar(ul,allb,$('#bsSearch'),bsRender);
+    var qw=q.split(/\s+/).filter(Boolean);
+    rows=rows.filter(function(r){return themeMatch(bsSel,r.theme)&&(!bsCat||r.cat===bsCat)&&qw.every(function(w){return r.hay.indexOf(w)>=0;});}).sort(function(a,b){return b.upd-a.upd;});
     if(!rows.length){var li0=document.createElement('li');li0.className='hint';li0.textContent='Aucune séance ici. Crée-en une dans « Séances d’entraînement ».';ul.appendChild(li0);return;}
     rows.forEach(function(r){
       var li=document.createElement('li');li.className='tl-i';li.style.setProperty('--tc','#1c3f8c');
@@ -6536,6 +6557,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       m.textContent=[r.s.date?r.s.date.split('-').reverse().join('/'):'',ex.length+(ex.length>1?' exercices':' exercice'),fmtMin(total(r.s)),r.mine?'':'modèle enregistré'].filter(Boolean).join(' · ');tb.appendChild(m);
       var dts=document.createElement('div');dts.className='m bsdt';function fdt(t){var d=new Date(t);return d.toLocaleDateString('fr-FR')+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});}
       dts.textContent=[r.cre?'Créée le '+fdt(r.cre):'',r.upd?(r.cre&&Math.abs(r.upd-r.cre)<60000?'':'Modifiée le '+fdt(r.upd)):''].filter(Boolean).join(' · ')||(r.upd?'Enregistrée le '+fdt(r.upd):'');if(dts.textContent)tb.appendChild(dts);
+      if(r.kws&&r.kws.length){var kd=document.createElement('div');kd.className='kws';r.kws.slice(0,12).forEach(function(x){var sp=document.createElement('span');sp.textContent='#'+x;kd.appendChild(sp);});tb.appendChild(kd);}
       var a=document.createElement('div');a.className='ta';
       var sel=document.createElement('select');sel.setAttribute('aria-label','Thématique');
       var o0=document.createElement('option');o0.value='';o0.textContent='Sans thématique';sel.appendChild(o0);
@@ -7502,11 +7524,11 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   var cc=$('#hCam'),cs=$('#hCamS');
   try{cc.checked=localStorage.getItem('hb-cam-ok')==='1';}catch(_){}
   cc.addEventListener('change',async function(){
-    if(!cc.checked){try{localStorage.removeItem('hb-cam-ok');}catch(_){}cs.textContent='Démarrage automatique dans Vidéo instantanée';return;}
+    if(!cc.checked){try{localStorage.removeItem('hb-cam-ok');}catch(_){}cs.textContent='Démarrage auto. Safari : aA › Réglages du site web › Caméra › Autoriser pour ne plus avoir la question';return;}
     cs.textContent='Autorisation en cours…';
     try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('indisponible');
       var st=await navigator.mediaDevices.getUserMedia({video:true,audio:false});st.getTracks().forEach(function(t){t.stop();});
-      try{localStorage.setItem('hb-cam-ok','1');}catch(_){}cs.textContent='Caméra autorisée ✓ — elle démarre seule';
+      try{localStorage.setItem('hb-cam-ok','1');}catch(_){}cs.textContent='Caméra autorisée ✓ Pour que Safari ne redemande plus : bouton aA › Réglages du site web › Caméra › Autoriser';
     }catch(e){cc.checked=false;cs.textContent='Refusée ou indisponible : autorise la caméra dans les réglages du navigateur';}
   });
   $('#hbBackup').onclick=function(){cm();M('');box.hidden=false;};$('#bkX').onclick=function(){box.hidden=true;};
