@@ -562,7 +562,22 @@ body.xwork #sessBanner{display:none!important}
   #sessPrint .pl{margin:2px 0;white-space:pre-wrap}
 }
 
+
+/* ---- version ordinateur : pages secondaires ---- */
+@media(min-width:1100px){
+ body.desktop #libList,body.desktop #bsList,body.desktop #tlList,body.desktop #vlibList,body.desktop #montList{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:10px!important}
+ body.desktop.xwork #exoPage{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;align-items:start}
+ body.desktop.xwork #exoPage>.snav,body.desktop.xwork #exoPage>.xret{grid-column:1/-1}
+ body.desktop.xwork #exoPage>.panel:nth-of-type(2){position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+ body.desktop.xwork #exoPage #xList{grid-template-columns:1fr!important}
+ body.desktop #xSvg{max-height:calc(100vh - 360px);width:100%}
+ body.desktop .calgrid{font-size:1.05em}
+ body.desktop .calgrid .cd{min-height:112px}
+}
 body.hwork #homePage{display:grid}
+.hbk{display:flex;justify-content:center;padding:4px 0 10px}.hbk .btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3);font-weight:800}
+#bkBox{position:fixed;inset:0;z-index:9999;background:rgba(5,12,30,.72);display:grid;place-items:center;padding:16px}#bkBox[hidden]{display:none}#bkBox .bkc{background:#fff;color:#14202b;border-radius:16px;padding:18px;max-width:460px;width:100%;display:grid;gap:10px}#bkBox h3{margin:0;color:#143466}#bkBox .bkr{display:flex;gap:8px;flex-wrap:wrap}#bkBox p{margin:0;font-size:14px}#bkBox .bkm{font-weight:700;color:#c2106a}
+#xSearch{width:100%}
 body.hwork .wrap>*:not(#homePage){display:none!important}
 body.twork #fieldPage{display:grid}
 body.twork .wrap>*:not(#fieldPage){display:none!important}
@@ -601,6 +616,10 @@ body.hwork #sessBanner,body.twork #sessBanner{display:none!important}
 .rtimer{padding:6px;gap:6px}
 #sessRun .rtimer .rt{font-size:clamp(40px,min(12vh,9vw),100px);overflow:hidden}
 #sessRun .rgrid>:first-child{grid-template-columns:minmax(0,1fr)}
+#sessRun .sb[hidden],#sessRun .sbadd[hidden]{display:none!important}
+#sessRun.tfull .rgrid{grid-template-columns:minmax(0,1fr)!important}#sessRun.tfull .rgrid>:first-child{align-content:stretch;grid-template-rows:auto 1fr auto;overflow:visible}
+#sessRun.tfull .rtimer .rt{font-size:clamp(70px,min(24vh,18vw),260px)!important}
+#sessRun.tfull .tile.big{height:clamp(150px,32vh,420px)!important}#sessRun.tfull .tile.big .tn{font-size:clamp(80px,24vh,260px)!important}#sessRun.tfull .tile.big .tl{font-size:clamp(16px,3vh,32px)}
 @media (min-height:790px){#sessRun .rtimer .rt{font-size:clamp(40px,min(15vh,11vw),150px)}.tile.big{height:clamp(120px,24vh,260px)}.tile.big .tn{font-size:clamp(60px,15vh,150px)}}
 .tsw button{width:26px;height:26px;border-radius:13px}.tsw{gap:4px}
 .tile{min-height:0;padding:4px}
@@ -1073,7 +1092,7 @@ body.lwork #sessBanner{display:none!important}
 .lvseg button{border:0;background:none;color:#fff;font-weight:700;font-size:16px;padding:8px 18px;border-radius:999px;cursor:pointer}
 .lvseg button.on{background:#f7b500;color:#111}
 .lvqr{left:max(12px,env(safe-area-inset-left));bottom:max(24px,env(safe-area-inset-bottom));min-height:46px;font-size:14px;padding:0 14px}
-.lvqr .ic{width:30px;height:30px}.lvqr .ic svg{width:18px;height:18px}
+.lvqa{left:calc(max(12px,env(safe-area-inset-left)) + 150px)}.lvqr .ic{width:30px;height:30px}.lvqr .ic svg{width:18px;height:18px}
 .lvbot3{position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:10px}
 .lvbot3 .lvgl{position:static;flex:1;min-height:58px;font-size:clamp(16px,2.4vw,22px)}
 .lvbot3 i{display:inline-flex;width:24px;height:24px}.lvbot3 i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1134,6 +1153,36 @@ body.kwork #sessBanner{display:none!important}
 .devbtn{flex:none;align-self:flex-start;min-width:40px;height:40px;padding:0 10px;border-radius:12px;border:1px solid rgba(121,146,204,.7);background:rgba(255,255,255,.12);color:#fff;font:800 15px/1 inherit;font-family:inherit;cursor:pointer}
 body.phone .devbtn{background:#7992CC;color:#0e2347}
 /* ===== affichage téléphone ===== */
+
+.devseg{display:flex;flex:none;align-self:flex-start;border:1px solid rgba(121,146,204,.7);border-radius:12px;overflow:hidden}
+.devseg button{border:0;background:rgba(255,255,255,.12);color:#fff;font:800 13px/1 inherit;font-family:inherit;height:40px;padding:0 11px;cursor:pointer;white-space:nowrap}
+.devseg button+button{border-left:1px solid rgba(121,146,204,.5)}
+.devseg button.on{background:#fff;color:#143466}
+body.phone.hwork .devseg{align-self:center}
+body.phone .devseg button{height:36px;padding:0 8px;font-size:12px}
+body.phone .devseg button[data-dev="phone"],body.phone .devseg button[data-dev="desktop"]{font-size:0}
+body.phone .devseg button[data-dev="phone"]::before{content:"\1F4F1";font-size:15px}
+body.phone .devseg button[data-dev="desktop"]::before{content:"\1F4BB";font-size:15px}
+/* ===== version ordinateur ===== */
+body.desktop .wrap,body.desktop.hwork .wrap{max-width:min(1760px,calc(100vw - 48px))}
+body.desktop .btn,body.desktop .seg button,body.desktop select,body.desktop .check{min-height:38px}
+body.desktop .btn:hover,body.desktop .seg button:hover{filter:brightness(1.08)}
+body.desktop ::-webkit-scrollbar{width:12px;height:12px}
+body.desktop ::-webkit-scrollbar-thumb{background:rgba(121,146,204,.6);border-radius:8px;border:3px solid transparent;background-clip:content-box}
+@media(min-width:1200px){
+ body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork) .wrap{grid-template-columns:minmax(360px,420px) minmax(0,1fr);align-items:start;column-gap:16px}
+ body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork) .wrap>*{grid-column:1;min-width:0}
+ body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork) .wrap>#mainHead,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork) .wrap>#sub,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork) .wrap>.snav,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork) .wrap>.vwnav{grid-column:1/-1}
+ body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork) .wrap>#stage{grid-column:2;grid-row:2/span 12;position:sticky;top:10px;align-self:start}
+ body.desktop:not(.hwork) #board{max-height:calc(100vh - 110px)}
+}
+@media(min-width:1500px){
+ body.desktop.hwork .hheroes{gap:18px}
+ body.desktop.hwork .ht2 b{font-size:clamp(18px,1.3vw,26px)}
+}
+body.desktop #livePage .lvbig:hover,body.desktop #livePage .tb:hover .ic{filter:brightness(.92)}
+body.desktop .vsgrid{grid-template-columns:minmax(280px,1fr) minmax(0,2.2fr) minmax(280px,1fr)}
+body.desktop .vslog{max-height:none}
 body.phone{overflow-x:hidden}
 body.phone .wrap{max-width:100%;min-width:0;padding-left:0;padding-right:0}
 body.phone .wrap>*{min-width:0;max-width:100%}
@@ -1142,6 +1191,7 @@ body.phone.hwork{overflow-x:hidden}
 body.phone.hwork .wrap,body.phone.hwork #homePage{height:auto;overflow:visible}
 body.phone.hwork #homePage{grid-template-rows:none;gap:10px}
 body.phone.hwork .hh{gap:8px;align-items:center}
+body.phone.hwork .hh{min-width:0;max-width:100%}body.phone.hwork .hname{min-width:0;flex:1 1 0}body.phone.hwork .hname p{white-space:normal;font-size:9px;letter-spacing:.06em}body.phone.hwork .hname h1{font-size:clamp(18px,6vw,26px)}body.phone.hwork #hGrid{grid-template-columns:repeat(2,minmax(0,1fr))}body.phone.hwork .hlogo{flex:none;width:44px;height:44px}body.phone.hwork .hname{overflow:hidden}body.phone.hwork .hname h1{font-size:clamp(16px,5.2vw,22px)!important;line-height:1}body.phone.hwork .hname p{display:none}body.phone.hwork #hGrid *{overflow-wrap:anywhere;hyphens:auto}body.phone.hwork #hGrid [class*=tile] b,body.phone.hwork #hGrid h3,body.phone.hwork #hGrid strong{font-size:clamp(12px,3.6vw,15px)}
 body.phone.hwork .devbtn{align-self:center}
 body.phone.hwork .hname h1{white-space:normal;font-size:19px}
 body.phone.hwork .hname h1 br{display:inline}
@@ -1231,7 +1281,7 @@ svg#board>rect{fill:transparent!important}
 
 
   <section id="homePage" aria-label="Accueil">
-    <div class="hh"><button type="button" class="devbtn" id="devBtn" aria-label="Basculer affichage téléphone / iPad" title="Affichage téléphone / iPad">&#128241;</button><span class="hlogo"></span><span class="hsep"></span><div class="hname"><h1>Tactique<br> Training<br> <em>Féline</em></h1><p>Coaching &bull; Handball &bull; Performance</p></div></div>
+    <div class="hh"><span class="devseg" id="devSeg" role="group" aria-label="Affichage"><button type="button" data-dev="phone" title="Affichage téléphone">&#128241; Téléphone</button><button type="button" data-dev="ipad" title="Affichage iPad">iPad</button><button type="button" data-dev="desktop" title="Affichage ordinateur">&#128187; Ordinateur</button></span><span class="hlogo"></span><span class="hsep"></span><div class="hname"><h1>Tactique<br> Training<br> <em>Féline</em></h1><p>Coaching &bull; Handball &bull; Performance</p></div></div>
     <div class="hheroes">
     <div class="hhero"><div class="hhtxt"><span class="hpill">Accès rapide</span><h2>Créer un schéma tactique</h2><p>Dessiner, animer et préparer tes systèmes de jeu.</p><div class="hbtns"><a class="hcta" href="#page=main">&#9654; Ouvrir l&rsquo;atelier tactique &rarr;</a><button type="button" class="hcta ghost" id="hFs">&#9974; Grand écran</button></div></div><svg viewBox="0 0 360 230" aria-hidden="true" class="htab"><rect x="14" y="14" width="332" height="202" rx="22" fill="#0d2550" stroke="#7992CC" stroke-width="5"/><rect x="26" y="26" width="308" height="178" rx="12" fill="#143466" stroke="#3A5CAF" stroke-width="2"/><g fill="none" stroke="#7992CC" stroke-width="2.4"><path d="M60 190V70h240v120"/><path d="M130 70a50 50 0 00100 0" stroke-dasharray="6 5"/><path d="M110 70a70 70 0 00140 0" stroke="#5576C6"/></g><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M110 150l32-34 28-18"/><path d="M200 150l-14-30 4-28"/><path d="M250 138l-30-24"/></g><g fill="#143466" stroke="#fff" stroke-width="2.6"><circle cx="110" cy="150" r="7"/><circle cx="170" cy="98" r="7"/><circle cx="200" cy="150" r="7"/><circle cx="190" cy="92" r="7"/><circle cx="250" cy="138" r="7"/><circle cx="220" cy="114" r="7"/></g><path d="M300 120l46-48" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div>
     <div class="hhero hhero2"><div class="hhtxt"><span class="hpill">Accès rapide</span><h2>Créer une séance d&rsquo;entraînement</h2><p>Construire, modifier et lancer tes séances.</p><div class="hbtns"><button type="button" class="hcta" id="hNewSes">&#43; Nouvelle séance</button><a class="hcta ghost" href="#page=seance">&#9998; Modifier une séance</a></div></div><svg viewBox="0 0 120 120" class="htab" aria-hidden="true"><g fill="none" stroke="#7992CC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="16" width="72" height="92" rx="10" fill="#0d2550"/><path d="M46 16v-6h28v6"/><path d="M40 46h12M40 66h12M40 86h12" stroke="#fff"/><path d="M60 46h20M60 66h20M60 86h14"/></g></svg></div>
@@ -1246,6 +1296,7 @@ svg#board>rect{fill:transparent!important}
       <a class="ht2 hterr" href="#page=terrain"><span class="ti"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="44" height="28" rx="2"/><path d="M24 2v28"/><circle cx="24" cy="16" r="4"/><path d="M2 9a8 8 0 010 14M46 9a8 8 0 000 14"/></svg></span><span class="hterrt"><b>Mode terrain</b><span class="td">Chrono, score et stats en direct sur le terrain.</span></span><span class="hdirect">&#9679; Direct</span></a>
 <a class="ht2 hterr hpma" href="#page=pma"><span class="ti"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="18" r="11"/><path d="M24 18l5-6M21 3h6M24 3v4"/></svg></span><span class="hterrt"><b>PMA &ndash; Intermittent</b><span class="td">Chrono fractionné, buzz de fin.</span></span></a>
     </div>
+    <div class="hbk"><button type="button" class="btn" id="hbBackup">&#128190; Sauvegarde &amp; restauration</button></div>
   </section>
 
   <section id="fieldPage" aria-label="Mode terrain">
@@ -1268,7 +1319,7 @@ svg#board>rect{fill:transparent!important}
           <div class="vsmk"><input type="text" id="vsMkN" placeholder="Nom du marqueur (optionnel)"><button type="button" class="vb" id="vsMkAdd">&#9873; Marqueur</button></div>
           <div class="vsmks" id="vsMks"></div>
         </div>
-        <div class="vstools"><button type="button" class="btn" id="vsEdit">&#9998; Éditer les lignes de stats</button><button type="button" class="btn" id="vsPdf">&#128196; Rapport PDF du match</button><button type="button" class="btn" id="vsCsv">&#11015; Exporter CSV</button><button type="button" class="btn" id="vsNew">&#8635; Nouvelle analyse</button></div>
+        <div class="vstools"><button type="button" class="btn" id="vsEdit">&#9998; Éditer les lignes de stats</button><button type="button" class="btn" id="vsPdf">&#128196; Rapport PDF du match</button><button type="button" class="btn" id="vsUndo">&#8630; Annuler la dernière action</button><button type="button" class="btn" id="vsCsv">&#11015; Exporter CSV (Excel)</button><button type="button" class="btn" id="vsCsvP">&#11015; CSV bilan joueuses</button><button type="button" class="btn" id="vsNew">&#8635; Nouvelle analyse</button></div><p class="vsnote vskeys">⌨ Clavier : Espace lecture · ←/→ ±2 s (Maj ±5 s) · , . image par image · 1–9 joueuse équipe 1 (Maj+chiffre équipe 2) · Q/W/X possession · M repère · U ou Ctrl+Z annuler</p>
         <p class="vsnote" id="vsNote"></p>
       </div>
       <div class="vsteam t2" id="vsT2"></div>
@@ -1298,9 +1349,9 @@ svg#board>rect{fill:transparent!important}
       <div class="g g-delay lvtb left"><button type="button" class="tb" id="lvLock" data-ic="lock"><span class="ic"></span><span>Verrou</span></button><button type="button" class="tb" id="lvSplit" data-ic="split"><span class="ic"></span><span>Diviser</span></button><button type="button" class="tb" id="lvMirD" data-ic="mir"><span class="ic"></span><span>Miroir</span></button><button type="button" class="tb" id="lvDrawD" data-ic="pen"><span class="ic"></span><span>Dessin</span></button><button type="button" class="tb rec" id="lvRecD" data-ic="rec"><span class="ic"></span><span>REC</span></button></div>
       <div class="g g-replay lvtb left rpl"><button type="button" class="tb" id="lvShare" data-ic="share"><span class="ic"></span><span>Partager</span></button><button type="button" class="tb" id="lvSave" data-ic="dl"><span class="ic"></span><span>Enregistrer</span></button></div>
       <div class="g g-live lvtb right" id="lvTorchB" hidden><button type="button" class="tb" id="lvTorch" data-ic="torch"><span class="ic"></span><span>Lampe</span></button></div>
-      <div class="g g-replay lvtb right rpl"><button type="button" class="tb" id="lvDrawR" data-ic="pen"><span class="ic"></span><span>Dessin</span></button></div>
+      <div class="g g-replay lvtb right rpl"><button type="button" class="tb" id="lvDrawR" data-ic="pen"><span class="ic"></span><span>Dessin</span></button><button type="button" class="tb" id="lvSnapR" data-ic="dl"><span class="ic"></span><span>Capture</span></button></div>
       <div class="g g-live lvbot"><button type="button" class="lvbig" id="lvLaunch">LANCER LE DIFFÉRÉ</button><div class="lvseg"><button type="button" class="on" id="lvSegD">DIFFÉRÉ</button><button type="button" id="lvSegR">RALENTI</button></div></div>
-      <button type="button" class="g g-live lvgl lvqr" id="lvQuick" data-ic="loop"><span class="ic"></span><span>REPLAY</span></button>
+      <button type="button" class="g g-live lvgl lvqr" id="lvQuick" data-ic="loop"><span class="ic"></span><span>REPLAY</span></button><button type="button" class="g g-live lvgl lvqr lvqa" id="lvAuto" title="Replay des dernières secondes puis retour automatique au direct"><span>&#9889; REPLAY AUTO</span></button>
       <div class="g g-delay lvbot3"><button type="button" class="lvgl" id="lvPause"><i></i><span>PAUSE</span></button><button type="button" class="lvgl" id="lvReplay"><i data-ic="loop"></i><span>REPLAY</span></button><button type="button" class="lvgl" id="lvClip"><i data-ic="clip"></i><span>CLIP</span></button></div>
       <div class="g g-replay lvrp" id="lvRp">
         <div class="lvstrip" id="lvStrip"><canvas id="lvThumbs"></canvas><div class="lvreg" id="lvReg"></div><i class="lvh a" id="lvA">A</i><i class="lvh b" id="lvB">B</i><i class="lvph" id="lvPh"><u id="lvPt">0.000s</u></i></div>
@@ -1321,6 +1372,7 @@ svg#board>rect{fill:transparent!important}
       <button type="button" class="lvrowb" id="lvTot"><span>Durée totale</span><b id="lvTotV">3 min</b></button></div>
     <div class="lvsheet" id="lvShS" hidden><div class="lvgrab"></div><h3>Réglages</h3>
       <label class="lvrowb"><span>Qualité</span><select id="lvQ"><option value="640">Éco (640 px)</option><option value="854">Standard (854 px)</option><option value="1280">HD (1280 px)</option></select></label>
+      <label class="lvrowb"><span>Replay auto : retour au direct après</span><select id="lvAutoS"><option value="8">8 s</option><option value="12">12 s</option><option value="20">20 s</option><option value="30">30 s</option></select></label>
       <label class="lvrowb"><span>Images par seconde</span><select id="lvFps"><option>10</option><option>15</option><option>25</option></select></label>
       <button type="button" class="lvrowb red" id="lvOff"><span>Couper la caméra</span><b>&#9632;</b></button>
       <button type="button" class="lvbig" data-close="1">FERMER</button></div>
@@ -1711,7 +1763,7 @@ svg#board>rect{fill:transparent!important}
       </div>
       <p class="hint" id="xMsg" aria-live="polite"></p>
     </div>
-    <div class="panel" style="display:grid;gap:10px"><div class="libhead"><h2>Mes schémas d'entraînement</h2><span class="grow"></span><span class="hint" id="xCount"></span></div><ul class="liblist" id="xList" style="display:grid;gap:8px;margin:0;padding:0"></ul></div>
+    <div class="panel" style="display:grid;gap:10px"><div class="libhead"><h2>Mes schémas d'entraînement</h2><span class="grow"></span><span class="hint" id="xCount"></span></div><input id="xSearch" type="search" placeholder="Rechercher un schéma…" aria-label="Rechercher un schéma"><ul class="liblist" id="xList" style="display:grid;gap:8px;margin:0;padding:0"></ul></div>
   </section>
 
   <div class="snav" id="zNav"><a class="btn" href="#page=home">&#127968; Accueil</a><strong>Vidéothèque</strong><span class="grow"></span><a class="btn" href="#page=video">&#127916; Analyse vidéo</a></div>
@@ -1764,7 +1816,7 @@ svg#board>rect{fill:transparent!important}
         <button type="button" class="btn primary" id="sRun" hidden>&#9654; Lancer la séance (mode terrain)</button>
         <button type="button" class="btn primary" id="sPreview">&#128065; Aperçu avant envoi</button>
         <button type="button" class="btn primary" id="sPdf">Envoyer le PDF (WhatsApp)</button>
-        <button type="button" class="btn" id="sPrint">Imprimer</button>
+        <button type="button" class="btn" id="sPrint">Imprimer</button><button type="button" class="btn" id="sPrint1">Imprimer sur 1 page</button><select id="sTplSel" aria-label="Ajouter un modèle"><option value="">+ Modèle de bloc…</option><option value="warm">Échauffement type (20 min)</option><option value="end">Fin de séance (jeu + retour au calme)</option><option value="gk">Bloc gardiennes</option><option value="full">Séance complète (90 min)</option></select>
         <button type="button" class="btn" id="sLink">&#128279; Envoyer par lien</button>
         <button type="button" class="btn" id="sImp">&#128229; Importer (lien ou PDF)</button>
         <button type="button" class="btn primary" id="sUpd">&#128190; Enregistrer la séance complète</button>
@@ -5999,6 +6051,16 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       d.appendChild(r);p.appendChild(d);acc+=(+e.min||0);
     });
   }
+  var TPL={
+    warm:[['Échauffement',10,'Échauffement général','Footing, mobilité, gammes athlétiques.'],['Échauffement',10,'Échauffement avec ballon','Passes en mouvement, tirs d\u2019échauffement, gardiennes comprises.']],
+    end:[['Jeu / opposition',10,'Jeu réduit / opposition',''],['Retour au calme',5,'Retour au calme et étirements','']],
+    gk:[['Échauffement',10,'Échauffement gardiennes','Déplacements, réflexes, mobilité.'],['Technique',20,'Travail gardiennes (3D)','Placement, tirs à 6 m / 9 m / ailes.']],
+    full:[['Échauffement',15,'Échauffement général','Footing, mobilité, jeux de passes.'],['Échauffement',15,'Échauffement avec ballon','Passes en mouvement, tirs d\u2019échauffement, gardiennes comprises.'],['Technique',20,'Atelier technique',''],['Tactique',25,'Exercice tactique (schéma)',''],['Jeu / opposition',10,'Jeu réduit / opposition',''],['Retour au calme',5,'Retour au calme et étirements','']]};
+  $('#sTplSel').addEventListener('change',function(){var k=this.value,s=cs();this.value='';if(!k||!s||!TPL[k])return;TPL[k].forEach(function(r){var e=newEx(r[0],r[1]);e.name=r[2];e.desc=r[3];s.ex.push(e);});save();renderAll();});
+  function fitOne(){var p=$('#sessPrint');p.style.zoom='';p.style.cssText+=';display:block;position:absolute;left:-9999px;top:0;width:700px;';var h=p.scrollHeight;p.style.display='';p.style.position='';p.style.left='';p.style.top='';p.style.width='';
+    var z=h>980?Math.max(.35,980/h):1;p.style.zoom=z;return z;}
+  $('#sPrint1').addEventListener('click',function(){var s=cs();if(!s)return;buildPrint(s);fitOne();document.body.classList.add('printing');setTimeout(function(){try{window.print();}catch(_){}},120);});
+  window.addEventListener('afterprint',function(){var p=$('#sessPrint');if(p)p.style.zoom='';});
   $('#sPrint').addEventListener('click',function(){var s=cs();if(!s)return;buildPrint(s);document.body.classList.add('printing');setTimeout(function(){try{window.print();}catch(_){}},80);});
   window.addEventListener('afterprint',function(){document.body.classList.remove('printing');});
   /* schéma : ouvrir / créer depuis le tableau */
@@ -6500,7 +6562,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     var r=$('#sessRun');r.innerHTML='';var T=TT;
     function dv(c,t){var d=document.createElement('div');if(c)d.className=c;if(t!=null)d.textContent=t;return d;}
     function bn(l,fn,cls){var x=document.createElement('button');x.type='button';x.className='btn'+(cls?' '+cls:'');x.textContent=l;x.addEventListener('click',fn);return x;}
-    r.classList.add('tmode');
+    r.classList.add('tmode');var showSt=!!T.showSt;r.classList.toggle('tfull',!showSt);
     var top=dv('snav');top.appendChild(bn('\u2190 Accueil',function(){location.hash='#page=home';}));var tst=document.createElement('strong');tst.textContent='Mode terrain';top.appendChild(tst);var tgr=dv('grow');top.appendChild(tgr);top.appendChild(bn('Bilan',function(){tBilan();}));r.appendChild(top);
     var g=dv('rgrid');var L=dv();L.style.display='grid';L.style.gap='12px';
     var tbx=dv('rtimer');var tm=dv('rt','');tm.id='runT';tbx.appendChild(tm);
@@ -6508,6 +6570,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     var pp=bn(run.on?'Pause':'▶ Démarrer',function(){toggleRun();},'primary');pp.id='runPP';ctl.appendChild(pp);
     ctl.appendChild(bn('⏱ Régler',function(){var v=window.prompt('Durée en minutes',String(Math.round(run.left/60*10)/10));if(v===null)return;v=parseFloat(String(v).replace(',','.'));if(!(v>=0&&v<=600))return;run.left=v*60;if(run.on)run.end=Date.now()+run.left*1000;T.min=v;tSave();paintRun();}));
     ctl.appendChild(bn('↺ Remise à zéro',function(){if(!window.confirm('Remettre à zéro le score, les stats et le chrono ?'))return;clearInterval(run.t);run.on=false;T.sc=[0,0];T.c={};T.ev=[];run.left=T.min*60;run.alarm=false;tSave();tUI();}));
+    ctl.appendChild(bn(showSt?'\uD83D\uDCCA Masquer les stats':'\uD83D\uDCCA Stats à prendre',function(){T.showSt=!showSt;tSave();tUI();}));
     tbx.appendChild(ctl);
     var alb=bn('🔔 Temps écoulé : arrêter la sonnerie',function(){try{if(run.ac&&run.ac.close){run.ac.close();run.ac=null;}}catch(_){}try{if(navigator.vibrate)navigator.vibrate(0);}catch(_){}alb.hidden=true;},'primary');alb.id='runAl';alb.hidden=!(run.left<=0&&!run.on&&run.alarm);tbx.appendChild(alb);L.appendChild(tbx);
     var PALT=['#dc0000','#1c3f8c','#ed1680','#2a3c96','#16a34a','#f97316','#facc15','#ef4444','#111827','#f8fafc','#06b6d4','#8b5cf6'];
@@ -6538,11 +6601,11 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     });
     L.appendChild(th);
     var cgr=dv('tgrid');cgr.appendChild(swatches('ca'));cgr.appendChild(swatches('cb'));L.appendChild(cgr);
-    var Rr=dv('sb');var sg=dv('tgrid');
+    var Rr=dv('sb');var sg=dv('tgrid');if(!showSt)Rr.hidden=true;
     T.sl.forEach(function(k){[0,1].forEach(function(ti){sg.appendChild(tile(k,k,ti,ti?T.cb:T.ca,false));});});
     Rr.appendChild(sg);
     var hint2=dv('','Appui = +1 · appui long = −1');hint2.style.cssText='text-align:center;opacity:.7;font-size:.9em';Rr.appendChild(hint2);
-    var ad=dv('sbadd');var ai=document.createElement('input');ai.placeholder='Ajouter une stat (ex. : tir au poteau)';ai.maxLength=30;
+    var ad=dv('sbadd');if(!showSt)ad.hidden=true;var ai=document.createElement('input');ai.placeholder='Ajouter une stat (ex. : tir au poteau)';ai.maxLength=30;
     var ab=bn('+ Stat',function(){var v=ai.value.trim();if(!v)return;if(T.sl.indexOf(v)<0)T.sl.push(v);tSave();tUI();});
     ai.addEventListener('keydown',function(ev){if(ev.key==='Enter')ab.click();});ad.appendChild(ai);ad.appendChild(ab);L.appendChild(ad);
     g.appendChild(L);g.appendChild(Rr);r.appendChild(g);paintRun();
@@ -6814,7 +6877,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
       L('Sanction',mk(['Exclusion 2 min','Carton jaune','Carton rouge','Jet de 7 m concédé','Temps mort']))
     ];
   }
-  var tree,cur,pos={1:[],2:[]},edit=false,vid=$('#vsVid'),url=null,flT=0;
+  var tree,cur,pos={1:[],2:[]},edit=false,opn={1:false,2:false},vid=$('#vsVid'),url=null,flT=0;
   function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k));if(v)return v;}catch(_){}return d;}
   var RO=ld('hb-vstat-roster-v1',{1:[],2:[]}),pl={1:'',2:''};
   function svr(){try{localStorage.setItem('hb-vstat-roster-v1',JSON.stringify(RO));}catch(_){}}
@@ -6886,14 +6949,19 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     var h=el('div','vsth'),inp=el('input');inp.value=team===1?cur.n1:cur.n2;inp.onchange=function(){cur['n'+team]=inp.value||('Équipe '+team);sv();all();};
     var sc=el('div','sc',String(score(team)));sc.title='Buts (tirs terminés par « But »)';h.appendChild(inp);h.appendChild(sc);host.appendChild(h);
     var pr=el('div','vspl');pr.appendChild(el('span',null,'Joueuse :'));
-    (RO[team]||[]).forEach(function(n,i){var c=el('button','c'+(pl[team]===n?' on':''),n);c.type='button';c.onclick=function(){pl[team]=pl[team]===n?'':n;panel(team);};
+    var compact=!edit&&!opn[team]&&(RO[team]||[]).length>0;
+    if(compact){var sb=el('button','c'+(pl[team]?' on':''),(pl[team]||'Choisir')+' ▾');sb.type='button';sb.onclick=function(){opn[team]=true;panel(team);};pr.appendChild(sb);
+      if(pl[team]){var xb=el('button','c','✕');xb.type='button';xb.title='Aucune joueuse';xb.onclick=function(){pl[team]='';panel(team);};pr.appendChild(xb);}}
+    else if(!edit&&(RO[team]||[]).length){var cb=el('button','c','▴ Réduire');cb.type='button';cb.onclick=function(){opn[team]=false;panel(team);};pr.appendChild(cb);}
+    (compact?[]:(RO[team]||[])).forEach(function(n,i){var c=el('button','c'+(pl[team]===n?' on':''),n);c.type='button';c.onclick=function(){pl[team]=pl[team]===n?'':n;opn[team]=false;panel(team);};
       if(edit){c.textContent=n+' ×';c.onclick=function(){if(confirm('Retirer '+n+' de la liste ?')){RO[team].splice(i,1);if(pl[team]===n)pl[team]='';svr();panel(team);}};}
       pr.appendChild(c);});
-    var pa=el('input');pa.placeholder='+ prénom';pa.style.cssText='width:90px;min-height:32px;border:0;border-radius:999px;padding:0 10px';
+    var pa=el('input');pa.placeholder='+ prénom';if(compact)pa.style.display='none';pa.style.cssText='width:90px;min-height:32px;border:0;border-radius:999px;padding:0 10px';
     pa.onkeydown=function(e){if(e.key==='Enter'){pa.value.split(',').forEach(function(t){t=t.trim();if(t&&RO[team].indexOf(t)<0)RO[team].push(t);});svr();panel(team);}};
     pa.onchange=function(){pa.value.split(',').forEach(function(t){t=t.trim();if(t&&RO[team].indexOf(t)<0)RO[team].push(t);});svr();panel(team);};
     pr.appendChild(pa);
-    var ib=el('button','c','⇪ Importer un tableau');ib.type='button';ib.onclick=function(){openImport(team);};pr.appendChild(ib);
+    var ib=el('button','c','⇪ Importer un tableau');ib.type='button';ib.onclick=function(){openImport(team);};if(!compact)pr.appendChild(ib);
+    if((RO[team]||[]).length){var rs=el('button','c','🗑 Reset joueuses');rs.type='button';rs.title='Supprimer toutes les joueuses de cette équipe';rs.onclick=function(){if(!confirm('Supprimer toutes les joueuses de '+(team===1?cur.n1:cur.n2)+' ?'))return;RO[team]=[];pl[team]='';opn[team]=false;svr();panel(team);};pr.appendChild(rs);}
     if(edit){var im=el('button','c','⇩ Importer mes joueuses');im.type='button';im.onclick=function(){var o=ld('hb-indiv-v1',null),n=0;((o&&o.ps)||[]).forEach(function(q){var t=(q.n||'').trim();if(t&&RO[team].indexOf(t)<0){RO[team].push(t);n++;}});svr();flash(n+' joueuse(s) importée(s)');panel(team);};pr.appendChild(im);}
     host.appendChild(pr);
     var cr=el('div','vscr');
@@ -6993,7 +7061,20 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     var rows=['temps_s;temps;equipe;joueuse;action'];cur.ev.slice().sort(function(a,b){return a.t-b.t;}).forEach(function(e){rows.push([e.t,fmt2(e.t),(e.team===1?cur.n1:cur.n2),e.pl||'',e.p.join(' > ')].join(';'));});
     var b=new Blob(['﻿'+rows.join('\n')],{type:'text/csv'}),a=el('a');a.href=URL.createObjectURL(b);a.download='stats-video.csv';document.body.appendChild(a);a.click();a.remove();};
   document.addEventListener('keydown',function(e){if(!document.body.classList.contains('awork')||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;
-    if(e.code==='Space'){e.preventDefault();$('#vsPlay').click();}else if(e.key==='ArrowLeft')jump(-2);else if(e.key==='ArrowRight')jump(2);});
+    if((e.ctrlKey||e.metaKey)&&(e.key==='z'||e.key==='Z')){e.preventDefault();undo();return;}
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    var dg=/^Digit([1-9])$/.exec(e.code||'')||/^Numpad([1-9])$/.exec(e.code||'');
+    if(dg){var tm=e.shiftKey?2:1,nm=(RO[tm]||[])[+dg[1]-1];if(nm){e.preventDefault();pl[tm]=pl[tm]===nm?'':nm;opn[tm]=false;panel(tm);flash((tm===1?cur.n1:cur.n2)+' · '+(pl[tm]||'aucune joueuse'));}return;}
+    if(e.code==='Space'){e.preventDefault();$('#vsPlay').click();}else if(e.key==='ArrowLeft')jump(e.shiftKey?-5:-2);else if(e.key==='ArrowRight')jump(e.shiftKey?5:2);
+    else if(e.code==='KeyQ'){setPos(1);}else if(e.code==='KeyW'){setPos(2);}else if(e.code==='KeyX'){setPos(0);}
+    else if(e.code==='KeyM'){$('#vsMkAdd').click();}else if(e.code==='KeyU'||e.code==='Backspace'){e.preventDefault();undo();}
+    else if(e.key==='<'||e.code==='Comma')jump(-0.04);else if(e.code==='Period')jump(0.04);});
+  function undo(){var l=cur.ev.pop();if(!l){flash('Rien à annuler');return;}sv();all();flash('Annulé : '+l.p.join(' › '));}
+  $('#vsUndo').onclick=undo;
+  $('#vsCsvP').onclick=function(){var rows=['equipe;joueuse;tirs;buts;reussite;pertes;actions_defense;total_actions'],m={};
+    cur.ev.forEach(function(e){var k=e.team+'|'+(e.pl||'Non attribué'),o=m[k]=m[k]||{t:e.team,n:e.pl||'Non attribué',s:0,b:0,p:0,d:0,a:0};o.a++;if(e.p[0]==='Tir'){o.s++;if(e.p[e.p.length-1]==='But')o.b++;}if(e.p[0]==='Perte de balle')o.p++;if(e.p[0]==='Défense')o.d++;});
+    Object.keys(m).sort().forEach(function(k){var o=m[k];rows.push([o.t===1?cur.n1:cur.n2,o.n,o.s,o.b,o.s?Math.round(o.b/o.s*100)+'%':'',o.p,o.d,o.a].join(';'));});
+    var b=new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv'}),a=el('a');a.href=URL.createObjectURL(b);a.download='bilan-joueuses.csv';document.body.appendChild(a);a.click();a.remove();};
 
   /* ---- rapport PDF ---- */
   var SECT=['Ailier G','Arrière G','Demi-centre','Arrière D','Ailier D','Pivot'];
@@ -7073,13 +7154,13 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     /* joueuses */
     if(cur.ev.some(function(e){return e.pl;})){
       [1,2].forEach(function(t){var names={};evT(t).forEach(function(e){names[e.pl||'Non attribué']=1;});var ks=Object.keys(names);if(!ks.length)return;
-        y+=18;title('Joueuses · '+(t===1?n1:n2));var cw=[130,110,110,110,110],w0=PW-2*M-cw.reduce(function(a,b){return a+b;},0);
+        y+=18;title('Joueuses · '+(t===1?n1:n2));var cw=[90,90,110,90,100,100],w0=PW-2*M-cw.reduce(function(a,b){return a+b;},0);
         function pr(vals,o){f(o.head?'800':'500',22);var h=44;need(h);if(o.head){x.fillStyle='#143466';x.fillRect(M,y,PW-2*M,h);}else if(o.alt){x.fillStyle='#f3f6fb';x.fillRect(M,y,PW-2*M,h);}
           x.fillStyle=o.head?'#fff':'#14202b';x.fillText(vals[0],M+10,y+9);x.textAlign='center';for(var i=1;i<vals.length;i++){f('800',22);x.fillText(String(vals[i]),M+w0+cw.slice(0,i-1).reduce(function(a,b){return a+b;},0)+cw[i-1]/2,y+9);}x.textAlign='left';
           x.strokeStyle='#d5dde8';x.beginPath();x.moveTo(M,y+h);x.lineTo(PW-M,y+h);x.stroke();y+=h;}
-        pr(['Joueuse','Tirs','Buts','Réussite','Pertes'],{head:1});
+        pr(['Joueuse','Tirs','Buts','Réussite','Pertes','Défense','Actions'],{head:1});
         ks.sort().forEach(function(k,i){var m=function(fn){return evT(t).filter(function(e){return (e.pl||'Non attribué')===k&&fn(e);}).length;};
-          var a=m(shot),b=m(function(e){return shot(e)&&last(e)==='But';});pr([k,a,b,pct(b,a),m(function(e){return e.p[0]==='Perte de balle';})],{alt:i%2});});});
+          var a=m(shot),b=m(function(e){return shot(e)&&last(e)==='But';});pr([k,a,b,pct(b,a),m(function(e){return e.p[0]==='Perte de balle';}),m(function(e){return e.p[0]==='Défense';}),m(function(){return true;})],{alt:i%2});});});
     }
     /* journal */
     y+=18;title('Journal des actions');CW=[0,200,200];
@@ -7222,8 +7303,15 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     pal=false;page.setAttribute('data-pal','0');$('#lvPal').hidden=true;page.classList.remove('hid');
     setMode('replay');setTimeout(thumbs,60);
   }
+  var autoT=null,autoS=+(P.auto||12);
+  function clearAuto(){if(autoT){clearInterval(autoT);autoT=null;}var b=$('#lvBack');if(b)b.innerHTML='&#8249; RETOUR';}
+  function autoReplay(){
+    enterReplay();if(mode!=='replay')return;clearAuto();var left=autoS;
+    $('#lvBack').innerHTML='&#8249; DIRECT dans '+left+' s';
+    autoT=setInterval(function(){left--;if(left<=0){leaveReplay();return;}$('#lvBack').innerHTML='&#8249; DIRECT dans '+left+' s';},1000);
+  }
   function leaveReplay(){
-    playing=false;pal=false;page.setAttribute('data-pal','0');$('#lvPal').hidden=true;shapes=[];redraw();page.classList.remove('hid');
+    clearAuto();playing=false;pal=false;page.setAttribute('data-pal','0');$('#lvPal').hidden=true;shapes=[];redraw();page.classList.remove('hid');
     if(prevMode==='delay'){mode='delay';tp=tpD;if(!follow){playing=false;}rate=1;setMode('delay');}
     else{mode='live';follow=true;delay=0;setMode('live');}
     if(mode==='delay')$('#lvSpd').value=1;
@@ -7283,7 +7371,11 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   stg.addEventListener('pointerup',function(){sw=null;});stg.addEventListener('pointercancel',function(){sw=null;});
   function freeze(){if(follow||pend){var now=performance.now();pend=false;tp=Math.max(frames.length?frames[0].t:0,now-delay*1000);follow=false;playing=false;rate=1;}}
   $('#lvPause').onclick=function(){if(follow||pend){freeze();return;}playing=!playing;};
-  $('#lvReplay').onclick=enterReplay;$('#lvQuick').onclick=enterReplay;
+  $('#lvReplay').onclick=enterReplay;$('#lvQuick').onclick=function(){clearAuto();enterReplay();};
+  $('#lvAuto').onclick=autoReplay;
+  $('#lvAutoS').value=String(autoS);$('#lvAutoS').onchange=function(){autoS=+this.value;P.auto=autoS;svP();};
+  page.addEventListener('pointerdown',function(e){if(autoT&&e.target.id!=='lvBack'&&!(e.target.closest&&e.target.closest('#lvBack')))clearAuto();},true);
+  $('#lvSnapR').onclick=function(){var c=document.createElement('canvas');c.width=show.width;c.height=show.height;var g=c.getContext('2d');g.drawImage(show,0,0);g.drawImage(ann,0,0);c.toBlob(function(b){out(b,'capture-'+stamp()+'.png','share');},'image/png');};
   $('#lvStart').onclick=start;
   $('#lvLock').onclick=function(){page.classList.toggle('lk');};
   $('#lvSplit').onclick=function(){page.classList.toggle('split');};
@@ -7357,11 +7449,41 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
 
 /* ===== affichage téléphone / iPad ===== */
 (function(){
-  var K='hb-device',b=document.getElementById('devBtn');
-  function get(){var v=null;try{v=localStorage.getItem(K);}catch(_){}if(v)return v==='phone';return Math.min(screen.width||9999,window.innerWidth||9999)<500;}
-  function set(p){document.body.classList.toggle('phone',p);b.innerHTML=p?'iPad':'&#128241;';b.title=p?'Revenir à l’affichage iPad':'Passer à l’affichage téléphone';}
+  var K='hb-device',seg=document.getElementById('devSeg');
+  function get(){var v=null;try{v=localStorage.getItem(K);}catch(_){}
+    if(v==='true'||v==='phone')return 'phone';if(v==='desktop')return 'desktop';if(v==='ipad')return 'ipad';
+    var w=Math.min(screen.width||9999,window.innerWidth||9999);if(w<500)return 'phone';
+    var fine=false;try{fine=window.matchMedia('(pointer:fine)').matches&&!('ontouchstart' in window);}catch(_){}
+    return (fine&&(window.innerWidth||0)>=1280)?'desktop':'ipad';}
+  function set(m){document.body.classList.toggle('phone',m==='phone');document.body.classList.toggle('desktop',m==='desktop');
+    seg.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-dev')===m);});
+    try{window.dispatchEvent(new Event('resize'));}catch(_){}}
   set(get());
-  b.onclick=function(){var p=!document.body.classList.contains('phone');try{localStorage.setItem(K,p?'phone':'ipad');}catch(_){}set(p);window.scrollTo(0,0);};
+  seg.querySelectorAll('button').forEach(function(x){x.onclick=function(){var m=x.getAttribute('data-dev');try{localStorage.setItem(K,m);}catch(_){}set(m);window.scrollTo(0,0);};});
+})();
+(function(){
+  var $=function(s){return document.querySelector(s);};
+  var xs=$('#xSearch'),xl=$('#xList');
+  function filt(){var q=(xs.value||'').trim().toLowerCase();Array.prototype.forEach.call(xl.children,function(li){li.style.display=!q||li.textContent.toLowerCase().indexOf(q)>=0?'':'none';});}
+  if(xs&&xl){xs.addEventListener('input',filt);try{new MutationObserver(filt).observe(xl,{childList:true});}catch(_){}}
+  var box=document.createElement('div');box.id='bkBox';box.hidden=true;
+  box.innerHTML='<div class="bkc"><h3>&#128190; Sauvegarde &amp; restauration</h3><p>Toutes tes données (séances, bibliothèques, schémas, stats, réglages) sont enregistrées <b>sur cet appareil</b>. Fais une sauvegarde régulièrement et avant de changer d’appareil.</p><div class="bkr"><button type="button" class="btn primary" id="bkExp">&#11015; Sauvegarder (fichier)</button><button type="button" class="btn" id="bkImp">&#11014; Restaurer un fichier</button><button type="button" class="btn" id="bkX">Fermer</button></div><p class="bkm" id="bkM"></p><p style="font-size:12px;color:#556">Les vidéos importées (vidéothèque) sont trop lourdes pour le fichier : conserve-les sur l’appareil ou dans Fichiers.</p><input type="file" id="bkF" accept=".json,application/json" hidden></div>';
+  document.body.appendChild(box);
+  var M=function(t){$('#bkM').textContent=t;};
+  $('#hbBackup').onclick=function(){M('');box.hidden=false;};$('#bkX').onclick=function(){box.hidden=true;};
+  box.addEventListener('click',function(e){if(e.target===box)box.hidden=true;});
+  $('#bkExp').onclick=async function(){var o={app:'tactique-training-feline',v:1,date:new Date().toISOString(),data:{}};
+    try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);o.data[k]=localStorage.getItem(k);}}catch(e){M('Lecture impossible');return;}
+    var n=Object.keys(o.data).length,d=new Date(),p=function(x){return ('0'+x).slice(-2);},name='sauvegarde-feline-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'.json',blob=new Blob([JSON.stringify(o)],{type:'application/json'});
+    var f=new File([blob],name,{type:'application/json'});
+    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});M('Sauvegarde partagée ('+n+' éléments).');return;}}catch(e){if(e&&e.name==='AbortError')return;}
+    var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},8000);M('Fichier créé ('+n+' éléments).');};
+  $('#bkImp').onclick=function(){$('#bkF').click();};
+  $('#bkF').onchange=function(){var f=this.files&&this.files[0];this.value='';if(!f)return;var r=new FileReader();
+    r.onload=function(){try{var o=JSON.parse(r.result);if(!o||o.app!=='tactique-training-feline'||!o.data)throw 0;var ks=Object.keys(o.data);
+      if(!confirm('Restaurer '+ks.length+' éléments ? Les données actuelles portant le même nom seront remplacées.'))return;
+      ks.forEach(function(k){try{localStorage.setItem(k,o.data[k]);}catch(_){}});M('Restauré. Rechargement…');setTimeout(function(){location.reload();},700);}catch(e){M('Fichier non reconnu.');}};
+    r.readAsText(f);};
 })();
 </script>
 <script>
