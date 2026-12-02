@@ -1068,6 +1068,7 @@ body.lwork #sessBanner{display:none!important}
 #livePage[data-pal="1"] #lvAnn{pointer-events:auto;touch-action:none}
 #lvPip{display:none;position:absolute;right:14px;bottom:calc(98px + env(safe-area-inset-bottom));width:min(26vw,200px);aspect-ratio:16/9;object-fit:cover;border:2px solid #fff;border-radius:12px;background:#000;transform:scaleX(var(--mx,1));z-index:3}
 #livePage[data-st="delay"] #lvPip,#livePage[data-st="replay"] #lvPip{display:block;cursor:pointer}
+#livePage[data-st="delay"] #lvPip{bottom:calc(140px + env(safe-area-inset-bottom))}
 #livePage[data-st="replay"] #lvPip{top:76px;bottom:auto;width:min(22vw,170px)}
 #livePage.split #lvShow,#livePage.split #lvAnn{width:50%}
 #livePage.split #lvPip{display:block;right:0;left:50%;top:0;bottom:0;width:50%;height:100%;aspect-ratio:auto;border-radius:0;border:0;object-fit:contain}
@@ -1098,11 +1099,11 @@ body.lwork #sessBanner{display:none!important}
 .lvseg button.on{background:#f7b500;color:#111}
 .lvqr{left:max(12px,env(safe-area-inset-left));bottom:max(24px,env(safe-area-inset-bottom));min-height:46px;font-size:14px;padding:0 14px}
 .lvqa{left:calc(max(12px,env(safe-area-inset-left)) + 150px)}.lvqr .ic{width:30px;height:30px}.lvqr .ic svg{width:18px;height:18px}
-.lvrew{position:absolute;left:max(12px,env(safe-area-inset-left));right:calc(min(26vw,200px) + 30px);bottom:calc(92px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:6px 12px}
-.lvrew .lvrl{grid-column:1/-1;font-size:13px;font-weight:700}.lvrew input{width:100%;margin:0;accent-color:#ed1680;height:34px}.lvrew button{min-height:36px;border:0;border-radius:10px;background:#ed1680;color:#fff;font-weight:800;padding:0 12px}.lvrew.off button{opacity:.35}
-#livePage[data-st="delay"].lk .lvrew,#livePage.split .lvrew{display:none}
-.lvbot3{position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:10px}
-.lvbot3 .lvgl{position:static;flex:1;min-height:58px;font-size:clamp(16px,2.4vw,22px)}
+.lvrew{flex:1 1 100%;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:0 4px;min-height:38px}
+.lvrew .lvrl{font-size:13px;font-weight:700;white-space:nowrap;min-width:150px}.lvrew input{width:100%;margin:0;accent-color:#ed1680;height:30px}.lvrew button{min-height:32px;border:0;border-radius:9px;background:#ed1680;color:#fff;font-weight:800;padding:0 12px;font-size:13px}.lvrew.off button{opacity:.35}
+#livePage.split .lvrew{display:none}
+.lvbot3{position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:6px 10px;padding:8px 10px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.2);border-radius:18px;backdrop-filter:blur(8px)}
+.lvbot3 .lvgl{position:static;flex:1;min-height:46px;font-size:clamp(16px,2.4vw,22px)}
 .lvbot3 i{display:inline-flex;width:24px;height:24px}.lvbot3 i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lvrp{position:absolute;left:0;right:0;bottom:0;background:#000;padding:8px 10px max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
 .lvstrip{position:relative;height:66px;margin:12px 30px 4px;touch-action:none;cursor:pointer}
@@ -1359,7 +1360,7 @@ svg#board>rect{fill:transparent!important}
       <div class="g g-replay lvtb right rpl"><button type="button" class="tb" id="lvDrawR" data-ic="pen"><span class="ic"></span><span>Dessin</span></button><button type="button" class="tb" id="lvSnapR" data-ic="dl"><span class="ic"></span><span>Capture</span></button></div>
       <div class="g g-live lvbot"><button type="button" class="lvbig" id="lvLaunch">LANCER LE DIFFÉRÉ</button><div class="lvseg"><button type="button" class="on" id="lvSegD">DIFFÉRÉ</button><button type="button" id="lvSegR">RALENTI</button></div></div>
       <button type="button" hidden style="display:none!important" class="g g-live lvgl lvqr" id="lvQuick" data-ic="loop"><span class="ic"></span><span>REPLAY</span></button><button type="button" hidden style="display:none!important" class="g g-live lvgl lvqr lvqa" id="lvAuto" title="Replay des dernières secondes puis retour automatique au direct"><span>&#9889; REPLAY AUTO</span></button>
-      <div class="g g-delay lvrew" id="lvRewB"><span class="lvrl" id="lvRewL">&#9194; Reculer dans le différé</span><input type="range" id="lvRew" min="0" max="1000" step="1" value="1000" aria-label="Reculer rapidement dans le différé"><button type="button" id="lvRewR">&#10227; Différé</button></div><div class="g g-delay lvbot3"><button type="button" class="lvgl" id="lvPause"><i></i><span>PAUSE</span></button><button type="button" class="lvgl" id="lvReplay"><i data-ic="loop"></i><span>REPLAY</span></button><button type="button" class="lvgl" id="lvClip"><i data-ic="clip"></i><span>CLIP</span></button></div>
+      <div class="g g-delay lvbot3"><button type="button" class="lvgl" id="lvPause"><i></i><span>PAUSE</span></button><button type="button" class="lvgl" id="lvReplay"><i data-ic="loop"></i><span>REPLAY</span></button><button type="button" class="lvgl" id="lvClip"><i data-ic="clip"></i><span>CLIP</span></button><div class="lvrew" id="lvRewB"><span class="lvrl" id="lvRewL">&#9194; Reculer</span><input type="range" id="lvRew" min="0" max="1000" step="1" value="1000" aria-label="Reculer rapidement dans le différé"><button type="button" id="lvRewR">&#10227; Différé</button></div></div>
       <div class="g g-replay lvrp" id="lvRp">
         <div class="lvstrip" id="lvStrip"><canvas id="lvThumbs"></canvas><div class="lvreg" id="lvReg"></div><i class="lvh a" id="lvA">A</i><i class="lvh b" id="lvB">B</i><i class="lvph" id="lvPh"><u id="lvPt">0.000s</u></i></div>
         <div class="lvwheel" id="lvWheel"><span>&#9664; molette ultra-précise &#9654;</span></div>
@@ -1369,7 +1370,7 @@ svg#board>rect{fill:transparent!important}
       <div class="lvpal" id="lvPal" hidden><button type="button" class="pt on" data-t="pen">&#9998;</button><button type="button" class="pt" data-t="line">&#8599;</button><button type="button" class="pt" data-t="circ">&#9711;</button>
         <span class="lvcol" id="lvCols"><i style="background:#ed1680" class="on"></i><i style="background:#ffd43b"></i><i style="background:#fff"></i><i style="background:#36d399"></i><i style="background:#3fa9ff"></i><i style="background:#ff7a1a"></i></span>
         <select id="lvW"><option value="3">Fin</option><option value="6" selected>Moyen</option><option value="11">Épais</option></select>
-        <button type="button" class="pt" id="lvFinger">&#9758;</button><button type="button" class="pt" id="lvUndo">&#8630;</button><button type="button" class="pt" id="lvClr">&#128465;</button></div>
+        <button type="button" class="pt" id="lvFinger">&#9758;</button><button type="button" class="pt" id="lvUndo">&#8630;</button><button type="button" class="pt" id="lvClr">&#128465;</button><button type="button" class="pt" id="lvPalX" aria-label="Fermer la palette (garder le stylo)" title="Fermer la palette : le stylo reste actif">&#10005;</button></div>
     </div>
     <div class="lvidle" id="lvIdle"><a class="lvgl lvtl" href="#page=home">&#8249; ACCUEIL</a><strong>Vidéo instantanée</strong><span>Filme en direct, regarde avec un délai choisi, reviens sur les dernières secondes et analyse image par image. Rien n’est enregistré, sauf si tu le demandes.</span><button type="button" class="lvbig" id="lvStart">ACTIVER LA CAMÉRA</button><span class="lverr" id="lvErr"></span></div>
     <div class="lvsheet" id="lvShD" hidden><div class="lvgrab"></div><h3 id="lvDT">Différé : 00:10</h3>
@@ -7289,7 +7290,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     $('#lvSpdL').textContent='Vitesse de lecture : '+rate.toFixed(2);
     if(mode==='delay'){var rb=$('#lvRewB'),mx=Math.max(0,(now-(frames.length?frames[0].t:now))/1000-delay);rb.classList.toggle('off',!(follow&&!pend)||mx<1);
       if(!rewDrag)$('#lvRew').value=String(mx>0?Math.round((1-Math.min(back,mx)/mx)*1000):1000);
-      $('#lvRewL').innerHTML=back>0.05?'&#9194; Retard supplémentaire : −'+back.toFixed(1)+' s (total '+(delay+back).toFixed(1)+' s)':'&#9194; Reculer dans le différé (jusqu’à −'+Math.floor(mx)+' s)';}
+      $('#lvRewL').innerHTML=back>0.05?'&#9194; −'+back.toFixed(1)+' s (total '+(delay+back).toFixed(1)+' s)':'&#9194; Reculer (max −'+Math.floor(mx)+' s)';}
     if(mode==='replay'){$('#lvWheel').style.backgroundPosition=(-tp/msPx%140)+'px 100%,'+(-tp/msPx%14)+'px 100%';}
   }
   /* ---------- barre d'images (replay) ---------- */
@@ -7420,11 +7421,12 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   ann.onpointermove=function(e){if(!drawing)return;var q=loc(e);if(drawing.k==='pen')drawing.p.push(q);else drawing.p[1]=q;redraw();};
   ann.onpointerup=ann.onpointercancel=function(){if(!drawing)return;shapes.push(drawing);drawing=null;redraw();};
   function togglePal(){if(mode==='delay'&&(follow||pend))freeze();pal=!pal;page.setAttribute('data-pal',pal?'1':'0');$('#lvPal').hidden=!pal;if(pal){playing=false;finger=true;$('#lvFinger').classList.add('on');}}
-  $('#lvDrawD').onclick=togglePal;$('#lvDrawR').onclick=togglePal;
+  $('#lvDrawD').onclick=togglePal;$('#lvDrawR').onclick=togglePal;setInterval(function(){['#lvDrawD','#lvDrawR'].forEach(function(q){var b=$(q);if(b)b.classList.toggle('on',!!pal);});},200);
   document.querySelectorAll('#lvPal [data-t]').forEach(function(b){b.onclick=function(){tool=b.getAttribute('data-t');document.querySelectorAll('#lvPal [data-t]').forEach(function(x){x.classList.toggle('on',x===b);});};});
   document.querySelectorAll('#lvCols i').forEach(function(i){i.onclick=function(){col=i.style.background;finger=true;$('#lvFinger').classList.add('on');document.querySelectorAll('#lvCols i').forEach(function(x){x.classList.toggle('on',x===i);});};});
   $('#lvFinger').onclick=function(){finger=!finger;this.classList.toggle('on',finger);};
   if(document.body.classList.contains('phone')){finger=true;$('#lvFinger').classList.add('on');}
+  $('#lvPalX').onclick=function(){$('#lvPal').hidden=true;finger=false;$('#lvFinger').classList.remove('on');};
   $('#lvUndo').onclick=function(){shapes.pop();redraw();};$('#lvClr').onclick=function(){shapes=[];redraw();};
   $('#lvDots').onclick=function(){openSheet('#lvShM');};
   $('#lvMClr').onclick=function(){shapes=[];redraw();closeSheets();};
