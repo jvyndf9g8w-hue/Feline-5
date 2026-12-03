@@ -449,6 +449,7 @@ body.swork #sessBanner{display:none!important}
 @media (max-width:760px){.sxb{grid-template-columns:1fr}}
 .sxs{display:grid;gap:6px;align-content:start}
 .sxs svg{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#2f6fbd;cursor:pointer}
+.catpk{display:block;min-width:0}.catpk .catb{min-height:40px;padding:0 10px;width:100%;text-align:left}.catp{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.catp[hidden]{display:none}.catc{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #c3cde0;background:#fff;color:#14202b;font:700 13px system-ui;cursor:pointer}.catc.on{background:#1C3F8C;color:#fff;border-color:#1C3F8C}
 .sxs .none{aspect-ratio:1.41;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;border:2px dashed var(--line);border-radius:8px;opacity:.75;font-size:.92em}
 .sxf{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .sxs .row{display:flex;gap:6px;flex-wrap:wrap}
@@ -617,6 +618,8 @@ body.fwork #sessBanner,body.gwork #sessBanner{display:none!important}
 #beepPage .bpres{display:grid;gap:8px}
 #beepPage .bpres label{display:flex;gap:8px;align-items:center;font:700 14px system-ui}
 #beepPage #bpR{font:800 20px system-ui;color:#36d399;min-height:26px}
+#beepPage .bpln.hl{background:#ffb020;width:8px;margin-left:-4px;box-shadow:0 0 12px #ffb020}#beepPage .bpln.hl span{color:#ffb020;font-size:15px}
+#beepPage .bppal{border:1px solid #5576C6;border-radius:10px;padding:6px 10px}#beepPage .bppal summary{cursor:pointer}#beepPage .bppal table{width:100%;border-collapse:collapse;margin-top:6px;font:600 13px system-ui}#beepPage .bppal th,#beepPage .bppal td{padding:3px 6px;text-align:left;border-bottom:1px solid rgba(255,255,255,.12)}#beepPage .bppal{max-height:260px;overflow:auto}
 #beepPage .bpnote{margin:0;font:500 12px/1.4 system-ui;opacity:.75}
 #physPage{display:none;gap:10px;color:#fff}
 body.ework #physPage{display:grid}
@@ -648,6 +651,27 @@ body.ework #sessBanner{display:none!important}
 #physPage .phform{display:flex;gap:8px;flex-wrap:wrap}#physPage .phform #phN{flex:1 1 130px}#physPage .phform #phV{width:100px}
 #physPage .phmsg{margin:0;min-height:1em;font-weight:700;color:#ffd43b}
 #physPage .phtabw{overflow:auto;background:rgba(20,52,102,.92);border-radius:16px;padding:8px}
+
+#physPage .phgrid{align-items:stretch}
+#physPage .phleft{display:grid;gap:8px;align-content:start}
+#physPage .phstage{background:radial-gradient(circle at 50% 40%,#17408a,#0a1530 70%)}
+#physPage .phstage video{background:transparent}
+#physPage .phidle{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;padding:12px;text-align:center;color:#7992CC;font:700 clamp(13px,2vw,18px) system-ui}
+#physPage .phidle svg{width:min(46%,300px);height:auto;max-height:55%}
+#physPage .m{display:none}
+#physPage[data-md=sprint] .m-sprint,#physPage:not([data-md]) .m-sprint{display:inline}
+#physPage[data-md=vert] .m-vert,#physPage[data-md=long] .m-long{display:inline}
+#physPage svg.m-sprint,#physPage svg.m-vert,#physPage svg.m-long{display:none}
+#physPage[data-md=sprint] svg.m-sprint,#physPage:not([data-md]) svg.m-sprint,#physPage[data-md=vert] svg.m-vert,#physPage[data-md=long] svg.m-long{display:block}
+#physPage .phpanel{align-content:start;grid-auto-rows:min-content;background-image:linear-gradient(180deg,rgba(20,52,102,.92),rgba(14,35,71,.96))}
+#physPage .phhead{display:flex;gap:12px;align-items:center;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18)}
+#physPage .phico{width:84px;height:56px;color:#ed1680;flex:none}
+#physPage .phhead b{display:block;font:800 20px system-ui}#physPage .phhead small{display:block;color:#9fb4ea;font-weight:600;font-size:13px}
+#physPage .phth{display:flex;gap:12px;align-items:center;padding:2px 4px 8px}
+#physPage .phth svg{width:64px;height:44px;color:#7992CC;flex:none}#physPage .phth b{display:block;font:800 18px system-ui}#physPage .phth small{color:#9fb4ea;font-weight:600}
+#physPage .phnote{display:flex;gap:12px;align-items:center;background:rgba(20,52,102,.7);border-radius:12px;padding:8px 12px}
+#physPage .phnote svg{width:54px;height:38px;color:#7992CC;flex:none}
+@media(min-width:1000px){#physPage .phgrid{grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr)}}
 #physPage .ivt td,#physPage .ivt th{text-align:left}
 #physPage .tfil{display:flex;gap:8px;align-items:center;margin-bottom:6px;font-weight:700;flex-wrap:wrap}
 @media(min-width:1000px){#physPage .phgrid{grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);align-items:start}}
@@ -981,9 +1005,8 @@ body:not(.viewer) #sub{display:none}
 .xtb select{width:152px;min-height:36px;border:0;border-radius:7px;font-weight:700}
 .xtb input{flex:1;min-width:0;min-height:36px;border:0;background:transparent}
 .xtb .btn{min-height:34px;padding:0 8px}
-#insLib,#extDoc{position:fixed;inset:0;z-index:96;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(5,12,30,.72)}
-#insLib[hidden],#extDoc[hidden]{display:none}
-#extDoc .insbox{overflow:auto}#extDoc textarea{width:100%;box-sizing:border-box;min-height:130px;border-radius:10px;padding:8px;font:inherit;color:#14202b;background:#fff;border:2px solid #7992CC}#extDoc #extPrev{max-height:260px;max-width:100%;object-fit:contain;border-radius:10px;align-self:center}#extDoc #extSt{font-weight:700;min-height:20px}
+#insLib{position:fixed;inset:0;z-index:96;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(5,12,30,.72)}
+#insLib[hidden]{display:none}
 .insbox{width:min(720px,100%);max-height:100%;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;background:var(--panel);color:var(--fg);overflow:hidden}
 .insh{display:flex;gap:8px;align-items:center}
 .insh strong{font:700 20px/1.1 var(--disp);text-transform:uppercase}
@@ -1511,17 +1534,25 @@ svg#board>rect{fill:transparent!important}
   </section>
 
   <section id="physPage" aria-label="Test physique">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <symbol id="phi-sprint" viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="64" cy="14" r="7" fill="currentColor"/><path d="M60 24L52 46M58 30l14 7 9-7M58 30l-14 4-6 11M52 46l14 9-5 17M52 46L40 58l-14-3"/><path d="M8 28h18M2 40h20M10 52h14" stroke-width="3" opacity=".6"/></symbol>
+    <symbol id="phi-vert" viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="12" r="7" fill="currentColor"/><path d="M48 22v24M48 28L36 14M48 28l12-14M48 46l-9 11 4 8M48 46l9 11-4 8"/><path d="M92 66V14M84 22l8-9 8 9" stroke-width="3" stroke-dasharray="5 5"/><path d="M8 76h104" stroke-width="3" opacity=".6"/></symbol>
+    <symbol id="phi-long" viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="66" cy="16" r="7" fill="currentColor"/><path d="M60 26L50 46M58 32l22-8M50 46l16 7 10 8M50 46L36 56l-12-5"/><path d="M10 68Q60 -4 110 68" stroke-width="3" stroke-dasharray="5 6" opacity=".7"/><path d="M8 76h104M8 72v8M36 72v8M64 72v8M92 72v8" stroke-width="3" opacity=".6"/></symbol>
+    <symbol id="phi-tab" viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="8" width="68" height="66" rx="8"/><path d="M46 8v-3h28v3M40 30h40M40 44h40M40 58h24"/><path d="M34 30h2M34 44h2M34 58h2" stroke-width="5"/></symbol>
+    <symbol id="phi-cam" viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="20" width="64" height="44" rx="8"/><path d="M78 36l28-14v38L78 48"/><circle cx="46" cy="42" r="10"/></symbol>
+    </defs></svg>
     <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><a class="btn" href="#page=pma">&#9201; Prépa physique et test</a><a class="btn" href="#page=indiv">&#128100; Individualisation</a><a class="btn" href="#page=tests">&#128202; Résultats tests</a><a class="btn" href="#page=ptest">&#127939; Tests physiques</a><strong>Prises de mesure</strong></div>
     <div class="phseg" id="phSeg" role="group" aria-label="Type de test"><button type="button" data-m="sprint" class="on">&#127939; Vitesse / sprint</button><button type="button" data-m="vert">&#129528; Saut vertical</button><button type="button" data-m="long">&#8596; Saut en longueur</button></div>
     <div class="phgrid">
       <div class="phleft">
-        <div class="phstage" id="phStage"><video id="phVid" muted playsinline autoplay></video><canvas id="phCv" width="960" height="540"></canvas><div class="phcount" id="phCount" hidden></div><div class="phbadge" id="phBadge" hidden></div></div>
+        <div class="phstage" id="phStage"><div class="phidle" id="phIdle"><svg class="m m-sprint"><use href="#phi-sprint"/></svg><svg class="m m-vert"><use href="#phi-vert"/></svg><svg class="m m-long"><use href="#phi-long"/></svg><span>Active la caméra, place les repères, puis filme</span></div><video id="phVid" muted playsinline autoplay></video><canvas id="phCv" width="960" height="540"></canvas><div class="phcount" id="phCount" hidden></div><div class="phbadge" id="phBadge" hidden></div></div>
         <div class="phrev" id="phRev" hidden>
           <input type="range" id="phScr" min="0" max="0" value="0" aria-label="Image">
           <div class="phrow"><button type="button" class="phb" id="phM5">&#9664;&#9664; 5</button><button type="button" class="phb" id="phM1">&#9664; image</button><span id="phFt">image 0</span><button type="button" class="phb" id="phP1">image &#9654;</button><button type="button" class="phb" id="phP5">5 &#9654;&#9654;</button></div>
         </div>
       </div>
       <div class="phpanel">
+        <div class="phhead"><svg class="phico m m-sprint"><use href="#phi-sprint"/></svg><svg class="phico m m-vert"><use href="#phi-vert"/></svg><svg class="phico m m-long"><use href="#phi-long"/></svg><div><b><span class="m m-sprint">Vitesse / sprint</span><span class="m m-vert">Saut vertical</span><span class="m m-long">Saut en longueur</span></b><small><span class="m m-sprint">Temps entre deux lignes</span><span class="m m-vert">Hauteur du saut</span><span class="m m-long">Distance sautée</span></small></div></div>
         <p class="phhelp" id="phHelp"></p>
         <div class="phrow"><button type="button" class="phb pri" id="phCam">&#128247; Activer la caméra</button><button type="button" class="phb" id="phOff" hidden>Couper la caméra</button></div>
         <div class="phrow phcfg" id="phCfg"></div>
@@ -1535,8 +1566,8 @@ svg#board>rect{fill:transparent!important}
         <p class="phmsg" id="phMsg" aria-live="polite"></p>
       </div>
     </div>
-    <div class="ivwrap phtabw"><div class="tfil"><label>Filtrer :</label><select id="phFN"><option value="">Toutes les joueuses</option></select><select id="phFT"><option value="">Tous les tests</option></select><span class="grow"></span><button type="button" class="phb" id="phCsv">&#11015; CSV</button></div><table class="ivt" id="phTab"></table></div>
-    <p class="ivnote">Précision : elle dépend des images par seconde de la caméra (30 i/s = 0,033 s). Filme de profil, caméra fixe (trépied) et perpendiculaire à la course ; pour de meilleurs résultats, utilise 60 i/s si ton appareil le permet.</p>
+    <div class="ivwrap phtabw"><div class="phth"><svg><use href="#phi-tab"/></svg><div><b>Tableau de suivi</b><small>Résultats par joueuse et par test</small></div></div><div class="tfil"><label>Filtrer :</label><select id="phFN"><option value="">Toutes les joueuses</option></select><select id="phFT"><option value="">Tous les tests</option></select><span class="grow"></span><button type="button" class="phb" id="phCsv">&#11015; CSV</button></div><table class="ivt" id="phTab"></table></div>
+    <p class="ivnote phnote"><svg><use href="#phi-cam"/></svg><span>Précision : elle dépend des images par seconde de la caméra (30 i/s = 0,033 s). Filme de profil, caméra fixe (trépied) et perpendiculaire à la course ; pour de meilleurs résultats, utilise 60 i/s si ton appareil le permet.</span></p>
   </section>
 
   <section id="pmaPage" aria-label="Prépa physique et test">
@@ -2026,7 +2057,6 @@ svg#board>rect{fill:transparent!important}
 <div id="sessBanner" role="status"><span id="sbTxt"></span><button type="button" class="btn primary" id="sbOk">Associer ce schéma et revenir à la séance</button><button type="button" class="btn" id="sbNo">Annuler</button></div>
   <div id="pdfView" role="dialog" aria-modal="true" aria-label="Aperçu PDF" hidden><div class="pvh"><button type="button" class="btn" id="pvClose">&#10005; Fermer</button><strong id="pvTitle"></strong><span class="grow"></span><button type="button" class="btn primary" id="pvShare">Envoyer / enregistrer le PDF</button></div><div class="pvb" id="pvBody"></div></div>
 <div id="impBox" role="dialog" aria-modal="true" aria-label="Importer" hidden><div class="insbox"><div class="insh"><strong>Importer une séance ou un exercice</strong><span class="grow"></span><button type="button" class="btn" id="impX">&#10005; Fermer</button></div><p class="hint">Colle un lien reçu, ou choisis un PDF envoyé depuis cette appli.</p><textarea id="impTxt" rows="3" placeholder="Colle le lien ici…"></textarea><div class="autorow"><button type="button" class="btn" id="impRead">Lire le lien</button><label class="btn" for="impFile">&#128196; Choisir un PDF</label><input id="impFile" type="file" accept="application/pdf,.pdf" hidden></div><p class="hint" id="impPrev" aria-live="polite"></p><div class="insf"><span class="grow"></span><button type="button" class="btn primary" id="impOk" disabled>Ajouter à ma bibliothèque</button></div></div></div>
-<div id="extDoc" role="dialog" aria-modal="true" aria-label="Copier un document externe" hidden><div class="insbox"><div class="insh"><strong>Copier un document externe</strong><span class="grow"></span><button type="button" class="btn" id="extX">&#10005; Fermer</button></div><p class="hint" style="margin:0">Photo, capture d&rsquo;écran ou fichier (texte, Word). L&rsquo;exercice ou la séance est lu puis rangé dans Organisation, Évolution, Régulation et Comportements attendus, avec le schéma refait avec les modules de schémas d&rsquo;entraînement.</p><div class="row"><label class="btn pinkb" for="extF" style="display:inline-flex;align-items:center">&#128247; Photo / fichier</label><input type="file" id="extF" accept="image/*,.txt,.md,.docx,.pdf" hidden></div><img id="extPrev" alt="" hidden><textarea id="extT" placeholder="Texte du document : rempli tout seul pour un fichier texte ou Word. Tu peux aussi le coller ou le dicter."></textarea><div id="extSt" class="hint"></div><div class="insf"><span class="hint" id="extN"></span><span class="grow"></span><button type="button" class="btn primary" id="extGo">Analyser et insérer</button></div></div></div>
 <div id="insLib" role="dialog" aria-modal="true" aria-label="Insérer des exercices" hidden><div class="insbox"><div class="insh"><strong id="insT">Insérer depuis la bibliothèque</strong><span class="grow"></span><button type="button" class="btn" id="insX">&#10005; Fermer</button></div><input id="insQ" type="search" placeholder="Rechercher (titre, mot-clé…)" aria-label="Rechercher"><div class="slist" id="insTh"></div><ul class="liblist" id="insL"></ul><div class="insf"><span class="hint" id="insN"></span><span class="grow"></span><button type="button" class="btn primary" id="insOk">Insérer</button></div></div></div>
 <div id="sessRun" role="dialog" aria-modal="true" aria-label="Séance en cours"></div>
 <div id="sessPrint"></div>
@@ -5932,6 +5962,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
         return w;}
       if(a2&&!a1)return a2;}
     if(e.drill&&window.__drillThumb){var d=window.__drillThumb(e.drill);if(d)return d;}
+    if(e.img){var NSI='http://www.w3.org/2000/svg',w2=document.createElementNS(NSI,'svg'),r2=e.imgr||.7,im2=document.createElementNS(NSI,'image');w2.setAttribute('xmlns',NSI);w2.setAttribute('xmlns:xlink','http://www.w3.org/1999/xlink');w2.setAttribute('viewBox','0 0 100 '+(100*r2));im2.setAttribute('href',e.img);im2.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',e.img);im2.setAttribute('width','100');im2.setAttribute('height',String(100*r2));w2.appendChild(im2);return w2;}
     var le=e.lib?byId(e.lib):null;return le?thumb(le):null;
   }
   function drillOptions(sel,val){
@@ -6029,7 +6060,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
         s1.addEventListener('change',function(){e.th=s1.value;save();fillSub();});
         s2.addEventListener('change',function(){e.th=s2.value||s1.value;save();});
         fillSub();
-        var sc2=mk('Catégorie',CATS,'cat','—');sc2.value=e.cat||'';sc2.addEventListener('change',function(){e.cat=sc2.value;save();});
+        var cw=document.createElement('div');cw.className='sxtl';var cs0=document.createElement('span');cs0.textContent='Catégories';cw.appendChild(cs0);cw.appendChild(catPick(e.cat,function(v){e.cat=v;save();}));rw.appendChild(cw);
         var kl=document.createElement('label');kl.className='sxtl sxkwl';var ks=document.createElement('span');ks.textContent='Mots-clés (recherche, absents du PDF)';kl.appendChild(ks);
         var ki=document.createElement('input');ki.type='text';ki.placeholder='ex. contre-attaque, 2 contre 1';ki.value=e.kw||'';ki.maxLength=200;ki.addEventListener('input',function(){e.kw=ki.value;save();});kl.appendChild(ki);rw.appendChild(kl);
         card.appendChild(rw);})();
@@ -6039,7 +6070,8 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       var dsel0=e.drill&&window.__drillThumb?window.__drillThumb(e.drill):null;
       if(dsel0){var cd=document.createElement('div');cd.className='hint';cd.textContent='Schéma d\u2019entraînement';sc.appendChild(cd);halfCrop(dsel0);capH(dsel0,112);dsel0.addEventListener('click',function(){window.__exoOpen(s.id,e.id,e.drill,e.name);});sc.appendChild(dsel0);}
 
-      if(!dsel0){var no=document.createElement('div');no.className='none';no.textContent='Aucun schéma associé';sc.appendChild(no);}
+      if(!dsel0&&e.img){var ci=document.createElement('div');ci.className='hint';ci.style.display='block';ci.textContent='Image du schéma';sc.appendChild(ci);var im0=document.createElement('img');im0.src=e.img;im0.alt='Schéma importé';im0.style.cssText='width:100%;max-width:300px;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff';sc.appendChild(im0);var rb=document.createElement('button');rb.type='button';rb.className='btn';rb.textContent='Retirer l\u2019image';rb.addEventListener('click',function(){e.img='';save();renderEx();});sc.appendChild(rb);}
+      else if(!dsel0){var no=document.createElement('div');no.className='none';no.textContent='Aucun schéma associé';sc.appendChild(no);}
       var dsel=document.createElement('select');drillOptions(dsel,e.drill);dsel.setAttribute('aria-label','Schéma d\u2019entraînement');
       dsel.addEventListener('change',function(){e.drill=dsel.value;save();renderEx();});sc.appendChild(dsel);
       var r0=document.createElement('div');r0.className='row';
@@ -6143,7 +6175,6 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
   addBtn('+ Ajouter un exercice','btn pinkb',function(){var s=cs();if(!s)return;s.ex.push(newEx(s.ex.length?'Tactique':'Échauffement',15));save();renderAll();msg('');
     setTimeout(function(){var c=document.querySelectorAll('#sEx .sx');if(c.length)c[c.length-1].scrollIntoView({behavior:'smooth',block:'center'});},50);});
   addBtn('\uD83D\uDCDA Insérer depuis la bibliothèque','btn pinkb',function(){openIns('add');});
-  addBtn('\uD83D\uDCC4 Copier un document externe','btn pinkb',function(){extOpen();});
   /* insertion d'exercices de la bibliothèque */
   var insMode='add',insSel=[],insTheme='*';
   function openIns(mode){
@@ -6169,7 +6200,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     var kl=Object.keys(kws).sort();if(kl.length)sel('Mot-clé',[['','Tous']].concat(kl.map(function(k){return [k,kws[k]];})),insKw,function(v){insKw=v;});
     var rs=document.createElement('button');rs.type='button';rs.className='btn insrs';rs.textContent='Réinitialiser';rs.addEventListener('click',function(){insTheme='*';insCat='';insKw='';$('#insQ').value='';insRender();});th.appendChild(rs);
     var qq=($('#insQ').value||'').toLowerCase(),ul=$('#insL');ul.innerHTML='';
-    var items=pool0.filter(function(it){return themeMatch(insTheme,it.theme||'')&&(!insCat||(it.cat||(it.data&&it.data.cat)||'')===insCat)&&(!insKw||kwList(it.data).some(function(k){return k.toLowerCase()===insKw.toLowerCase();}))&&exMatch(it,qq);});
+    var items=pool0.filter(function(it){return themeMatch(insTheme,it.theme||'')&&(!insCat||catHas(it.cat||(it.data&&it.data.cat)||'',insCat))&&(!insKw||kwList(it.data).some(function(k){return k.toLowerCase()===insKw.toLowerCase();}))&&exMatch(it,qq);});
     if(!items.length){var li=document.createElement('li');li.className='hint';li.textContent=TL.items.some(function(i){return i.kind==='ex';})?'Aucun exercice dans cette sélection.':'Aucun exercice enregistré : sur un exercice de séance, touche « ★ Biblio » pour l\u2019ajouter ici.';ul.appendChild(li);}
     items.forEach(function(it){
       var li=document.createElement('li');li.className='insi';var k=insSel.indexOf(it.id);li.setAttribute('aria-selected',String(k>=0));
@@ -6184,94 +6215,6 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
   $('#insQ').addEventListener('input',insRender);
   $('#insX').addEventListener('click',function(){$('#insLib').hidden=true;});
 
-  /* ---- copier un document externe (photo / fichier) ---- */
-  var extImg=null,extUrl=null,extBusy=false,extCtl=null,EXT_T=['Échauffement','Technique','Tactique','Jeu / opposition','Gardiennes','Physique','Retour au calme'];
-  function extSt(t,bad){var e=$('#extSt');e.textContent=t||'';e.style.color=bad?'#b3261e':'';}
-  function extOpen(){extImg=null;if(extUrl){try{URL.revokeObjectURL(extUrl);}catch(_){}extUrl=null;}$('#extPrev').hidden=true;$('#extT').value='';$('#extF').value='';extSt('');$('#extN').textContent='';$('#extDoc').hidden=false;}
-  $('#extX').addEventListener('click',function(){if(extCtl)try{extCtl.abort();}catch(_){}$('#extDoc').hidden=true;});
-  function docxText(buf){
-    var u=new Uint8Array(buf),dv=new DataView(buf),i=u.length-22;
-    while(i>=0&&dv.getUint32(i,true)!==0x06054b50)i--;if(i<0)return Promise.reject(new Error('zip'));
-    var n=dv.getUint16(i+10,true),p=dv.getUint32(i+16,true),found=null;
-    for(var k=0;k<n;k++){if(dv.getUint32(p,true)!==0x02014b50)break;var comp=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
-      var name=new TextDecoder().decode(u.subarray(p+46,p+46+nl));if(name==='word/document.xml'){found={comp:comp,cs:cs,lo:lo};break;}p+=46+nl+el+cl;}
-    if(!found)return Promise.reject(new Error('doc'));
-    var ds=found.lo+30+dv.getUint16(found.lo+26,true)+dv.getUint16(found.lo+28,true),data=u.subarray(ds,ds+found.cs);
-    function fin(x){var t=new TextDecoder().decode(x);t=t.replace(/<\/w:p>/g,'\n').replace(/<w:tab\/>/g,' ').replace(/<w:br\/>/g,'\n').replace(/<[^>]+>/g,'');
-      return t.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&').replace(/\n{3,}/g,'\n\n').trim();}
-    if(found.comp===0)return Promise.resolve(fin(data));
-    if(typeof DecompressionStream==='undefined')return Promise.reject(new Error('ds'));
-    return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer().then(function(b){return fin(new Uint8Array(b));});
-  }
-  $('#extF').addEventListener('change',function(){
-    var f=this.files&&this.files[0];if(!f)return;extImg=null;$('#extPrev').hidden=true;extSt('');
-    var nm=(f.name||'').toLowerCase();
-    if(/^image\//.test(f.type)||/\.(jpe?g|png|webp|gif|heic)$/.test(nm)){extImg=f;if(extUrl)try{URL.revokeObjectURL(extUrl);}catch(_){}extUrl=URL.createObjectURL(f);var im=$('#extPrev');im.src=extUrl;im.hidden=false;extSt('Photo prête. Appuie sur « Analyser et insérer ».');}
-    else if(/\.docx$/.test(nm)){f.arrayBuffer().then(docxText).then(function(t){$('#extT').value=t;extSt(t?'Texte du document Word lu. Vérifie-le puis analyse.':'Document vide.');}).catch(function(){extSt('Word illisible : colle le texte à la place.',true);});}
-    else if(/\.pdf$/.test(nm)||f.type==='application/pdf'){extSt('PDF : je ne sais pas le lire ici. Fais une capture d’écran ou une photo de la page, ou colle le texte.',true);}
-    else{var r=new FileReader();r.onload=function(){$('#extT').value=String(r.result||'').slice(0,60000);extSt('Texte lu. Vérifie-le puis analyse.');};r.readAsText(f);}
-    this.value='';
-  });
-  function extLocal(text){
-    var H=[['desc',/^\s*(organisation|dispositif|description|consigne|but du jeu|déroulement|deroulement)\s*[:\-–]?\s*/i],['vars',/^\s*(évolutions?|evolutions?|variantes?|progressions?)\s*[:\-–]?\s*/i],['reg',/^\s*(régulations?|regulations?|critères de réussite|criteres de reussite|consignes? de régulation)\s*[:\-–]?\s*/i],['comp',/^\s*(comportements?\s+attendus?|attendus?|objectifs?|critères d.observation)\s*[:\-–]?\s*/i],['mat',/^\s*(matériel|materiel)\s*[:\-–]?\s*/i],['nb',/^\s*(effectif|joueuses?|nombre)\s*[:\-–]?\s*/i]];
-    var lines=String(text).split(/\r?\n/),o={nom:'',organisation:'',evolution:'',regulation:'',comportements:'',materiel:'',effectif:'',duree:0,type:'',mots_cles:'',schema:null},cur='desc',first=true,buf={desc:[],vars:[],reg:[],comp:[],mat:[],nb:[]};
-    lines.forEach(function(L){var t=L.trim();if(!t)return;var hit=null;H.forEach(function(h){if(!hit&&h[1].test(t))hit=h;});
-      if(hit){cur=hit[0];t=t.replace(hit[1],'');if(t)buf[cur].push(t);return;}
-      if(first&&t.length<90&&!/[.!?]$/.test(t)){o.nom=t.replace(/^[#*\s]+/,'');first=false;return;}first=false;buf[cur].push(t);});
-    o.organisation=buf.desc.join('\n');o.evolution=buf.vars.join('\n');o.regulation=buf.reg.join('\n');o.comportements=buf.comp.join('\n');o.materiel=buf.mat.join(' ');o.effectif=buf.nb.join(' ');
-    var d=String(text).match(/(\d{1,3})\s*(?:min|minutes|')/i);if(d)o.duree=+d[1];
-    var m=String(text).match(/(\d)\s*(?:contre|vs|c\.)\s*(\d)/i);
-    if(m){var na=Math.min(7,+m[1]),nd=Math.min(7,+m[2]),it=[],ar=[],i;
-      for(i=0;i<na;i++)it.push({t:'pa',x:30,y:3+(14*(i+.5))/na,l:String(i+1)});
-      for(i=0;i<nd;i++)it.push({t:'pd',x:34,y:3+(14*(i+.5))/nd});
-      it.push({t:'gk',x:39.3,y:10});it.push({t:'ball',x:29.2,y:3+(14*.5)/na});
-      ar.push({k:'pass',x1:29.8,y1:it[0].y,x2:30.2,y2:it[Math.min(1,na-1)].y});
-      o.schema={items:it,arrows:ar};}
-    return {exercices:[o]};
-  }
-  var DR_OK={pa:1,pd:1,gk:1,gx:1,co:1,ball:1,cone:1,disc:1,dummy:1,hurdle:1,ladder:1,hoop:1,bench:1,mat:1,zone:1,text:1},AR_OK={run:1,pass:1,pass2:1,dribble:1,shot:1};
-  function extDrill(sc,title){
-    if(!sc||!Array.isArray(sc.items)||!sc.items.length||!window.__drillPut)return '';
-    var n=0,items=[],arrows=[],cl=function(v,a,b){v=+v;if(!isFinite(v))v=(a+b)/2;return Math.max(a,Math.min(b,v));};
-    sc.items.slice(0,60).forEach(function(i){if(!i||!DR_OK[i.t])return;var o={id:'x'+(++n),t:i.t,x:cl(i.x,23.5,41),y:cl(i.y,-1,21),r:0,s:1};if(i.l!=null&&String(i.l))o.l=String(i.l).slice(0,12);if(i.r)o.r=+i.r||0;items.push(o);});
-    (Array.isArray(sc.arrows)?sc.arrows:[]).slice(0,60).forEach(function(a){if(!a||!AR_OK[a.k])return;arrows.push({id:'x'+(++n),k:a.k,x1:cl(a.x1,23.5,41),y1:cl(a.y1,-1,21),x2:cl(a.x2,23.5,41),y2:cl(a.y2,-1,21),c:null});});
-    if(!items.length)return '';
-    return window.__drillPut({title:title||'Schéma importé',mode:'half',items:items,arrows:arrows});
-  }
-  function extApply(res){
-    var list=res&&Array.isArray(res.exercices)?res.exercices:[];if(!list.length)return 0;
-    var s=cs();if(!s){s=newSes();s.title='Séance importée';SES.push(s);cur=s.id;}
-    var cnt=0;
-    list.forEach(function(o){if(!o)return;var tp=EXT_T.indexOf(o.type)>=0?o.type:'Tactique',e=newEx(tp,Math.max(1,Math.min(240,parseInt(o.duree,10)||15)));
-      e.name=String(o.nom||o.name||'Exercice importé').slice(0,120);e.desc=String(o.organisation||'').slice(0,1500);e.vars=String(o.evolution||'').slice(0,1500);e.reg=String(o.regulation||'').slice(0,1500);e.comp=String(o.comportements||'').slice(0,1500);e.mat=String(o.materiel||'').slice(0,200);e.nb=String(o.effectif||'').slice(0,100);e.kw=String(o.mots_cles||'').slice(0,200);
-      var d=extDrill(o.schema,e.name);if(d)e.drill=d;s.ex.push(e);cnt++;});
-    s.updated=Date.now();store();renderAll();
-    setTimeout(function(){var c=document.querySelectorAll('#sEx .sx');if(c.length)c[c.length-1].scrollIntoView({behavior:'smooth',block:'center'});},50);
-    return cnt;
-  }
-  var EXT_P='Tu aides un entraîneur de handball féminin. Ci-joint un exercice ou une séance venant d’un document externe (photo, capture ou texte). Reproduis son contenu dans cette structure JSON, sans rien inventer, en français. Champs absents : "". Réponds UNIQUEMENT par le JSON.\n{"exercices":[{"nom":"","type":"Échauffement|Technique|Tactique|Jeu / opposition|Gardiennes|Physique|Retour au calme","duree":15,"organisation":"consigne, dispositif, déroulement","evolution":"évolutions et variantes","regulation":"régulations, critères de réussite","comportements":"comportements attendus","materiel":"","effectif":"","mots_cles":"mot1, mot2, mot3","schema":{"items":[{"t":"pa","x":30,"y":8,"l":"1"}],"arrows":[{"k":"pass","x1":30,"y1":8,"x2":31,"y2":12}]}}]}\nUn objet par exercice si le document en contient plusieurs. Le schéma ("schema") reproduit le dessin du document avec ces modules : t = pa (attaquante), pd (défenseure), gk (gardienne), co (entraîneur), ball, cone (plot), disc, dummy (mannequin), hurdle, ladder, hoop, bench, mat, zone. Tracés : run (course), pass (passe), pass2 (passe aller-retour / redoublement), dribble, shot (tir). Coordonnées en mètres sur le DEMI-TERRAIN d’attaque : x de 25 (ligne médiane) à 40 (ligne de but, but au centre en (40,10)), y de 0 à 20 (largeur). Ligne des 6 m : arc de rayon 6 autour de (40,10) ; 9 m : rayon 9. Gardienne vers (39.3,10). Place les éléments à leurs positions relatives du dessin. Si le document n’a aucun dessin, mets "schema": null.';
-  $('#extGo').addEventListener('click',function(){
-    if(extBusy)return;var txt=$('#extT').value.trim();
-    if(!extImg&&!txt){extSt('Ajoute une photo, un fichier ou du texte.',true);return;}
-    extBusy=true;$('#extGo').disabled=true;extSt('Analyse en cours…');
-    (async function(){
-      var smp=null,res=null,how='';
-      try{if(window.claude&&window.claude.use){smp=await Promise.race([window.claude.use('sample'),new Promise(function(r){setTimeout(function(){r(null);},4000);})]);}}catch(_){smp=null;}
-      var imgOk=false;try{if(smp&&smp.limits){var L=await smp.limits();imgOk=!!(L&&L.images);}}catch(_){}
-      if(smp&&(txt||(extImg&&imgOk))){
-        try{extCtl=new AbortController();var opt={signal:extCtl.signal,modelTier:'default',cache:false};if(extImg&&imgOk)opt.images=[extImg];
-          res=await smp.json(EXT_P+(txt?'\n\nTexte du document :\n'+txt.slice(0,40000):'\n\nLe document est l’image jointe.'),opt);how='ia';}
-        catch(e){res=null;if(e&&e.code==='cancelled'){extBusy=false;$('#extGo').disabled=false;return;}extSt('Analyse automatique impossible ('+((e&&e.code)||'erreur')+')'+(txt?' : lecture simple du texte.':'.'),true);}
-      }
-      if(!res&&txt){res=extLocal(txt);how='local';}
-      if(!res){extBusy=false;$('#extGo').disabled=false;
-        extSt(extImg&&smp&&!imgOk?'Lecture de photo indisponible ici.':'Lecture de photo impossible hors Claude : recopie ou dicte le texte de la photo (elle reste affichée au-dessus), puis « Analyser ».',true);return;}
-      var n=extApply(res);extBusy=false;$('#extGo').disabled=false;
-      if(!n){extSt('Rien trouvé dans le document.',true);return;}
-      $('#extDoc').hidden=true;
-      msg(n+' exercice'+(n>1?'s':'')+' créé'+(n>1?'s':'')+(how==='ia'?' depuis le document (à vérifier).':' depuis le texte (lecture simple : vérifie les cases et le schéma).'));
-    })();
-  });
   $('#insOk').addEventListener('click',function(){
     var s=insMode==='add'?cs():null;
     if(!s){s=newSes();s.title='Séance rapide';SES.push(s);cur=s.id;}
@@ -6591,6 +6534,19 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
   var SUBT={'Attaque placée':['sur homme à homme','sur zone','relation arrière – pivot','relation arrière – ailière','relation ailière – pivot','relation arrière – arrière','relation demi-centre – pivot','relation demi-centre – arrière'],
     'Défense':['homme à homme','zone','3/3','1/5','0-6']};
   var CATS=['-11','-13','-15','-17','-18','Senior'];
+  function catHas(v,c){if(!c)return true;v=String(v||'');return v==='Tous'||v.split(',').map(function(x){return x.trim();}).indexOf(c)>=0;}
+  function catPick(val,fn,onClose){
+    var cur=String(val||''),w=document.createElement('div');w.className='catpk';
+    var b=document.createElement('button');b.type='button';b.className='btn catb';var p=document.createElement('div');p.className='catp';p.hidden=true;
+    function arr(){return cur==='Tous'?[]:cur.split(',').map(function(x){return x.trim();}).filter(Boolean);}
+    function lab(){b.textContent=(cur||'Catégories')+(p.hidden?' \u25BE':' \u25B4');}
+    function draw(){p.innerHTML='';
+      function chip(l,on,f2){var c=document.createElement('button');c.type='button';c.className='chip catc'+(on?' on':'');c.textContent=l;c.setAttribute('aria-pressed',String(on));c.addEventListener('click',function(ev){ev.stopPropagation();f2();});p.appendChild(c);}
+      chip('Tous',cur==='Tous',function(){cur=cur==='Tous'?'':'Tous';ch();});
+      CATS.forEach(function(c){chip(c,arr().indexOf(c)>=0,function(){var a=arr(),i=a.indexOf(c);if(i>=0)a.splice(i,1);else a.push(c);a.sort(function(x,y){return CATS.indexOf(x)-CATS.indexOf(y);});cur=a.join(', ');ch();});});}
+    function ch(){draw();lab();fn(cur);}
+    b.addEventListener('click',function(ev){ev.stopPropagation();p.hidden=!p.hidden;lab();if(p.hidden&&onClose)onClose();});
+    w.appendChild(b);w.appendChild(p);draw();lab();return w;}
   var SEP=' › ';
   function tlMerge(){Object.keys(SUBT).forEach(function(p){var i=TL.themes.indexOf(p);if(i<0){TL.themes.push(p);i=TL.themes.length-1;}
     SUBT[p].forEach(function(c){var full=p+SEP+c;if(TL.themes.indexOf(full)<0){var j=i;while(TL.themes[j+1]&&TL.themes[j+1].indexOf(p+SEP)===0)j++;TL.themes.splice(j+1,0,full);}});});}
@@ -6779,11 +6735,11 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     TL.items.forEach(function(it){if(it.kind==='ses')rows.push({mine:false,it:it,s:it.data,cat:it.cat||'',theme:it.theme||'',title:it.title||'Séance',upd:it.updated||0,cre:it.created||0});});
     var th=$('#bsThemes');th.innerHTML='';var sb=$('#bsSubs');sb.innerHTML='';var ct=$('#bsCats');ct.innerHTML='';
     function chip(label,val,n,host){var b=document.createElement('button');b.type='button';b.className='chip'+(n===0?' z':'');b.textContent=label+' ('+n+')';b.setAttribute('aria-current',String(bsSel===val));b.addEventListener('click',function(){bsSel=val;bsRender();});(host||th).appendChild(b);}
-    function cnt(v){return rows.filter(function(r){return themeMatch(v,r.theme)&&(!bsCat||r.cat===bsCat);}).length;}
+    function cnt(v){return rows.filter(function(r){return themeMatch(v,r.theme)&&(!bsCat||catHas(r.cat,bsCat));}).length;}
     chip('Toutes','*',cnt('*'));TL.themes.forEach(function(t){if(t.indexOf(SEP)<0)chip(themeIcon(t)+' '+t,t,cnt(t));});chip('Sans thématique','',cnt(''));
     var par=bsSel==='*'||bsSel===''?null:String(bsSel).split(SEP)[0];
     if(par&&SUBT[par]){chip('Tout '+par,par,cnt(par),sb);TL.themes.forEach(function(t){if(t.indexOf(par+SEP)===0)chip(t.split(SEP)[1],t,cnt(t),sb);});}
-    function ccnt(c){return rows.filter(function(r){return themeMatch(bsSel,r.theme)&&(!c||r.cat===c);}).length;}
+    function ccnt(c){return rows.filter(function(r){return themeMatch(bsSel,r.theme)&&(!c||catHas(r.cat,c));}).length;}
     function cchip(label,val){var b=document.createElement('button');b.type='button';b.className='chip'+(ccnt(val)===0?' z':'');b.textContent=label+' ('+ccnt(val)+')';b.setAttribute('aria-current',String(bsCat===val));b.addEventListener('click',function(){bsCat=val;bsRender();});ct.appendChild(b);}
     cchip('Toutes catégories','');CATS.forEach(function(c){cchip(c,c);});
     var q=($('#bsSearch').value||'').trim().toLowerCase(),ul=$('#bsList');ul.innerHTML='';
@@ -6791,7 +6747,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       r.hay=(r.title+' '+r.kws.join(' ')+' '+(r.s.ex||[]).map(function(e){return (e.name||'')+' '+(e.type||'')+' '+(e.kw||'')+' '+(e.desc||'');}).join(' ')).toLowerCase();});
     kwBar(ul,allb,$('#bsSearch'),bsRender);
     var qw=q.split(/\s+/).filter(Boolean);
-    rows=rows.filter(function(r){return themeMatch(bsSel,r.theme)&&(!bsCat||r.cat===bsCat)&&qw.every(function(w){return r.hay.indexOf(w)>=0;});}).sort(function(a,b){return b.upd-a.upd;});
+    rows=rows.filter(function(r){return themeMatch(bsSel,r.theme)&&(!bsCat||catHas(r.cat,bsCat))&&qw.every(function(w){return r.hay.indexOf(w)>=0;});}).sort(function(a,b){return b.upd-a.upd;});
     if(!rows.length){var li0=document.createElement('li');li0.className='hint';li0.textContent='Aucune séance ici. Crée-en une dans « Séances d’entraînement ».';ul.appendChild(li0);return;}
     rows.forEach(function(r){
       var li=document.createElement('li');li.className='tl-i';li.style.setProperty('--tc','#1c3f8c');
@@ -6808,8 +6764,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       var o0=document.createElement('option');o0.value='';o0.textContent='Sans thématique';sel.appendChild(o0);
       TL.themes.forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=themeLabel(x);sel.appendChild(o);});sel.value=r.theme;
       sel.addEventListener('change',function(){if(r.mine){r.s.theme=sel.value;store();}else{r.it.theme=sel.value;tlStore();}bsRender();});a.appendChild(sel);
-      var sc=document.createElement('select');sc.setAttribute('aria-label','Catégorie');var c0=document.createElement('option');c0.value='';c0.textContent='Catégorie';sc.appendChild(c0);CATS.forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=x;sc.appendChild(o);});sc.value=r.cat;
-      sc.addEventListener('change',function(){if(r.mine){r.s.cat=sc.value;store();}else{r.it.cat=sc.value;tlStore();}bsRender();});a.appendChild(sc);
+      var sc=catPick(r.cat,function(v){r.cat=v;if(r.mine){r.s.cat=v;store();}else{r.it.cat=v;tlStore();}},bsRender);a.appendChild(sc);
       function bt(l,fn,cls){var b=document.createElement('button');b.type='button';b.className='btn'+(cls?' '+cls:'');b.textContent=l;b.addEventListener('click',fn);a.appendChild(b);return b;}
       bt('📄 Voir le PDF',function(){if(!ex.length){bsMsg('Cette séance n’a pas encore d’exercice.');return;}pdfView(r.s);},'primary');
       bt('\uD83D\uDCE4 PDF',function(){sendPdf(r.s,bsMsg);});
@@ -7780,7 +7735,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   $('#hbBackup').onclick=function(){cm();M('');box.hidden=false;};$('#bkX').onclick=function(){box.hidden=true;};
   box.addEventListener('click',function(e){if(e.target===box)box.hidden=true;});
   $('#bkExp').onclick=async function(){var o={app:'tactique-training-feline',v:1,date:new Date().toISOString(),data:{}};
-    try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);o.data[k]=localStorage.getItem(k);}}catch(e){M('Lecture impossible');return;}
+    try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k==='hb-ai-key')continue;o.data[k]=localStorage.getItem(k);}}catch(e){M('Lecture impossible');return;}
     var n=Object.keys(o.data).length,d=new Date(),p=function(x){return ('0'+x).slice(-2);},name='sauvegarde-feline-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'.json',blob=new Blob([JSON.stringify(o)],{type:'application/json'});
     var f=new File([blob],name,{type:'application/json'});
     try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});M('Sauvegarde partagée ('+n+' éléments).');return;}}catch(e){if(e&&e.name==='AbortError')return;}
@@ -8022,7 +7977,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     var bd=$('#phBadge');bd.hidden=state!=='rec';
     cfgUI();marks();updFt();
     if(state==='review')$('#phForm').hidden=false;
-    Array.prototype.forEach.call(document.querySelectorAll('#phSeg button'),function(b){b.classList.toggle('on',b.getAttribute('data-m')===mode);});
+    Array.prototype.forEach.call(document.querySelectorAll('#phSeg button'),function(b){b.classList.toggle('on',b.getAttribute('data-m')===mode);});page.setAttribute('data-md',mode);
   }
   Array.prototype.forEach.call(document.querySelectorAll('#phSeg button'),function(b){b.onclick=function(){mode=b.getAttribute('data-m');placing=null;t1=t2=null;pts={land:null,apex:null};RES=null;$('#phV')._auto='';ui();paint();};});
   $('#phCam').onclick=startCam;$('#phOff').onclick=stopCam;$('#phRec').onclick=startRec;$('#phStop').onclick=stopRec;
@@ -8067,23 +8022,28 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     else if(k==='rest'){tone(at,600,.35,.9);tone(at+.45,600,.35,.9);}
     else if(k==='stage'){tone(at,1300,.12,.9);tone(at+.2,1300,.12,.9);tone(at+.4,1300,.12,.9);}
     else if(k==='end'){tone(at,700,1.2,.9);}}
+  function palTable(k){var c=CF[k],h='<details class="bppal"><summary><b>Tableau des paliers</b></summary><table><tr><th>Palier</th><th>km/h</th><th>Bip toutes les</th>'+(k==='vma'?'<th>Navettes</th>':'<th>Bips en 30 s</th>')+'</tr>',st,v,sh;
+    for(st=1;st<=c.n;st++){v=c.v0+c.dv*(st-1);sh=c.len/(v/3.6);h+='<tr><td>'+st+'</td><td>'+fmt(v)+'</td><td>'+sh.toFixed(2).replace('.',',')+' s</td><td>'+(k==='vma'?Math.ceil(60*v/72-.1):Math.floor((30-.3)/sh))+'</td></tr>';}
+    return h+'</table></details>';}
   function build(k,s0){
     var c=CF[k],E=[],i,j,st,v,sh,b;
-    for(i=2;i<5;i++)E.push({t:i,k:'tick',st:s0,v:c.v0+c.dv*(s0-1),ph:'prep',say:i===2?'Prêt. Palier '+s0:null});
+    for(i=2;i<5;i++)E.push({t:i,k:'tick',st:s0,v:c.v0+c.dv*(s0-1),ph:'prep',say:i===2?'Prêt. Palier '+s0+', '+fmt(c.v0+c.dv*(s0-1))+' kilomètres heure':null});
     if(k==='vift'){
       for(i=0;i<=c.n-s0;i++){st=s0+i;v=c.v0+c.dv*(st-1);sh=c.len/(v/3.6);b=lead+i*45;
-        E.push({t:b,k:'go',st:st,v:v,s:sh,par:0,ph:'run',say:i?null:'Go'});
+        E.push({t:b,k:'go',st:st,v:v,s:sh,par:0,ph:'run',say:i?'Palier '+st:'Go'});
         for(j=1;b+j*sh<=b+30-.3;j++)E.push({t:b+j*sh,k:'beep',st:st,v:v,s:sh,par:j%2,ph:'run',sh:j});
-        E.push({t:b+30,k:'rest',st:st,v:v,ph:'rest',say:st<c.n?'Marche. Prochain palier '+(st+1)+', '+fmt(v+c.dv)+' kilomètres heure':'Marche'});
-        for(j=42;j<45;j++)E.push({t:b+j,k:'tick',st:st,v:v,ph:'rest'});}
+        var kk=30/sh,fr=kk-Math.floor(kk),pos=((Math.floor(kk)%2)?1-fr:fr)*c.len,ln=Math.round(pos/(c.len/2)),LN=['A','B','C'][ln];
+        E.push({t:b+30,k:'rest',st:st,v:v,ph:'rest',ln:ln,say:'Palier '+st+' terminé. Marche vers la ligne '+LN});
+        if(st<c.n)E.push({t:b+38,k:'say',st:st,v:v,ph:'rest',ln:ln,say:'Palier '+(st+1)+', '+fmt(v+c.dv)+' kilomètres heure. Ligne '+LN});
+        for(j=42;j<45;j++)E.push({t:b+j,k:'tick',st:st,v:v,ph:'rest',ln:ln});}
       endT=lead+(c.n-s0+1)*45;
     }else{
       var tc=lead,g=0,m,nv,nsh,nm;
       for(st=s0;st<=c.n;st++){v=c.v0+c.dv*(st-1);sh=c.len/(v/3.6);m=Math.ceil(60*v/72-.1);
-        if(st===s0)E.push({t:tc,k:'go',st:st,v:v,s:sh,par:0,ph:'run',m:m,sh:0,say:'Go'});
+        if(st===s0)E.push({t:tc,k:'go',st:st,v:v,s:sh,par:0,ph:'run',m:m,sh:0,say:'Palier '+st+', '+fmt(v)+' kilomètres heure. Go'});
         for(j=1;j<=m;j++){g++;
           if(j<m)E.push({t:tc+j*sh,k:'beep',st:st,v:v,s:sh,par:g%2,ph:'run',m:m,sh:j});
-          else if(st<c.n){nv=v+c.dv;nsh=c.len/(nv/3.6);nm=Math.ceil(60*nv/72-.1);E.push({t:tc+j*sh,k:'stage',st:st+1,v:nv,s:nsh,par:g%2,ph:'run',m:nm,sh:0,say:'Palier '+(st+1)});}}
+          else if(st<c.n){nv=v+c.dv;nsh=c.len/(nv/3.6);nm=Math.ceil(60*nv/72-.1);E.push({t:tc+j*sh,k:'stage',st:st+1,v:nv,s:nsh,par:g%2,ph:'run',m:nm,sh:0,say:'Palier '+(st+1)+', '+fmt(nv)+' kilomètres heure'});}}
         tc+=m*sh;}
       endT=tc;
     }
@@ -8097,13 +8057,14 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     var c=CF[key],i,cu=null,nx=null;
     for(i=0;i<ev.length;i++){if(ev[i].t<=now){if(ev[i].k!=='tick'||ev[i].ph==='prep'||true)cu=ev[i];}else{break;}}
     while(sp<ev.length&&ev[sp].t<=now){if(ev[sp].say&&now-ev[sp].t<2)speak(ev[sp].say);sp++;}
-    for(i=0;i<ev.length;i++){if(ev[i].t>now&&ev[i].k!=='tick'){nx=ev[i];break;}}
+    for(i=0;i<ev.length;i++){if(ev[i].t>now&&ev[i].k!=='tick'&&ev[i].k!=='say'){nx=ev[i];break;}}
     // dernier événement "palier" (ignore ticks de prépa)
     var cs=null;for(i=0;i<ev.length&&ev[i].t<=now;i++){if(ev[i].k!=='tick'||ev[i].ph!=='prep')cs=ev[i];}
+    Array.prototype.forEach.call(document.querySelectorAll('#bpTr .bpln'),function(el,ix){el.classList.toggle('hl',!!(cs&&cs.ph==='rest'&&cs.ln===ix));});
     cur=cs;$('#bpClk').textContent='Temps total '+mmss(Math.max(0,now-lead));
     var dot=$('#bpDot'),prev=cs?cs.t:0;
     if(now<lead){setDisp('prep','PRÉPARATION',String(Math.ceil(lead-now)),'Place-toi sur la ligne de départ');dot.style.display='';dot.style.left='0%';}
-    else if(cs&&cs.ph==='rest'){setDisp('rest','MARCHE · RÉCUP',Math.max(0,Math.ceil((cs.t+15-now)))+' s','Palier '+cs.st+' terminé · va vers la ligne la plus proche');dot.style.display='none';}
+    else if(cs&&cs.ph==='rest'){setDisp('rest','MARCHE · RÉCUP',Math.max(0,Math.ceil((cs.t+15-now)))+' s','Palier '+cs.st+' terminé · replace-toi sur la ligne '+(['A','B','C'][cs.ln]||'la plus proche')+(cs.ln!=null&&CF[key].lines[cs.ln]?' ('+CF[key].lines[cs.ln][0].split(' · ')[1]+')':''));dot.style.display='none';}
     else if(cs){var f=cs.s?Math.min(1,(now-cs.t)/cs.s):0,pos=cs.par?1-f:f;dot.style.display='';dot.style.left=(pos*100)+'%';
       setDisp('run','COURS','Palier '+cs.st,fmt(cs.v)+' km/h'+(key==='vma'&&cs.m?' · navette '+Math.min(cs.m,(cs.sh||0)+1)+'/'+cs.m:''));}
     var tb=nx?nx.t-now:0,span=nx?nx.t-prev:1;
@@ -8150,7 +8111,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   window.__bpShow=function(){
     var m=/^#page=(vift|vma)/.exec(location.hash||'');
     if(!m){if(state==='run'||state==='pause')abort();return;}
-    if(m[1]!==key||!$('#bpInfo').innerHTML){if(state==='run'||state==='pause')abort();key=m[1];state='idle';$('#bpTitle').textContent=CF[key].title;$('#bpInfo').innerHTML=CF[key].info;lines();$('#bpP').value='';$('#bpR').textContent='';$('#bpM').textContent='';$('#bpS0').value=1;reset();ui();}
+    if(m[1]!==key||!$('#bpInfo').innerHTML){if(state==='run'||state==='pause')abort();key=m[1];state='idle';$('#bpTitle').textContent=CF[key].title;$('#bpInfo').innerHTML=CF[key].info+palTable(key);lines();$('#bpP').value='';$('#bpR').textContent='';$('#bpM').textContent='';$('#bpS0').value=1;reset();ui();}
     var dl=$('#bpNames');dl.innerHTML='';var nm={};try{(window.__ivNames?window.__ivNames():[]).forEach(function(n){nm[n]=1;});}catch(_){}Object.keys(nm).sort().forEach(function(n){var o=document.createElement('option');o.value=n;dl.appendChild(o);});
   };
   window.__bpDbg=function(){return {ev:ev,state:state,key:key};};
