@@ -5554,12 +5554,12 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     ['Ballons',[['ball','Ballon']]],
     ['Matériel',[['cone','Plot'],['disc','Pastille'],['dummy','Mannequin'],['hurdle','Haie'],['ladder','Échelle'],['hoop','Cerceau'],['bench','Banc'],['mat','Tapis'],['zone','Zone']]],
     ['Formes',[['sh:sq','Carré'],['sh:rc','Rectangle'],['sh:ci','Cercle'],['sh:ov','Ovale'],['sh:tr','Triangle'],['sh:lo','Losange'],['sh:hx','Hexagone'],['sh:st','Étoile']]],
-    ['Tracés',[['a:run','Course'],['a:pass','Passe'],['a:dribble','Dribble'],['a:shot','Tir'],['a:curve','Course arrondie']]],
+    ['Tracés',[['a:run','Course'],['a:pass','Passe'],['a:pass2','Passe aller-retour'],['a:dribble','Dribble'],['a:shot','Tir'],['a:curve','Course arrondie']]],
     ['Texte',[['text','Texte']]]
   ];
   var DEFC={cone:'#f97316',disc:'#facc15',dummy:'#9ca3af',hurdle:'#f97316',ladder:'#facc15',hoop:'#facc15',bench:'#8b5a2b',mat:'#60a5fa',zone:'#3b82f6',text:'#ffffff'};
   function isSh(t){return typeof t==='string'&&t.indexOf('sh:')===0;}
-  var AC={run:'#ffffff',pass:'#fde047',dribble:'#ffffff',shot:'#ff6b6b',curve:'#ed1680'};
+  var AC={run:'#ffffff',pass:'#fde047',pass2:'#fde047',dribble:'#ffffff',shot:'#ff6b6b',curve:'#ed1680'};
   var D={id:null,title:'',mode:'half',items:[],arrows:[]},LIBD=[],sel=null,tool=null,undo=[],svg=null,drag=null,prev=null;
   function $x(id){return document.getElementById(id);}
   function uid(){return 'd'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
@@ -5650,9 +5650,11 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     var hl=a.k==='shot'?.7:.55,sw=a.k==='shot'?.34:(a.k==='curve'?.26:.2),ex=a.x2-ux*hl*.8,ey=a.y2-uy*hl*.8,d;
     if(a.k==='dribble'){d='M'+a.x1+' '+a.y1;var n=Math.max(2,Math.floor((L-hl)/.2));for(var i=1;i<=n;i++){var t=i/n*(L-hl*.8),o=Math.sin(t/.5*Math.PI*2)*.22;d+=' L'+(a.x1+ux*t+px*o)+' '+(a.y1+uy*t+py*o);}}
     else if(a.k==='curve')d='M'+a.x1+' '+a.y1+' Q'+a.cx+' '+a.cy+' '+ex+' '+ey;
+    else if(a.k==='pass2'){d='M'+(a.x1+ux*hl*.8)+' '+(a.y1+uy*hl*.8)+' L'+ex+' '+ey;}
     else d='M'+a.x1+' '+a.y1+' L'+ex+' '+ey;
-    E('path',{d:d,fill:'none',stroke:col,'stroke-width':sw,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':a.k==='pass'?'.55 .4':(a.k==='shot'?'.1 .5':'')},g);
+    E('path',{d:d,fill:'none',stroke:col,'stroke-width':sw,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':(a.k==='pass'||a.k==='pass2')?'.55 .4':(a.k==='shot'?'.1 .5':'')},g);
     E('polygon',{points:[a.x2,a.y2,a.x2-ux*hl+px*hl*.5,a.y2-uy*hl+py*hl*.5,a.x2-ux*hl-px*hl*.5,a.y2-uy*hl-py*hl*.5].join(','),fill:col},g);
+    if(a.k==='pass2')E('polygon',{points:[a.x1,a.y1,a.x1+ux*hl+px*hl*.5,a.y1+uy*hl+py*hl*.5,a.x1+ux*hl-px*hl*.5,a.y1+uy*hl-py*hl*.5].join(','),fill:col},g);
     if(a.k==='curve')E('path',{d:'M'+a.x1+' '+a.y1+' Q'+a.cx+' '+a.cy+' '+a.x2+' '+a.y2,fill:'none',stroke:'transparent','stroke-width':1.3},g);else E('line',{x1:a.x1,y1:a.y1,x2:a.x2,y2:a.y2,stroke:'transparent','stroke-width':1.3},g);
     if(selected){(a.k==='curve'?[[a.x1,a.y1,1],[a.x2,a.y2,2],[a.cx,a.cy,3]]:[[a.x1,a.y1,1],[a.x2,a.y2,2]]).forEach(function(h){E('circle',{cx:h[0],cy:h[1],r:.6,fill:'rgba(255,255,255,.35)',stroke:'#fff','stroke-width':.12,'data-h':h[2],'data-id':a.id,style:'cursor:pointer'},g);});}
     return g;
@@ -5802,13 +5804,13 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
   $x('xRetOk').addEventListener('click',function(){
     var pd=pend();if(!pd)return;var si=sesInfo(pd);if(!si)return;
     if(!($x('xTitle').value||'').trim())$x('xTitle').value=si.e.name||'Schéma d\u2019entraînement';
-    saveCur(false);si.e.drill=D.id;
+    saveCur(false);si.e[pd.slot===2?'drill2':'drill']=D.id;
     try{localStorage.setItem(SK2,JSON.stringify(si.arr));sessionStorage.removeItem(PK2);}catch(_){}
     location.hash='#page=seance';
   });
   $x('xRetNo').addEventListener('click',function(){try{sessionStorage.removeItem(PK2);}catch(_){}showRet();});
-  window.__exoOpen=function(sid,eid,drillId,name){
-    try{sessionStorage.setItem(PK2,JSON.stringify({s:sid,e:eid}));}catch(_){}
+  window.__exoOpen=function(sid,eid,drillId,name,slot){
+    try{sessionStorage.setItem(PK2,JSON.stringify({s:sid,e:eid,slot:slot||1}));}catch(_){}
     loadLib();var d=null;LIBD.forEach(function(x){if(x.id===drillId)d=x;});
     if(d)openD(d);else newD(name||'');
     location.hash='#page=exo';
@@ -5923,6 +5925,12 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     return svg;
   }
   function thumbFor(e){
+    if(e.drill2&&window.__drillThumb){var a1=e.drill?window.__drillThumb(e.drill):null,a2=window.__drillThumb(e.drill2);
+      if(a1&&a2){var NSV='http://www.w3.org/2000/svg',v1=a1.getAttribute('viewBox').split(' ').map(Number),v2=a2.getAttribute('viewBox').split(' ').map(Number),g=1.2,H=Math.max(v1[3],v2[3]),W=v1[2]+g+v2[2],w=document.createElementNS(NSV,'svg');
+        w.setAttribute('xmlns',NSV);w.setAttribute('viewBox','0 0 '+W+' '+H);
+        [[a1,v1,0],[a2,v2,v1[2]+g]].forEach(function(z){z[0].setAttribute('x',z[2]);z[0].setAttribute('y',(H-z[1][3])/2);z[0].setAttribute('width',z[1][2]);z[0].setAttribute('height',z[1][3]);z[0].removeAttribute('style');w.appendChild(z[0]);});
+        return w;}
+      if(a2&&!a1)return a2;}
     if(e.drill&&window.__drillThumb){var d=window.__drillThumb(e.drill);if(d)return d;}
     var le=e.lib?byId(e.lib):null;return le?thumb(le):null;
   }
@@ -6039,6 +6047,17 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       if(e.drill&&dsel0)sb0('Modifier le schéma d\u2019entraînement',function(){window.__exoOpen(s.id,e.id,e.drill,e.name);},'primary');
       sb0('Nouveau schéma d\u2019entraînement',function(){window.__exoOpen(s.id,e.id,'',e.name);});
       sc.appendChild(r0);
+      if(!e.d2on&&!e.drill2){var a2b=document.createElement('button');a2b.type='button';a2b.className='btn';a2b.textContent='\uFF0B Ajouter un 2\u1D49 schéma';a2b.addEventListener('click',function(){e.d2on=true;save();renderEx();});sc.appendChild(a2b);}
+      else{var h2=document.createElement('div');h2.className='hint';h2.style.display='block';h2.textContent='2\u1D49 schéma d\u2019entraînement';sc.appendChild(h2);
+        var d2=e.drill2&&window.__drillThumb?window.__drillThumb(e.drill2):null;
+        if(d2){halfCrop(d2);capH(d2,112);d2.addEventListener('click',function(){window.__exoOpen(s.id,e.id,e.drill2,e.name,2);});sc.appendChild(d2);}
+        var ds2=document.createElement('select');drillOptions(ds2,e.drill2);ds2.setAttribute('aria-label','2e schéma d\u2019entraînement');ds2.addEventListener('change',function(){e.drill2=ds2.value;save();renderEx();});sc.appendChild(ds2);
+        var r2=document.createElement('div');r2.className='row';
+        function sb2(l,fn,cls){var x=document.createElement('button');x.type='button';x.className='btn'+(cls?' '+cls:'');x.textContent=l;x.addEventListener('click',fn);r2.appendChild(x);}
+        if(e.drill2&&d2)sb2('Modifier le 2\u1D49 schéma',function(){window.__exoOpen(s.id,e.id,e.drill2,e.name,2);},'primary');
+        sb2('Nouveau schéma',function(){window.__exoOpen(s.id,e.id,'',e.name,2);});
+        sb2('Retirer',function(){e.d2on=false;e.drill2='';save();renderEx();});
+        sc.appendChild(r2);}
 
 
 
@@ -6210,7 +6229,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       o.schema={items:it,arrows:ar};}
     return {exercices:[o]};
   }
-  var DR_OK={pa:1,pd:1,gk:1,gx:1,co:1,ball:1,cone:1,disc:1,dummy:1,hurdle:1,ladder:1,hoop:1,bench:1,mat:1,zone:1,text:1},AR_OK={run:1,pass:1,dribble:1,shot:1};
+  var DR_OK={pa:1,pd:1,gk:1,gx:1,co:1,ball:1,cone:1,disc:1,dummy:1,hurdle:1,ladder:1,hoop:1,bench:1,mat:1,zone:1,text:1},AR_OK={run:1,pass:1,pass2:1,dribble:1,shot:1};
   function extDrill(sc,title){
     if(!sc||!Array.isArray(sc.items)||!sc.items.length||!window.__drillPut)return '';
     var n=0,items=[],arrows=[],cl=function(v,a,b){v=+v;if(!isFinite(v))v=(a+b)/2;return Math.max(a,Math.min(b,v));};
@@ -6230,7 +6249,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     setTimeout(function(){var c=document.querySelectorAll('#sEx .sx');if(c.length)c[c.length-1].scrollIntoView({behavior:'smooth',block:'center'});},50);
     return cnt;
   }
-  var EXT_P='Tu aides un entraîneur de handball féminin. Ci-joint un exercice ou une séance venant d’un document externe (photo, capture ou texte). Reproduis son contenu dans cette structure JSON, sans rien inventer, en français. Champs absents : "". Réponds UNIQUEMENT par le JSON.\n{"exercices":[{"nom":"","type":"Échauffement|Technique|Tactique|Jeu / opposition|Gardiennes|Physique|Retour au calme","duree":15,"organisation":"consigne, dispositif, déroulement","evolution":"évolutions et variantes","regulation":"régulations, critères de réussite","comportements":"comportements attendus","materiel":"","effectif":"","mots_cles":"mot1, mot2, mot3","schema":{"items":[{"t":"pa","x":30,"y":8,"l":"1"}],"arrows":[{"k":"pass","x1":30,"y1":8,"x2":31,"y2":12}]}}]}\nUn objet par exercice si le document en contient plusieurs. Le schéma ("schema") reproduit le dessin du document avec ces modules : t = pa (attaquante), pd (défenseure), gk (gardienne), co (entraîneur), ball, cone (plot), disc, dummy (mannequin), hurdle, ladder, hoop, bench, mat, zone. Tracés : run (course), pass (passe), dribble, shot (tir). Coordonnées en mètres sur le DEMI-TERRAIN d’attaque : x de 25 (ligne médiane) à 40 (ligne de but, but au centre en (40,10)), y de 0 à 20 (largeur). Ligne des 6 m : arc de rayon 6 autour de (40,10) ; 9 m : rayon 9. Gardienne vers (39.3,10). Place les éléments à leurs positions relatives du dessin. Si le document n’a aucun dessin, mets "schema": null.';
+  var EXT_P='Tu aides un entraîneur de handball féminin. Ci-joint un exercice ou une séance venant d’un document externe (photo, capture ou texte). Reproduis son contenu dans cette structure JSON, sans rien inventer, en français. Champs absents : "". Réponds UNIQUEMENT par le JSON.\n{"exercices":[{"nom":"","type":"Échauffement|Technique|Tactique|Jeu / opposition|Gardiennes|Physique|Retour au calme","duree":15,"organisation":"consigne, dispositif, déroulement","evolution":"évolutions et variantes","regulation":"régulations, critères de réussite","comportements":"comportements attendus","materiel":"","effectif":"","mots_cles":"mot1, mot2, mot3","schema":{"items":[{"t":"pa","x":30,"y":8,"l":"1"}],"arrows":[{"k":"pass","x1":30,"y1":8,"x2":31,"y2":12}]}}]}\nUn objet par exercice si le document en contient plusieurs. Le schéma ("schema") reproduit le dessin du document avec ces modules : t = pa (attaquante), pd (défenseure), gk (gardienne), co (entraîneur), ball, cone (plot), disc, dummy (mannequin), hurdle, ladder, hoop, bench, mat, zone. Tracés : run (course), pass (passe), pass2 (passe aller-retour / redoublement), dribble, shot (tir). Coordonnées en mètres sur le DEMI-TERRAIN d’attaque : x de 25 (ligne médiane) à 40 (ligne de but, but au centre en (40,10)), y de 0 à 20 (largeur). Ligne des 6 m : arc de rayon 6 autour de (40,10) ; 9 m : rayon 9. Gardienne vers (39.3,10). Place les éléments à leurs positions relatives du dessin. Si le document n’a aucun dessin, mets "schema": null.';
   $('#extGo').addEventListener('click',function(){
     if(extBusy)return;var txt=$('#extT').value.trim();
     if(!extImg&&!txt){extSt('Ajoute une photo, un fichier ou du texte.',true);return;}
@@ -6695,7 +6714,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     var c=JSON.parse(JSON.stringify(data)),exs=kind==='ses'?c.ex||[]:[c],sch=[],dr=[],seen={};
     exs.forEach(function(e){delete e.st;delete e.tlId;
       if(e.lib&&!seen['l'+e.lib]){seen['l'+e.lib]=1;var le=byId(e.lib);if(le)sch.push(JSON.parse(JSON.stringify(le)));}
-      if(e.drill&&!seen['d'+e.drill]){seen['d'+e.drill]=1;var d=window.__drillGet?window.__drillGet(e.drill):null;if(d)dr.push(d);}});
+      [e.drill,e.drill2].forEach(function(id){if(id&&!seen['d'+id]){seen['d'+id]=1;var d=window.__drillGet?window.__drillGet(id):null;if(d)dr.push(d);}});});
     delete c.__ex;delete c.noclock;
     return {v:1,k:kind,d:c,sch:sch,dr:dr};
   }
@@ -6741,7 +6760,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     (p.sch||[]).forEach(function(x){var c=JSON.parse(JSON.stringify(x)),nid=sid();map[x.id]=nid;c.id=nid;c.updated=Date.now();LIB.unshift(c);});
     if((p.sch||[]).length){try{writeLib();if(window.renderLib)renderLib();}catch(_){}}
     (p.dr||[]).forEach(function(d){if(window.__drillPut)dmap[d.id]=window.__drillPut(d);});
-    function fix(e){e.id=sid();delete e.st;delete e.tlId;e.lib=e.lib?(map[e.lib]||''):'';e.drill=e.drill?(dmap[e.drill]||''):'';if(!Array.isArray(e.teams))e.teams=defTeams();}
+    function fix(e){e.id=sid();delete e.st;delete e.tlId;e.lib=e.lib?(map[e.lib]||''):'';e.drill=e.drill?(dmap[e.drill]||''):'';e.drill2=e.drill2?(dmap[e.drill2]||''):'';if(!Array.isArray(e.teams))e.teams=defTeams();}
     var m;
     if(p.k==='ses'){var c=p.d;c.id=sid();(c.ex||[]).forEach(fix);c.updated=Date.now();SES.push(c);store();m='Séance « '+(c.title||'Sans titre')+' » ajoutée à tes séances.';}
     else{var e=p.d;fix(e);TL.items.unshift({id:sid(),kind:'ex',theme:'',title:e.name||e.type,data:e,updated:Date.now()});tlStore();m='Exercice « '+(e.name||e.type)+' » ajouté à ta bibliothèque d’exercices.';}
