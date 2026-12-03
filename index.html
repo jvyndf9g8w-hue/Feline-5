@@ -579,6 +579,45 @@ body.xwork #sessBanner{display:none!important}
  body.desktop .calgrid{font-size:1.05em}
  body.desktop .calgrid .cd{min-height:112px}
 }
+
+#ptHub,#beepPage{display:none;gap:12px;color:#fff}
+body.fwork #ptHub,body.gwork #beepPage{display:grid}
+body.fwork .wrap>*:not(#ptHub),body.gwork .wrap>*:not(#beepPage){display:none!important}
+body.fwork #sessBanner,body.gwork #sessBanner{display:none!important}
+#ptHub .ptgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#ptHub .ptgrid .ht2{min-height:clamp(150px,24vh,230px)}
+#ptHub h2{margin:2px 0 0;font:800 18px system-ui;letter-spacing:.02em}
+@media(max-width:560px){#ptHub .ptgrid{grid-template-columns:1fr}#ptHub .ptgrid .ht2{min-height:112px}}
+#beepPage .bpgrid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){#beepPage .bpgrid{grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);align-items:start}}
+#beepPage .bpc{background:rgba(20,52,102,.92);border:2px solid #5576C6;border-radius:16px;padding:14px;display:grid;gap:12px}
+#beepPage h3{margin:0;font:800 14px system-ui;letter-spacing:.06em;text-transform:uppercase;color:#7992CC}
+#beepPage .bpdisp{text-align:center;border-radius:14px;padding:14px 8px;background:#0a1530;border:3px solid #5576C6;transition:border-color .2s}
+#beepPage .bpdisp.run{border-color:#36d399}#beepPage .bpdisp.rest{border-color:#ffb020}#beepPage .bpdisp.prep{border-color:#ed1680}
+#beepPage .bpph{font:800 clamp(18px,3vw,26px) system-ui;letter-spacing:.12em}
+#beepPage .bpbig{font:900 clamp(54px,12vw,120px)/1 system-ui;font-variant-numeric:tabular-nums}
+#beepPage .bpsub{font:700 clamp(15px,2.2vw,22px) system-ui;opacity:.9;margin-top:4px}
+#beepPage .bpclk{font:700 14px system-ui;opacity:.7;margin-top:6px}
+#beepPage .bptr{position:relative;height:64px;margin:6px 14px 18px}
+#beepPage .bptr::before{content:"";position:absolute;left:0;right:0;top:28px;height:8px;border-radius:4px;background:#3a5caf}
+#beepPage .bpln{position:absolute;top:8px;width:4px;height:48px;margin-left:-2px;background:#fff;border-radius:2px}
+#beepPage .bpln span{position:absolute;top:50px;left:50%;transform:translateX(-50%);font:700 12px system-ui;white-space:nowrap;opacity:.85}
+#beepPage .bpdot{position:absolute;top:20px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#ed1680;border:3px solid #fff;box-shadow:0 0 10px rgba(237,22,128,.8)}
+#beepPage .bpnext{display:grid;gap:4px}
+#beepPage .bpbar{height:10px;border-radius:5px;background:#0a1530;overflow:hidden}#beepPage .bpbar i{display:block;height:100%;width:0;background:#7992CC}
+#beepPage #bpNx{font:700 14px system-ui;opacity:.9}
+#beepPage .bpctl,#beepPage .bpopt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#beepPage .phb{min-height:48px;padding:0 18px;border-radius:12px;border:0;background:#7992CC;color:#0e2347;font:800 16px system-ui;cursor:pointer}
+#beepPage .phb.pri{background:#ed1680;color:#fff}#beepPage .phb.stp{background:#e5262b;color:#fff}
+#beepPage .bpopt label{display:flex;gap:6px;align-items:center;font:700 14px system-ui}
+#beepPage input[type=number],#beepPage input[type=text]{min-height:40px;border-radius:10px;border:2px solid #5576C6;background:#fff;color:#14202b;font:700 16px system-ui;padding:0 10px;width:90px}
+#beepPage #bpN{width:100%;box-sizing:border-box}
+#beepPage .bptxt{font:500 14px/1.45 system-ui;opacity:.95}
+#beepPage .bptxt b{color:#fff}
+#beepPage .bpres{display:grid;gap:8px}
+#beepPage .bpres label{display:flex;gap:8px;align-items:center;font:700 14px system-ui}
+#beepPage #bpR{font:800 20px system-ui;color:#36d399;min-height:26px}
+#beepPage .bpnote{margin:0;font:500 12px/1.4 system-ui;opacity:.75}
 #physPage{display:none;gap:10px;color:#fff}
 body.ework #physPage{display:grid}
 body.ework .wrap>*:not(#physPage){display:none!important}
@@ -1219,10 +1258,10 @@ body.desktop .btn:hover,body.desktop .seg button:hover{filter:brightness(1.08)}
 body.desktop ::-webkit-scrollbar{width:12px;height:12px}
 body.desktop ::-webkit-scrollbar-thumb{background:rgba(121,146,204,.6);border-radius:8px;border:3px solid transparent;background-clip:content-box}
 @media(min-width:1200px){
- body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework) .wrap{grid-template-columns:minmax(360px,420px) minmax(0,1fr);align-items:start;column-gap:16px}
- body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework) .wrap>*{grid-column:1;min-width:0}
- body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework) .wrap>#mainHead,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework) .wrap>#sub,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework) .wrap>.snav,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework) .wrap>.vwnav{grid-column:1/-1}
- body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework) .wrap>#stage{grid-column:2;grid-row:2/span 12;position:sticky;top:10px;align-self:start}
+ body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork) .wrap{grid-template-columns:minmax(360px,420px) minmax(0,1fr);align-items:start;column-gap:16px}
+ body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork) .wrap>*{grid-column:1;min-width:0}
+ body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork) .wrap>#mainHead,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork) .wrap>#sub,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork) .wrap>.snav,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork) .wrap>.vwnav{grid-column:1/-1}
+ body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork) .wrap>#stage{grid-column:2;grid-row:2/span 12;position:sticky;top:10px;align-self:start}
  body.desktop:not(.hwork) #board{max-height:calc(100vh - 110px)}
 }
 @media(min-width:1500px){
@@ -1429,7 +1468,7 @@ svg#board>rect{fill:transparent!important}
     <div class="lvsheet" id="lvShM" hidden><div class="lvgrab"></div><button type="button" class="lvrowb" id="lvMSnap"><span>Enregistrer l’image (PNG)</span></button><button type="button" class="lvrowb" id="lvMClr"><span>Effacer le dessin</span></button><button type="button" class="lvbig" data-close="1">FERMER</button></div>
   </section>
   <section id="testPage" aria-label="Résultats des tests">
-    <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><a class="btn" href="#page=pma">&#9201; Prépa physique et test</a><a class="btn" href="#page=indiv">&#128100; Individualisation</a><a class="btn" href="#page=phys">&#127939; Test physique</a><strong>Résultats tests</strong></div>
+    <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><a class="btn" href="#page=pma">&#9201; Prépa physique et test</a><a class="btn" href="#page=indiv">&#128100; Individualisation</a><a class="btn" href="#page=ptest">&#127939; Tests physiques</a><strong>Résultats tests</strong></div>
     <div class="tform"><input type="date" id="tsD"><input type="text" id="tsN" list="tsNames" placeholder="Joueuse"><datalist id="tsNames"></datalist><select id="tsT"><option>VMA</option><option>VIFT</option></select><input type="text" inputmode="decimal" id="tsV" placeholder="km/h"><button type="button" class="btn" id="tsAdd">+ Ajouter</button></div>
     <div class="ivwrap"><div class="tfil"><label>Filtrer :</label><select id="tsF"><option value="">Toutes les joueuses</option></select></div><table class="ivt" id="tsTab"></table></div>
     <p class="ivnote">Le dernier test (par date) de chaque joueuse met automatiquement à jour sa VMA ou sa VIFT dans « Individualisation ».</p>
@@ -1441,8 +1480,37 @@ svg#board>rect{fill:transparent!important}
     <p class="ivnote">Distance par effort = vitesse (km/h) &divide; 3,6 &times; % &times; durée de l&rsquo;effort. VIFT pour le 30-15, VMA pour les autres formats : choisis la référence dans chaque colonne.</p>
   </section>
 
+  <section id="ptHub" aria-label="Tests physiques">
+    <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><a class="btn" href="#page=pma">&#9201; Prépa physique et test</a><strong>Tests physiques</strong></div>
+    <div class="ptgrid">
+      <a class="ht2" href="#page=tests"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 10h18M9 4v16"/><path d="M12 14h6M12 17h4"/></svg></span><b>Résultats tests physiques</b><span class="td">Tableau de suivi VMA et VIFT par joueuse</span><i class="tb"></i></a>
+      <a class="ht2" href="#page=phys"><span class="ti"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="14" height="11" rx="2.5"/><path d="M16.5 10.5l5-2.5v8l-5-2.5"/><circle cx="9.5" cy="12" r="2.6"/></svg></span><b>Prises de mesure</b><span class="td">Sprint, saut vertical, saut en longueur par caméra</span><i class="tb"></i></a>
+      <a class="ht2" href="#page=vift"><span class="ti"><svg viewBox="0 0 24 24"><path d="M3 17l4-5 3 3 4-7 3 4 4-6"/><path d="M3 21h18"/></svg></span><b>Test VIFT</b><span class="td">30-15 IFT, bande sonore sur terrain de handball 40 m</span><i class="tb"></i></a>
+      <a class="ht2" href="#page=vma"><span class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M9 2h6M12 2v3"/></svg></span><b>Test VMA</b><span class="td">Luc Léger, bande sonore navette 20 m</span><i class="tb"></i></a>
+    </div>
+  </section>
+
+  <section id="beepPage" aria-label="Test avec bande sonore">
+    <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><a class="btn" href="#page=ptest">&#127939; Tests physiques</a><strong id="bpTitle">Test</strong><span class="grow"></span><a class="btn" href="#page=tests">&#128202; Résultats tests</a></div>
+    <div class="bpgrid">
+      <div class="bpc">
+        <div class="bpdisp prep" id="bpDisp"><div class="bpph" id="bpPh">PRÊT</div><div class="bpbig" id="bpBig">&mdash;</div><div class="bpsub" id="bpSub"></div><div class="bpclk" id="bpClk">0:00</div></div>
+        <div class="bptr" id="bpTr"><i class="bpdot" id="bpDot"></i></div>
+        <div class="bpnext"><div class="bpbar"><i id="bpBar"></i></div><span id="bpNx"></span></div>
+        <div class="bpctl"><button type="button" class="phb pri" id="bpGo">&#9654; Démarrer le test</button><button type="button" class="phb" id="bpPause" hidden>Pause</button><button type="button" class="phb stp" id="bpStop" hidden>&#9632; Arrêter</button><button type="button" class="phb" id="bpTest">&#128266; Tester le son</button></div>
+        <div class="bpopt"><label>Départ au palier <input type="number" id="bpS0" min="1" value="1"></label><label><input type="checkbox" id="bpVoice" checked> Annonces vocales</label><label>Volume <input type="range" id="bpVol" min="0.1" max="1" step="0.05" value="0.8"></label></div>
+      </div>
+      <div class="bpc">
+        <h3>Protocole</h3><div class="bptxt" id="bpInfo"></div>
+        <h3>Résultat</h3>
+        <div class="bpres"><input type="text" id="bpN" list="bpNames" placeholder="Joueuse"><datalist id="bpNames"></datalist><label>Dernier palier <input type="number" id="bpP" min="0" step="1" inputmode="numeric"></label><div id="bpR"></div><button type="button" class="phb pri" id="bpAdd">+ Enregistrer</button><span id="bpM" class="bptxt"></span></div>
+        <p class="bpnote">Le résultat est ajouté dans « Résultats tests » et met à jour la VMA ou la VIFT dans « Individualisation ».</p>
+      </div>
+    </div>
+  </section>
+
   <section id="physPage" aria-label="Test physique">
-    <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><a class="btn" href="#page=pma">&#9201; Prépa physique et test</a><a class="btn" href="#page=indiv">&#128100; Individualisation</a><a class="btn" href="#page=tests">&#128202; Résultats tests</a><strong>Test physique</strong></div>
+    <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><a class="btn" href="#page=pma">&#9201; Prépa physique et test</a><a class="btn" href="#page=indiv">&#128100; Individualisation</a><a class="btn" href="#page=tests">&#128202; Résultats tests</a><a class="btn" href="#page=ptest">&#127939; Tests physiques</a><strong>Prises de mesure</strong></div>
     <div class="phseg" id="phSeg" role="group" aria-label="Type de test"><button type="button" data-m="sprint" class="on">&#127939; Vitesse / sprint</button><button type="button" data-m="vert">&#129528; Saut vertical</button><button type="button" data-m="long">&#8596; Saut en longueur</button></div>
     <div class="phgrid">
       <div class="phleft">
@@ -1471,7 +1539,7 @@ svg#board>rect{fill:transparent!important}
   </section>
 
   <section id="pmaPage" aria-label="Prépa physique et test">
-    <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><strong>Prépa physique et test</strong><span class="grow"></span><button type="button" class="btn" id="pmaRst">&#8634; Reset</button><a class="btn" href="#page=indiv">&#128100; Individualisation</a><a class="btn" href="#page=tests">&#128202; Résultats tests</a><a class="btn" href="#page=phys">&#127939; Test physique</a><button type="button" class="btn" id="pmaCfgBtn">&#9881; Réglages</button></div>
+    <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><strong>Prépa physique et test</strong><span class="grow"></span><button type="button" class="btn" id="pmaRst">&#8634; Reset</button><a class="btn" href="#page=indiv">&#128100; Individualisation</a><a class="btn" href="#page=tests">&#128202; Résultats tests</a><a class="btn" href="#page=ptest">&#127939; Tests physiques</a><button type="button" class="btn" id="pmaCfgBtn">&#9881; Réglages</button></div>
     <div class="pcfg" id="pmaCfg"></div>
     <div class="pinfo"><strong id="pmaTot">00:00</strong><span id="pmaSub" style="opacity:.85"></span></div>
     <div class="pphase" id="pmaPh"><div class="pn" id="pmaPn">Prêt</div><div class="pt" id="pmaPt">00:00</div></div>
@@ -4940,7 +5008,7 @@ $('#fsLibClose').addEventListener('click',closeFsLib);
   }
   function apply(){
     var vw=/^#page=video/.test(location.hash||'');
-    document.body.classList.toggle('vwork',vw);vwHost(vw);document.body.classList.toggle('zwork',/^#page=vlib/.test(location.hash||''));document.body.classList.toggle('bwork',/^#page=biblio/.test(location.hash||''));document.body.classList.toggle('ywork',/^#page=bibses/.test(location.hash||''));document.body.classList.toggle('cwork',/^#page=cal/.test(location.hash||''));if(window.__calShow)window.__calShow();if(window.__bsShow)window.__bsShow();var hh=location.hash||'';var hm=/^#page=home/.test(hh)||((hh===''||hh==='#')&&!/[?&]s=/.test(location.search||''));document.body.classList.toggle('hwork',hm);document.body.classList.toggle('twork',/^#page=terrain/.test(hh));document.body.classList.toggle('pwork',/^#page=pma/.test(hh));document.body.classList.toggle('iwork',/^#page=indiv/.test(hh));document.body.classList.toggle('kwork',/^#page=tests/.test(hh));document.body.classList.toggle('awork',/^#page=vstat/.test(hh));document.body.classList.toggle('lwork',/^#page=live/.test(hh));document.body.classList.toggle('ework',/^#page=phys/.test(hh));if(window.__phShow)window.__phShow();if(window.__lvShow)window.__lvShow();if(window.__vsShow)window.__vsShow();if(window.__tsShow)window.__tsShow();if(window.__ivShow)window.__ivShow();if(window.__pmaShow)window.__pmaShow();if(window.__fieldShow)window.__fieldShow();
+    document.body.classList.toggle('vwork',vw);vwHost(vw);document.body.classList.toggle('zwork',/^#page=vlib/.test(location.hash||''));document.body.classList.toggle('bwork',/^#page=biblio/.test(location.hash||''));document.body.classList.toggle('ywork',/^#page=bibses/.test(location.hash||''));document.body.classList.toggle('cwork',/^#page=cal/.test(location.hash||''));if(window.__calShow)window.__calShow();if(window.__bsShow)window.__bsShow();var hh=location.hash||'';var hm=/^#page=home/.test(hh)||((hh===''||hh==='#')&&!/[?&]s=/.test(location.search||''));document.body.classList.toggle('hwork',hm);document.body.classList.toggle('twork',/^#page=terrain/.test(hh));document.body.classList.toggle('pwork',/^#page=pma/.test(hh));document.body.classList.toggle('iwork',/^#page=indiv/.test(hh));document.body.classList.toggle('kwork',/^#page=tests/.test(hh));document.body.classList.toggle('awork',/^#page=vstat/.test(hh));document.body.classList.toggle('lwork',/^#page=live/.test(hh));document.body.classList.toggle('ework',/^#page=phys/.test(hh));document.body.classList.toggle('fwork',/^#page=ptest/.test(hh));document.body.classList.toggle('gwork',/^#page=(vift|vma)/.test(hh));if(window.__phShow)window.__phShow();if(window.__bpShow)window.__bpShow();if(window.__lvShow)window.__lvShow();if(window.__vsShow)window.__vsShow();if(window.__tsShow)window.__tsShow();if(window.__ivShow)window.__ivShow();if(window.__pmaShow)window.__pmaShow();if(window.__fieldShow)window.__fieldShow();
     document.body.classList.toggle('swork',/^#page=seance/.test(location.hash||''));
     document.body.classList.toggle('xwork',/^#page=exo/.test(location.hash||''));
     if(window.__sessShow)window.__sessShow();
@@ -6944,6 +7012,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   $('#tsAdd').onclick=function(){var n=$('#tsN').value.trim(),v=parseFloat($('#tsV').value.replace(',','.')),d=$('#tsD').value||today();if(!n||!(v>0)){(!n?$('#tsN'):$('#tsV')).focus();return;}
     R.push({d:d,n:n,t:$('#tsT').value,v:Math.round(v*100)/100});save();sync();$('#tsV').value='';render();};
   $('#tsF').onchange=render;
+  window.__tsAdd=function(n,t,v,d){R.push({d:d||today(),n:n,t:t,v:Math.round(v*100)/100});save();sync();if(/^#page=tests/.test(location.hash||''))render();};
   window.__tsShow=function(){if(!/^#page=tests/.test(location.hash||''))return;if(!$('#tsD').value)$('#tsD').value=today();render();};
   window.__tsShow();
 })();
@@ -7470,7 +7539,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   }
   $('#lvX').onclick=goLive;pip.onclick=function(){if(mode==='delay'||mode==='replay')relaunch();else goLive();};
   var stg=$('#lvStage'),sw=null;
-  stg.addEventListener('pointerdown',function(e){if(pal||e.target===pip||!stream||mode==='idle')return;sw={x:e.clientX,moved:false};try{stg.setPointerCapture(e.pointerId);}catch(_){}});
+  stg.addEventListener('pointerdown',function(e){if(pal||e.target===pip||!stream||mode==='idle'||(mode==='delay'&&(follow||pend)))return;sw={x:e.clientX,moved:false};try{stg.setPointerCapture(e.pointerId);}catch(_){}});
   stg.addEventListener('pointermove',function(e){if(!sw)return;var dx=e.clientX-sw.x;if(!sw.moved&&Math.abs(dx)<8)return;
     if(!sw.moved){sw.moved=true;
       if(mode==='live'){if(!frames.length){sw=null;return;}delay=0;follow=false;pend=false;playing=false;tp=frames[frames.length-1].t;rate=1;setMode('delay');}
@@ -7860,6 +7929,122 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   ui();paint();renderT();setTimeout(function(){if(window.__phShow)window.__phShow();},450);
 })();
 
+
+/* ===== Tests à bande sonore : VIFT (30-15 IFT, 40 m) et VMA (Luc Léger, 20 m) ===== */
+(function(){
+  var $=function(q){return document.querySelector(q);};
+  var page=$('#beepPage');if(!page)return;
+  var CF={
+    vift:{title:'Test VIFT · 30-15 IFT (terrain 40 m)',len:40,v0:8,dv:.5,n:40,test:'VIFT',lines:[['A · 0 m',0],['B · 20 m',.5],['C · 40 m',1]],
+      info:'<p><b>30-15 IFT adapté au handball.</b> Terrain de 40 m : lignes de fond <b>A</b> (0 m) et <b>C</b> (40 m), ligne médiane <b>B</b> (20 m).</p><p>Navettes entre A et C : à chaque <b>bip</b> tu dois être dans la zone des 3 m avant la ligne. <b>30 s de course</b>, puis <b>15 s de marche</b> : au signal grave (double), marche vers la ligne la plus proche (A, B ou C) et repars au long signal aigu.</p><p>Départ <b>8 km/h</b>, +0,5 km/h à chaque palier (45 s). Arrêt à l’épuisement, ou après 3 bips consécutifs ratés. <b>VIFT = vitesse du dernier palier terminé.</b></p><p class="bpnote">Bande sonore générée dans l’appli (aucun fichier, fonctionne hors ligne), construite d’après le protocole publié : temps entre bips = 40 m ÷ vitesse.</p>'},
+    vma:{title:'Test VMA · Luc Léger (navette 20 m)',len:20,v0:8.5,dv:.5,n:25,test:'VMA',lines:[['Ligne 1 · 0 m',0],['Ligne 2 · 20 m',1]],
+      info:'<p><b>Test de Luc Léger, navette de 20 m.</b> Deux lignes espacées de 20 m. À chaque <b>bip</b> tu dois avoir un pied sur la ligne, puis repartir dans l’autre sens.</p><p>Départ <b>8,5 km/h</b>, +0,5 km/h à chaque palier (environ 1 min). Un <b>triple bip</b> annonce le palier suivant. Arrêt à l’épuisement, ou si tu rates la ligne 2 fois de suite.</p><p><b>VMA = vitesse du dernier palier atteint</b> (VO₂max estimée = 5,857 × V − 19,458).</p><p class="bpnote">Bande sonore générée dans l’appli (aucun fichier, fonctionne hors ligne), construite d’après le protocole publié : temps entre bips = 20 m ÷ vitesse.</p>'}
+  };
+  var key='vift',AC=null,master=null,ev=[],orig=0,idx=0,sp=0,state='idle',timer=null,raf=0,endT=0,lead=5,wl=null,cur=null,lastNow=0;
+  function fmt(v){return (Math.round(v*10)/10).toString().replace('.',',');}
+  function ctxInit(){
+    if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return false;AC=new C();master=AC.createGain();master.connect(AC.destination);}
+    try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(_){}
+    master.gain.value=+$('#bpVol').value;if(AC.state==='suspended')AC.resume();return true;}
+  function tone(at,f,d,vol){var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+.012);g.gain.setValueAtTime(vol,at+d-.02);g.gain.linearRampToValueAtTime(0,at+d);
+    o.connect(g);g.connect(master);o.start(at);o.stop(at+d+.05);}
+  function play(k,at){
+    if(k==='beep')tone(at,1000,.2,.9);
+    else if(k==='tick')tone(at,800,.08,.6);
+    else if(k==='go')tone(at,1500,.7,.9);
+    else if(k==='rest'){tone(at,600,.35,.9);tone(at+.45,600,.35,.9);}
+    else if(k==='stage'){tone(at,1300,.12,.9);tone(at+.2,1300,.12,.9);tone(at+.4,1300,.12,.9);}
+    else if(k==='end'){tone(at,700,1.2,.9);}}
+  function build(k,s0){
+    var c=CF[k],E=[],i,j,st,v,sh,b;
+    for(i=2;i<5;i++)E.push({t:i,k:'tick',st:s0,v:c.v0+c.dv*(s0-1),ph:'prep',say:i===2?'Prêt. Palier '+s0:null});
+    if(k==='vift'){
+      for(i=0;i<=c.n-s0;i++){st=s0+i;v=c.v0+c.dv*(st-1);sh=c.len/(v/3.6);b=lead+i*45;
+        E.push({t:b,k:'go',st:st,v:v,s:sh,par:0,ph:'run',say:i?null:'Go'});
+        for(j=1;b+j*sh<=b+30-.3;j++)E.push({t:b+j*sh,k:'beep',st:st,v:v,s:sh,par:j%2,ph:'run',sh:j});
+        E.push({t:b+30,k:'rest',st:st,v:v,ph:'rest',say:st<c.n?'Marche. Prochain palier '+(st+1)+', '+fmt(v+c.dv)+' kilomètres heure':'Marche'});
+        for(j=42;j<45;j++)E.push({t:b+j,k:'tick',st:st,v:v,ph:'rest'});}
+      endT=lead+(c.n-s0+1)*45;
+    }else{
+      var tc=lead,g=0,m,nv,nsh,nm;
+      for(st=s0;st<=c.n;st++){v=c.v0+c.dv*(st-1);sh=c.len/(v/3.6);m=Math.ceil(60*v/72-.1);
+        if(st===s0)E.push({t:tc,k:'go',st:st,v:v,s:sh,par:0,ph:'run',m:m,sh:0,say:'Go'});
+        for(j=1;j<=m;j++){g++;
+          if(j<m)E.push({t:tc+j*sh,k:'beep',st:st,v:v,s:sh,par:g%2,ph:'run',m:m,sh:j});
+          else if(st<c.n){nv=v+c.dv;nsh=c.len/(nv/3.6);nm=Math.ceil(60*nv/72-.1);E.push({t:tc+j*sh,k:'stage',st:st+1,v:nv,s:nsh,par:g%2,ph:'run',m:nm,sh:0,say:'Palier '+(st+1)});}}
+        tc+=m*sh;}
+      endT=tc;
+    }
+    E.push({t:endT,k:'end',ph:'end',say:'Test terminé'});
+    return E;}
+  function pump(){if(!AC)return;var now=AC.currentTime-orig;while(idx<ev.length&&ev[idx].t<=now+3){play(ev[idx].k,orig+ev[idx].t);idx++;}}
+  function speak(t){try{if(!$('#bpVoice').checked||!window.speechSynthesis)return;var u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.volume=1;speechSynthesis.speak(u);}catch(_){}}
+  function mmss(x){x=Math.max(0,Math.floor(x));return Math.floor(x/60)+':'+('0'+(x%60)).slice(-2);}
+  function setDisp(cls,ph,big,sub){var d=$('#bpDisp');d.className='bpdisp '+cls;$('#bpPh').textContent=ph;$('#bpBig').textContent=big;$('#bpSub').textContent=sub;}
+  function update(now){
+    var c=CF[key],i,cu=null,nx=null;
+    for(i=0;i<ev.length;i++){if(ev[i].t<=now){if(ev[i].k!=='tick'||ev[i].ph==='prep'||true)cu=ev[i];}else{break;}}
+    while(sp<ev.length&&ev[sp].t<=now){if(ev[sp].say&&now-ev[sp].t<2)speak(ev[sp].say);sp++;}
+    for(i=0;i<ev.length;i++){if(ev[i].t>now&&ev[i].k!=='tick'){nx=ev[i];break;}}
+    // dernier événement "palier" (ignore ticks de prépa)
+    var cs=null;for(i=0;i<ev.length&&ev[i].t<=now;i++){if(ev[i].k!=='tick'||ev[i].ph!=='prep')cs=ev[i];}
+    cur=cs;$('#bpClk').textContent='Temps total '+mmss(Math.max(0,now-lead));
+    var dot=$('#bpDot'),prev=cs?cs.t:0;
+    if(now<lead){setDisp('prep','PRÉPARATION',String(Math.ceil(lead-now)),'Place-toi sur la ligne de départ');dot.style.display='';dot.style.left='0%';}
+    else if(cs&&cs.ph==='rest'){setDisp('rest','MARCHE · RÉCUP',Math.max(0,Math.ceil((cs.t+15-now)))+' s','Palier '+cs.st+' terminé · va vers la ligne la plus proche');dot.style.display='none';}
+    else if(cs){var f=cs.s?Math.min(1,(now-cs.t)/cs.s):0,pos=cs.par?1-f:f;dot.style.display='';dot.style.left=(pos*100)+'%';
+      setDisp('run','COURS','Palier '+cs.st,fmt(cs.v)+' km/h'+(key==='vma'&&cs.m?' · navette '+Math.min(cs.m,(cs.sh||0)+1)+'/'+cs.m:''));}
+    var tb=nx?nx.t-now:0,span=nx?nx.t-prev:1;
+    $('#bpBar').style.width=nx?Math.max(0,Math.min(100,(1-tb/Math.max(.1,span))*100))+'%':'100%';
+    $('#bpNx').textContent=nx?('Prochain signal dans '+tb.toFixed(1).replace('.',',')+' s'+(nx.k==='rest'?' · repos':nx.k==='stage'?' · changement de palier':nx.k==='go'?' · départ':nx.k==='end'?' · fin':'')):'';
+    if(now>=endT){finish(true);}
+  }
+  function frame(){if(state!=='run'&&state!=='pause')return;lastNow=AC.currentTime-orig;update(lastNow);raf=requestAnimationFrame(frame);}
+  function wake(on){try{if(on&&navigator.wakeLock){navigator.wakeLock.request('screen').then(function(l){wl=l;}).catch(function(){});}else if(!on&&wl){wl.release();wl=null;}}catch(_){}}
+  function ui(){var r=state==='run'||state==='pause';$('#bpGo').hidden=r;$('#bpTest').hidden=r;$('#bpPause').hidden=!r;$('#bpStop').hidden=!r;$('#bpPause').textContent=state==='pause'?'▶ Reprendre':'Pause';$('#bpS0').disabled=r;}
+  function start(){
+    if(!ctxInit()){$('#bpM').textContent='Audio indisponible sur cet appareil.';return;}
+    var s0=Math.max(1,Math.min(CF[key].n-1,parseInt($('#bpS0').value,10)||1));$('#bpS0').value=s0;
+    ev=build(key,s0);idx=0;sp=0;orig=AC.currentTime+.2;state='run';cur=null;$('#bpM').textContent='';$('#bpP').value='';$('#bpR').textContent='';
+    clearInterval(timer);timer=setInterval(pump,250);pump();wake(true);ui();frame();}
+  function finish(natural){
+    var was=state;if(was!=='run'&&was!=='pause')return;
+    var c=CF[key],p=0,cs=cur;
+    if(cs&&cs.ph!=='prep'){
+      if(key==='vift')p=(cs.ph==='rest'||cs.ph==='end')?cs.st:cs.st-1;
+      else p=cs.ph==='end'?c.n:cs.st;}
+    if(natural&&key==='vift')p=c.n;
+    state='done';clearInterval(timer);cancelAnimationFrame(raf);wake(false);try{if(AC)AC.resume();}catch(_){}
+    try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(_){}
+    setDisp('prep','TERMINÉ',p>0?'Palier '+p:'—',p>0?fmt(c.v0+c.dv*(p-1))+' km/h':'');
+    $('#bpNx').textContent='';$('#bpP').value=p>0?p:'';calc();ui();}
+  function abort(){state='idle';clearInterval(timer);cancelAnimationFrame(raf);wake(false);try{if(AC&&AC.state==='suspended')AC.resume();}catch(_){}try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(_){}ui();}
+  function stop(){finish(false);}
+  function reset(){setDisp('prep','PRÊT','—','Appuie sur « Démarrer le test »');$('#bpClk').textContent='';$('#bpNx').textContent='';$('#bpBar').style.width='0';$('#bpDot').style.left='0%';$('#bpDot').style.display='';}
+  function calc(){var c=CF[key],p=parseInt($('#bpP').value,10),r=$('#bpR');if(!(p>0)){r.textContent='';return null;}
+    var v=c.v0+c.dv*(p-1);r.textContent=(key==='vift'?'VIFT ':'VMA ')+fmt(v)+' km/h'+(key==='vma'?' · VO₂max ≈ '+fmt(5.857*v-19.458)+' mL/kg/min':'');return v;}
+  $('#bpP').oninput=calc;
+  $('#bpGo').onclick=start;
+  $('#bpStop').onclick=stop;
+  $('#bpPause').onclick=function(){if(!AC)return;if(state==='run'){AC.suspend();state='pause';try{speechSynthesis.pause();}catch(_){}}else if(state==='pause'){AC.resume();state='run';try{speechSynthesis.resume();}catch(_){}frame();}ui();};
+  $('#bpTest').onclick=function(){if(!ctxInit())return;var t=AC.currentTime+.05;play('beep',t);play('stage',t+.5);play('go',t+1.3);speak('Test du son');};
+  $('#bpVol').oninput=function(){if(master)master.gain.value=+this.value;};
+  $('#bpAdd').onclick=function(){var n=$('#bpN').value.trim(),v=calc(),c=CF[key];
+    if(!n){$('#bpN').focus();$('#bpM').textContent='Indique la joueuse.';return;}
+    if(!(v>0)){$('#bpP').focus();$('#bpM').textContent='Indique le dernier palier.';return;}
+    if(window.__tsAdd){window.__tsAdd(n,c.test,v);$('#bpM').textContent='Enregistré : '+n+' · '+c.test+' '+fmt(v)+' km/h.';}};
+  function lines(){var tr=$('#bpTr');Array.prototype.slice.call(tr.querySelectorAll('.bpln')).forEach(function(e){e.remove();});
+    CF[key].lines.forEach(function(l){var d=document.createElement('div');d.className='bpln';d.style.left=(l[1]*100)+'%';var s=document.createElement('span');s.textContent=l[0];d.appendChild(s);tr.insertBefore(d,$('#bpDot'));});}
+  window.__bpShow=function(){
+    var m=/^#page=(vift|vma)/.exec(location.hash||'');
+    if(!m){if(state==='run'||state==='pause')abort();return;}
+    if(m[1]!==key||!$('#bpInfo').innerHTML){if(state==='run'||state==='pause')abort();key=m[1];state='idle';$('#bpTitle').textContent=CF[key].title;$('#bpInfo').innerHTML=CF[key].info;lines();$('#bpP').value='';$('#bpR').textContent='';$('#bpM').textContent='';$('#bpS0').value=1;reset();ui();}
+    var dl=$('#bpNames');dl.innerHTML='';var nm={};try{(window.__ivNames?window.__ivNames():[]).forEach(function(n){nm[n]=1;});}catch(_){}Object.keys(nm).sort().forEach(function(n){var o=document.createElement('option');o.value=n;dl.appendChild(o);});
+  };
+  window.__bpDbg=function(){return {ev:ev,state:state,key:key};};
+  if(/^#page=(vift|vma)/.test(location.hash||''))window.__bpShow();
+})();
 </script>
 <script>
 if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
