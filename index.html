@@ -1344,7 +1344,7 @@ svg#board>rect{fill:transparent!important}
       <a class="ht2" href="#page=vlib"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/><path d="M10.5 9.5v5l4-2.5z"/></svg></span><b>Vidéothèque</b><span class="td">Toutes tes vidéos et séquences</span><i class="tb"></i></a>
       <a class="ht2" href="#page=live"><span class="ti"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="14" height="11" rx="2.5"/><path d="M16.5 10.5l5-2.5v8l-5-2.5"/><circle cx="9.5" cy="12" r="2.6"/><path d="M5 3.5a9 9 0 013.5-1"/></svg></span><b>Vidéo instantanée</b><span class="td">Direct différé et replay précis</span><i class="tb"></i></a>
       <a class="ht2 hterr" href="#page=terrain"><span class="ti"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="44" height="28" rx="2"/><path d="M24 2v28"/><circle cx="24" cy="16" r="4"/><path d="M2 9a8 8 0 010 14M46 9a8 8 0 000 14"/></svg></span><span class="hterrt"><b>Mode terrain</b><span class="td">Chrono, score et stats en direct sur le terrain.</span></span><span class="hdirect">&#9679; Direct</span></a>
-<a class="ht2 hterr hpma" href="#page=pma"><span class="ti"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="18" r="11"/><path d="M24 18l5-6M21 3h6M24 3v4"/></svg></span><span class="hterrt"><b>PMA &ndash; Intermittent</b><span class="td">Chrono fractionné, buzz de fin.</span></span></a>
+<a class="ht2 hterr hpma" href="#page=pma"><span class="ti"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="18" r="11"/><path d="M24 18l5-6M21 3h6M24 3v4"/></svg></span><span class="hterrt"><b>Prépa physique et test</b><span class="td">Chrono fractionné, buzz de fin.</span></span></a>
     </div>
   </section>
 
@@ -1429,20 +1429,20 @@ svg#board>rect{fill:transparent!important}
     <div class="lvsheet" id="lvShM" hidden><div class="lvgrab"></div><button type="button" class="lvrowb" id="lvMSnap"><span>Enregistrer l’image (PNG)</span></button><button type="button" class="lvrowb" id="lvMClr"><span>Effacer le dessin</span></button><button type="button" class="lvbig" data-close="1">FERMER</button></div>
   </section>
   <section id="testPage" aria-label="Résultats des tests">
-    <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><a class="btn" href="#page=pma">&#9201; PMA</a><a class="btn" href="#page=indiv">&#128100; Individualisation</a><a class="btn" href="#page=phys">&#127939; Test physique</a><strong>Résultats tests</strong></div>
+    <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><a class="btn" href="#page=pma">&#9201; Prépa physique et test</a><a class="btn" href="#page=indiv">&#128100; Individualisation</a><a class="btn" href="#page=phys">&#127939; Test physique</a><strong>Résultats tests</strong></div>
     <div class="tform"><input type="date" id="tsD"><input type="text" id="tsN" list="tsNames" placeholder="Joueuse"><datalist id="tsNames"></datalist><select id="tsT"><option>VMA</option><option>VIFT</option></select><input type="text" inputmode="decimal" id="tsV" placeholder="km/h"><button type="button" class="btn" id="tsAdd">+ Ajouter</button></div>
     <div class="ivwrap"><div class="tfil"><label>Filtrer :</label><select id="tsF"><option value="">Toutes les joueuses</option></select></div><table class="ivt" id="tsTab"></table></div>
     <p class="ivnote">Le dernier test (par date) de chaque joueuse met automatiquement à jour sa VMA ou sa VIFT dans « Individualisation ».</p>
   </section>
 
   <section id="indivPage" aria-label="Individualisation du joueur">
-    <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><a class="btn" href="#page=pma">&#9201; PMA</a><a class="btn" href="#page=tests">&#128202; Tests</a><strong>Individualisation du joueur</strong><span class="grow"></span><button type="button" class="btn" id="ivAddCol">+ Format</button><button type="button" class="btn" id="ivAddP">+ Joueuse</button></div>
+    <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><a class="btn" href="#page=pma">&#9201; Prépa physique et test</a><a class="btn" href="#page=tests">&#128202; Tests</a><strong>Individualisation du joueur</strong><span class="grow"></span><button type="button" class="btn" id="ivAddCol">+ Format</button><button type="button" class="btn" id="ivAddP">+ Joueuse</button></div>
     <div class="ivwrap"><table class="ivt" id="ivT"></table></div>
     <p class="ivnote">Distance par effort = vitesse (km/h) &divide; 3,6 &times; % &times; durée de l&rsquo;effort. VIFT pour le 30-15, VMA pour les autres formats : choisis la référence dans chaque colonne.</p>
   </section>
 
   <section id="physPage" aria-label="Test physique">
-    <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><a class="btn" href="#page=pma">&#9201; PMA</a><a class="btn" href="#page=indiv">&#128100; Individualisation</a><a class="btn" href="#page=tests">&#128202; Résultats tests</a><strong>Test physique</strong></div>
+    <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><a class="btn" href="#page=pma">&#9201; Prépa physique et test</a><a class="btn" href="#page=indiv">&#128100; Individualisation</a><a class="btn" href="#page=tests">&#128202; Résultats tests</a><strong>Test physique</strong></div>
     <div class="phseg" id="phSeg" role="group" aria-label="Type de test"><button type="button" data-m="sprint" class="on">&#127939; Vitesse / sprint</button><button type="button" data-m="vert">&#129528; Saut vertical</button><button type="button" data-m="long">&#8596; Saut en longueur</button></div>
     <div class="phgrid">
       <div class="phleft">
@@ -1470,8 +1470,8 @@ svg#board>rect{fill:transparent!important}
     <p class="ivnote">Précision : elle dépend des images par seconde de la caméra (30 i/s = 0,033 s). Filme de profil, caméra fixe (trépied) et perpendiculaire à la course ; pour de meilleurs résultats, utilise 60 i/s si ton appareil le permet.</p>
   </section>
 
-  <section id="pmaPage" aria-label="PMA Intermittent">
-    <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><strong>PMA &ndash; Intermittent</strong><span class="grow"></span><button type="button" class="btn" id="pmaRst">&#8634; Reset</button><a class="btn" href="#page=indiv">&#128100; Individualisation</a><a class="btn" href="#page=tests">&#128202; Résultats tests</a><a class="btn" href="#page=phys">&#127939; Test physique</a><button type="button" class="btn" id="pmaCfgBtn">&#9881; Réglages</button></div>
+  <section id="pmaPage" aria-label="Prépa physique et test">
+    <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><strong>Prépa physique et test</strong><span class="grow"></span><button type="button" class="btn" id="pmaRst">&#8634; Reset</button><a class="btn" href="#page=indiv">&#128100; Individualisation</a><a class="btn" href="#page=tests">&#128202; Résultats tests</a><a class="btn" href="#page=phys">&#127939; Test physique</a><button type="button" class="btn" id="pmaCfgBtn">&#9881; Réglages</button></div>
     <div class="pcfg" id="pmaCfg"></div>
     <div class="pinfo"><strong id="pmaTot">00:00</strong><span id="pmaSub" style="opacity:.85"></span></div>
     <div class="pphase" id="pmaPh"><div class="pn" id="pmaPn">Prêt</div><div class="pt" id="pmaPt">00:00</div></div>
@@ -7618,7 +7618,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   var KEY='hb-phys-v1',CK='hb-phys-cfg-v1',MAXS=20,G=9.81;
   var vid=$('#phVid'),cv=$('#phCv'),cx=cv.getContext('2d'),stage=$('#phStage');
   var cap=document.createElement('canvas'),cc=cap.getContext('2d'),tiny=document.createElement('canvas'),tx=tiny.getContext('2d');
-  var W=960,H=540,TW=96,TH=54;
+  var W=960,H=540,TW=192,TH=108;
   var stream=null,mode='sprint',state='idle',frames=[],pending=0,recT=0,recTimer=null,uiT=null,vfc=null,cdT=null;
   var cfg={sprint:{x1:.2,x2:.8,dist:20},vert:{yg:.82,yr:.35,ref:1},long:{xa:.25,xb:.75,dist:2}};
   try{var sc=JSON.parse(localStorage.getItem(CK)||'null');if(sc){['sprint','vert','long'].forEach(function(k){if(sc[k])for(var p in sc[k])cfg[k][p]=sc[k][p];});}}catch(_){}
@@ -7630,8 +7630,8 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   function today(){var d=new Date();return d.getFullYear()+'-'+fp(d.getMonth()+1)+'-'+fp(d.getDate());}
   var HELP={
     sprint:'1) Place le téléphone sur un trépied, de profil. 2) Glisse la ligne jaune sur la position des pieds au départ et la ligne rose sur la ligne d’arrivée, puis indique la distance. 3) Filme la course. 4) Vérifie les images « départ » et « arrivée » (détection automatique + réglage image par image).',
-    vert:'1) Filme de profil, caméra fixe. 2) Glisse la ligne « SOL » au niveau des pieds, et la ligne « RÉF. » sur un repère de hauteur connue (indique-la). 3) Filme le saut. 4) Marque le décollage et la réception : hauteur = temps de vol. Tu peux aussi toucher le point le plus haut des pieds.',
-    long:'1) Filme de profil, caméra fixe. 2) Place la ligne jaune sur les pieds au départ (appel) et la ligne rose sur un repère à distance connue (indique-la). 3) Filme le saut. 4) Sur l’image de réception, touche l’arrière du talon : la longueur est calculée.'};
+    vert:'1) Filme de profil, caméra fixe, sportive immobile au départ. 2) Glisse la ligne « SOL » au niveau des pieds, et la ligne « RÉF. » sur un repère de hauteur connue (indique-la). 3) Filme le saut. 4) La hauteur max est mesurée automatiquement (déplacement du haut du corps) ; tu peux corriger en touchant le sommet ou avec le temps de vol (décollage / réception).',
+    long:'1) Filme de profil, caméra fixe, sportive immobile au départ. 2) Place la ligne jaune sur le bout des chaussures au départ et la ligne rose sur un repère à distance connue, dans le sens du saut (indique-la). 3) Filme le saut. 4) La longueur est mesurée automatiquement (arrière du talon / point le plus proche de la ligne à la réception) ; corrige en touchant le talon si besoin.'};
   /* ---- caméra ---- */
   async function startCam(){
     msg('');
@@ -7692,8 +7692,8 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     function label(t,x,y,col){cx.font='bold '+(16*k)+'px system-ui';cx.textAlign='left';var w=cx.measureText(t).width;cx.fillStyle='rgba(0,0,0,.55)';cx.fillRect(x-4*k,y-16*k,w+8*k,22*k);cx.fillStyle=col;cx.fillText(t,x,y);}
     function cross(p,col,lab){cx.strokeStyle=col;cx.lineWidth=3*k;cx.beginPath();cx.moveTo(p.x*W-14*k,p.y*H);cx.lineTo(p.x*W+14*k,p.y*H);cx.moveTo(p.x*W,p.y*H-14*k);cx.lineTo(p.x*W,p.y*H+14*k);cx.stroke();label(lab,p.x*W+10*k,p.y*H-10*k,col);}
     if(mode==='sprint'){vline(c.x1,'#ffd43b','DÉPART (pieds)');vline(c.x2,'#ed1680','ARRIVÉE · '+c.dist+' m');}
-    else if(mode==='vert'){hline(c.yg,'#ffd43b','SOL');hline(c.yr,'#ed1680','RÉF. '+c.ref+' m');if(pts.apex)cross(pts.apex,'#36d399','sommet');}
-    else{vline(c.xa,'#ffd43b','DÉPART (pieds)');vline(c.xb,'#ed1680','REPÈRE · '+c.dist+' m');if(pts.land)cross(pts.land,'#36d399','réception');}
+    else if(mode==='vert'){hline(c.yg,'#ffd43b','SOL');hline(c.yr,'#ed1680','RÉF. '+c.ref+' m');if(pts.apex){if(pts.apex.auto){cx.strokeStyle='#36d399';cx.lineWidth=3*k;cx.beginPath();cx.moveTo(pts.apex.x*W,c.yg*H);cx.lineTo(pts.apex.x*W,pts.apex.y*H);cx.stroke();}cross(pts.apex,'#36d399',pts.apex.auto?'sommet (auto)':'sommet');}}
+    else{vline(c.xa,'#ffd43b','DÉPART (pieds)');vline(c.xb,'#ed1680','REPÈRE · '+c.dist+' m');if(pts.land)cross(pts.land,'#36d399',pts.land.auto?'talon (auto)':'réception');}
     if(state==='review'){var tags=[];if(t1===cur)tags.push(NAMES[mode][0].toUpperCase());if(t2===cur)tags.push(NAMES[mode][1].toUpperCase());if(tags.length)label('✔ '+tags.join(' + '),10*k,H-14*k,'#36d399');}
     if(placing)label('Touche l’image pour placer : '+(placing==='land'?'réception (talon)':'sommet (pieds)'),10*k,H-14*k,'#ffd43b');
     compute();
@@ -7709,11 +7709,11 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     if(best){drag=best;try{cv.setPointerCapture(e.pointerId);}catch(_){}}
   };
   cv.onpointermove=function(e){if(!drag)return;var p=nm(e);cfg[mode][drag.key]=drag.axis==='x'?p.x:p.y;paint();};
-  cv.onpointerup=cv.onpointercancel=function(){if(drag){drag=null;saveCfg();if(state==='review'&&mode==='sprint')autoDetect(false);}};
+  cv.onpointerup=cv.onpointercancel=function(){if(drag){var dk=drag.key;drag=null;saveCfg();if(state==='review'&&(mode==='sprint'||dk==='yg'||dk==='xa'))autoDetect(false);}};
   /* ---- détection auto (sprint) ---- */
   function mot(i,col){var a=frames[i].g,b=frames[i-1].g,s=0,n=0;for(var x=Math.max(0,col-2);x<=Math.min(TW-1,col+2);x++)for(var y=0;y<TH;y++){var k=y*TW+x;s+=Math.abs(a[k]-b[k]);n++;}return s/n;}
   function autoDetect(first){
-    if(mode!=='sprint'||frames.length<6)return;var c=cfg.sprint,cs=Math.round(c.x1*(TW-1)),cf=Math.round(c.x2*(TW-1)),lo=Math.min(cs,cf),hi=Math.max(cs,cf);
+    if(frames.length<6)return;if(mode!=='sprint'){autoJump(first);return;}var c=cfg.sprint,cs=Math.round(c.x1*(TW-1)),cf=Math.round(c.x2*(TW-1)),lo=Math.min(cs,cf),hi=Math.max(cs,cf);
     var ns=[];for(var i=1;i<Math.min(frames.length,8);i++)ns.push(mot(i,cs));ns.sort(function(a,b){return a-b;});var noise=ns[Math.floor(ns.length/2)]||0,thr=Math.max(3,noise*3+2);
     var a=-1,b=-1;
     for(i=1;i<frames.length-1;i++){if(mot(i,cs)>thr&&mot(i+1,cs)>thr){a=i;break;}}
@@ -7721,6 +7721,60 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     if(a>0&&b>a){t1=a;t2=b;show(a);msg('Détection automatique : vérifie les images départ / arrivée et ajuste si besoin.');}
     else if(first)msg('Détection auto impossible : repère le départ et l’arrivée à la main.');
     ui();
+  }
+  /* ---- détection auto (sauts) ---- */
+  var MB=new Uint8Array(TW*TH),DT=28;
+  function mk(i,j){var a=frames[i].g,b=frames[j].g,k,d;for(k=0;k<MB.length;k++){d=a[k]-b[k];if(d<0)d=-d;MB[k]=d>DT?1:0;}return MB;}
+  function med(a){var b=a.slice().sort(function(x,y){return x-y;});return b[b.length>>1];}
+  function onset(cnt){var N=frames.length,E=[0],i,base;for(i=1;i<N;i++)E.push(cnt(i));
+    base=med(E.slice(1,Math.min(N,12)));var thr=Math.max(12,base*4+12);
+    for(i=1;i<N-1;i++)if(E[i]>thr&&E[i+1]>thr)return i;return -1;}
+  function autoJump(first){
+    msg('Analyse automatique…');
+    setTimeout(function(){var r=null;try{r=mode==='vert'?detVert():detLong();}catch(e){r={err:'erreur d’analyse'};}
+      if(!r||r.err){msg('Détection auto impossible'+(r&&r.err?' ('+r.err+')':'')+' : '+(mode==='vert'?'touche le sommet des pieds':'touche le talon')+' à la main.');ui();paint();return;}
+      if(mode==='vert'){pts.apex={x:r.x,y:cfg.vert.yg-r.d,auto:true};}else{pts.land={x:r.x,y:r.y,auto:true};}
+      show(r.f);msg('Mesure automatique : vérifie l’image et corrige en touchant si besoin.');ui();paint();},30);}
+  function detVert(){
+    var c=cfg.vert,N=frames.length,gy=Math.min(TH-3,Math.round(c.yg*TH)),i,x,y,k;
+    var a=onset(function(i){var m=mk(i,i-1),s=0;for(var k=0;k<gy*TW;k++)s+=m[k];return s;});
+    if(a<0)return {err:'aucun mouvement'};var r=Math.max(0,a-3),CE=new Float64Array(TW);
+    for(i=a;i<N;i+=2){var m=mk(i,r);for(y=0;y<gy;y++)for(x=0;x<TW;x++)CE[x]+=m[y*TW+x];}
+    var bc=0,bs=-1,w=5;for(x=0;x<TW;x++){var sm=0;for(k=-w;k<=w;k++)sm+=CE[Math.min(TW-1,Math.max(0,x+k))];if(sm>bs){bs=sm;bc=x;}}
+    var bw=Math.round(TW*.14),x0=Math.max(0,bc-bw),x1=Math.min(TW-1,bc+bw),rg=frames[r].g,D=[];
+    for(i=0;i<N;i++)D.push(0);
+    for(i=a;i<N;i++){var m2=mk(i,r),cg=frames[i].g,Ls=[];
+      for(x=x0;x<=x1;x++){var S=-1;for(y=0;y<gy-2;y++)if(m2[y*TW+x]&&m2[(y+1)*TW+x]){S=y;break;}
+        if(S<2)continue;var bg=(rg[(S-1)*TW+x]+rg[(S-2)*TW+x])>>1;
+        if(Math.abs(cg[(S+1)*TW+x]-bg)<=DT)continue;
+        var R=-1;for(y=S;y<gy;y++)if(Math.abs(rg[y*TW+x]-bg)>DT){R=y;break;}
+        if(R>S)Ls.push(R-S);}
+      D[i]=Ls.length>=5?med(Ls):0;}
+    var best=-1,bf=-1;for(i=a+1;i<N-1;i++){var v=med([D[i-1],D[i],D[i+1]]);if(v>best){best=v;bf=i;}}
+    if(best<2)return {err:'aucun saut'};
+    return {d:best/TH,x:bc/(TW-1),f:bf};
+  }
+  function detLong(){
+    var c=cfg.long,N=frames.length,dir=c.xb>=c.xa?1:-1,sc=Math.round(c.xa*(TW-1)),M=3,w=Math.round(TW*.12),lo=Math.max(0,sc-w),hi=Math.min(TW-1,sc+w),i,x,y;
+    var a=onset(function(i){var m=mk(i,i-1),s=0;for(var y=0;y<TH;y++)for(var x=lo;x<=hi;x++)s+=m[y*TW+x];return s;});
+    if(a<0)return {err:'aucun mouvement'};var r=Math.max(0,a-3),V=[],bot={},rear={};
+    var xs=dir>0?sc+M:sc-M,xe=dir>0?TW-1:0;
+    for(i=a;i<N;i++){var m=mk(i,r),rc=new Int32Array(TH),area=0;
+      for(y=0;y<TH;y++)for(x=xs;dir>0?x<=xe:x>=xe;x+=dir)if(m[y*TW+x]){rc[y]++;area++;}
+      if(area<12)continue;var top=-1,bt=-1;
+      for(y=0;y<TH-1;y++)if(rc[y]>=2&&rc[y+1]>=2){top=y;break;}
+      for(y=TH-1;y>0;y--)if(rc[y]>=2&&rc[y-1]>=2){bt=y;break;}
+      if(top<0||bt<=top)continue;
+      var y0=bt-Math.round(.4*(bt-top)),rs=-1;
+      for(x=xs;dir>0?x<=xe:x>=xe;x+=dir){var n=0;for(y=y0;y<=bt;y++)n+=m[y*TW+x];if(n>=2){rs=Math.abs(x-sc);break;}}
+      if(rs<0)continue;V.push(i);bot[i]=bt;rear[i]=rs;}
+    if(V.length<4)return {err:'pas de saut visible'};
+    var bs=V.map(function(i){return bot[i];}).sort(function(p,q){return p-q;}),gr=bs[Math.floor(bs.length*.9)];
+    var j=V.length-1;while(j>0&&bot[V[j-1]]>=gr-2)j--;var i0=V[j];
+    var ts=frames[N-1].t-frames[0].t,fps=ts>0?(N-1)/(ts/1000):30,win=Math.max(2,Math.round(.4*fps)),mr=1e9,mf=i0;
+    var k;for(k=j;k<V.length&&V[k]<=i0+win;k++){if(rear[V[k]]<mr){mr=rear[V[k]];mf=V[k];}}
+    if(mr>=1e9)return {err:'réception introuvable'};
+    return {x:(sc+dir*mr)/(TW-1),y:Math.min(1,(bot[mf]+1)/TH),f:mf};
   }
   /* ---- résultats ---- */
   var RES=null;
@@ -7773,7 +7827,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     var h=$('#phMarks');h.innerHTML='';if(state!=='review'){h.hidden=true;return;}h.hidden=false;
     function b(l,fn,cls){var x=document.createElement('button');x.type='button';x.className='phb'+(cls?' '+cls:'');x.textContent=l;x.onclick=fn;h.appendChild(x);return x;}
     if(mode!=='long'){b('⚑ '+NAMES[mode][0]+' = cette image',function(){t1=cur;paint();ui();},t1===cur?'on':'');b('⚑ '+NAMES[mode][1]+' = cette image',function(){t2=cur;paint();ui();},t2===cur?'on':'');}
-    if(mode==='sprint')b('✨ Détection auto',function(){autoDetect(true);});
+    b('✨ Détection auto',function(){autoDetect(true);});
     if(mode==='vert')b('📍 Sommet (pieds)',function(){placing='apex';msg('Touche l’image au point le plus haut des pieds.');paint();},pts.apex?'on':'');
     if(mode==='long')b('📍 Réception (talon)',function(){placing='land';msg('Touche l’image à l’arrière du talon, à la réception.');paint();},pts.land?'on':'');
     b('↺ Nouveau test',function(){frames=[];t1=t2=null;pts={land:null,apex:null};placing=null;$('#phV')._auto='';state=stream?'setup':'idle';RES=null;ui();paint();});
@@ -7801,6 +7855,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     var ok=false;try{ok=localStorage.getItem('hb-cam-ok')==='1';}catch(_){}
     if(ok&&!stream&&state!=='review')setTimeout(function(){if(!stream&&/^#page=phys/.test(location.hash||''))startCam();},200);
   };
+  window.__phLoad=function(fr){frames=fr;state='review';cur=0;t1=t2=null;pts={land:null,apex:null};$('#phScr').max=frames.length-1;ui();show(0);autoDetect(true);};
   window.__phDbg=function(){return {frames:frames,t1:t1,t2:t2,state:state,res:RES};};
   ui();paint();renderT();setTimeout(function(){if(window.__phShow)window.__phShow();},450);
 })();
