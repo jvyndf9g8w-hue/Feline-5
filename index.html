@@ -981,8 +981,9 @@ body:not(.viewer) #sub{display:none}
 .xtb select{width:152px;min-height:36px;border:0;border-radius:7px;font-weight:700}
 .xtb input{flex:1;min-width:0;min-height:36px;border:0;background:transparent}
 .xtb .btn{min-height:34px;padding:0 8px}
-#insLib{position:fixed;inset:0;z-index:96;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(5,12,30,.72)}
-#insLib[hidden]{display:none}
+#insLib,#extDoc{position:fixed;inset:0;z-index:96;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(5,12,30,.72)}
+#insLib[hidden],#extDoc[hidden]{display:none}
+#extDoc .insbox{overflow:auto}#extDoc textarea{width:100%;box-sizing:border-box;min-height:130px;border-radius:10px;padding:8px;font:inherit;color:#14202b;background:#fff;border:2px solid #7992CC}#extDoc #extPrev{max-height:260px;max-width:100%;object-fit:contain;border-radius:10px;align-self:center}#extDoc #extSt{font-weight:700;min-height:20px}
 .insbox{width:min(720px,100%);max-height:100%;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;background:var(--panel);color:var(--fg);overflow:hidden}
 .insh{display:flex;gap:8px;align-items:center}
 .insh strong{font:700 20px/1.1 var(--disp);text-transform:uppercase}
@@ -2025,6 +2026,7 @@ svg#board>rect{fill:transparent!important}
 <div id="sessBanner" role="status"><span id="sbTxt"></span><button type="button" class="btn primary" id="sbOk">Associer ce schéma et revenir à la séance</button><button type="button" class="btn" id="sbNo">Annuler</button></div>
   <div id="pdfView" role="dialog" aria-modal="true" aria-label="Aperçu PDF" hidden><div class="pvh"><button type="button" class="btn" id="pvClose">&#10005; Fermer</button><strong id="pvTitle"></strong><span class="grow"></span><button type="button" class="btn primary" id="pvShare">Envoyer / enregistrer le PDF</button></div><div class="pvb" id="pvBody"></div></div>
 <div id="impBox" role="dialog" aria-modal="true" aria-label="Importer" hidden><div class="insbox"><div class="insh"><strong>Importer une séance ou un exercice</strong><span class="grow"></span><button type="button" class="btn" id="impX">&#10005; Fermer</button></div><p class="hint">Colle un lien reçu, ou choisis un PDF envoyé depuis cette appli.</p><textarea id="impTxt" rows="3" placeholder="Colle le lien ici…"></textarea><div class="autorow"><button type="button" class="btn" id="impRead">Lire le lien</button><label class="btn" for="impFile">&#128196; Choisir un PDF</label><input id="impFile" type="file" accept="application/pdf,.pdf" hidden></div><p class="hint" id="impPrev" aria-live="polite"></p><div class="insf"><span class="grow"></span><button type="button" class="btn primary" id="impOk" disabled>Ajouter à ma bibliothèque</button></div></div></div>
+<div id="extDoc" role="dialog" aria-modal="true" aria-label="Copier un document externe" hidden><div class="insbox"><div class="insh"><strong>Copier un document externe</strong><span class="grow"></span><button type="button" class="btn" id="extX">&#10005; Fermer</button></div><p class="hint" style="margin:0">Photo, capture d&rsquo;écran ou fichier (texte, Word). L&rsquo;exercice ou la séance est lu puis rangé dans Organisation, Évolution, Régulation et Comportements attendus, avec le schéma refait avec les modules de schémas d&rsquo;entraînement.</p><div class="row"><label class="btn pinkb" for="extF" style="display:inline-flex;align-items:center">&#128247; Photo / fichier</label><input type="file" id="extF" accept="image/*,.txt,.md,.docx,.pdf" hidden></div><img id="extPrev" alt="" hidden><textarea id="extT" placeholder="Texte du document : rempli tout seul pour un fichier texte ou Word. Tu peux aussi le coller ou le dicter."></textarea><div id="extSt" class="hint"></div><div class="insf"><span class="hint" id="extN"></span><span class="grow"></span><button type="button" class="btn primary" id="extGo">Analyser et insérer</button></div></div></div>
 <div id="insLib" role="dialog" aria-modal="true" aria-label="Insérer des exercices" hidden><div class="insbox"><div class="insh"><strong id="insT">Insérer depuis la bibliothèque</strong><span class="grow"></span><button type="button" class="btn" id="insX">&#10005; Fermer</button></div><input id="insQ" type="search" placeholder="Rechercher (titre, mot-clé…)" aria-label="Rechercher"><div class="slist" id="insTh"></div><ul class="liblist" id="insL"></ul><div class="insf"><span class="hint" id="insN"></span><span class="grow"></span><button type="button" class="btn primary" id="insOk">Insérer</button></div></div></div>
 <div id="sessRun" role="dialog" aria-modal="true" aria-label="Séance en cours"></div>
 <div id="sessPrint"></div>
@@ -6122,6 +6124,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
   addBtn('+ Ajouter un exercice','btn pinkb',function(){var s=cs();if(!s)return;s.ex.push(newEx(s.ex.length?'Tactique':'Échauffement',15));save();renderAll();msg('');
     setTimeout(function(){var c=document.querySelectorAll('#sEx .sx');if(c.length)c[c.length-1].scrollIntoView({behavior:'smooth',block:'center'});},50);});
   addBtn('\uD83D\uDCDA Insérer depuis la bibliothèque','btn pinkb',function(){openIns('add');});
+  addBtn('\uD83D\uDCC4 Copier un document externe','btn pinkb',function(){extOpen();});
   /* insertion d'exercices de la bibliothèque */
   var insMode='add',insSel=[],insTheme='*';
   function openIns(mode){
@@ -6161,6 +6164,95 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
   }
   $('#insQ').addEventListener('input',insRender);
   $('#insX').addEventListener('click',function(){$('#insLib').hidden=true;});
+
+  /* ---- copier un document externe (photo / fichier) ---- */
+  var extImg=null,extUrl=null,extBusy=false,extCtl=null,EXT_T=['Échauffement','Technique','Tactique','Jeu / opposition','Gardiennes','Physique','Retour au calme'];
+  function extSt(t,bad){var e=$('#extSt');e.textContent=t||'';e.style.color=bad?'#b3261e':'';}
+  function extOpen(){extImg=null;if(extUrl){try{URL.revokeObjectURL(extUrl);}catch(_){}extUrl=null;}$('#extPrev').hidden=true;$('#extT').value='';$('#extF').value='';extSt('');$('#extN').textContent='';$('#extDoc').hidden=false;}
+  $('#extX').addEventListener('click',function(){if(extCtl)try{extCtl.abort();}catch(_){}$('#extDoc').hidden=true;});
+  function docxText(buf){
+    var u=new Uint8Array(buf),dv=new DataView(buf),i=u.length-22;
+    while(i>=0&&dv.getUint32(i,true)!==0x06054b50)i--;if(i<0)return Promise.reject(new Error('zip'));
+    var n=dv.getUint16(i+10,true),p=dv.getUint32(i+16,true),found=null;
+    for(var k=0;k<n;k++){if(dv.getUint32(p,true)!==0x02014b50)break;var comp=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+      var name=new TextDecoder().decode(u.subarray(p+46,p+46+nl));if(name==='word/document.xml'){found={comp:comp,cs:cs,lo:lo};break;}p+=46+nl+el+cl;}
+    if(!found)return Promise.reject(new Error('doc'));
+    var ds=found.lo+30+dv.getUint16(found.lo+26,true)+dv.getUint16(found.lo+28,true),data=u.subarray(ds,ds+found.cs);
+    function fin(x){var t=new TextDecoder().decode(x);t=t.replace(/<\/w:p>/g,'\n').replace(/<w:tab\/>/g,' ').replace(/<w:br\/>/g,'\n').replace(/<[^>]+>/g,'');
+      return t.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&').replace(/\n{3,}/g,'\n\n').trim();}
+    if(found.comp===0)return Promise.resolve(fin(data));
+    if(typeof DecompressionStream==='undefined')return Promise.reject(new Error('ds'));
+    return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer().then(function(b){return fin(new Uint8Array(b));});
+  }
+  $('#extF').addEventListener('change',function(){
+    var f=this.files&&this.files[0];if(!f)return;extImg=null;$('#extPrev').hidden=true;extSt('');
+    var nm=(f.name||'').toLowerCase();
+    if(/^image\//.test(f.type)||/\.(jpe?g|png|webp|gif|heic)$/.test(nm)){extImg=f;if(extUrl)try{URL.revokeObjectURL(extUrl);}catch(_){}extUrl=URL.createObjectURL(f);var im=$('#extPrev');im.src=extUrl;im.hidden=false;extSt('Photo prête. Appuie sur « Analyser et insérer ».');}
+    else if(/\.docx$/.test(nm)){f.arrayBuffer().then(docxText).then(function(t){$('#extT').value=t;extSt(t?'Texte du document Word lu. Vérifie-le puis analyse.':'Document vide.');}).catch(function(){extSt('Word illisible : colle le texte à la place.',true);});}
+    else if(/\.pdf$/.test(nm)||f.type==='application/pdf'){extSt('PDF : je ne sais pas le lire ici. Fais une capture d’écran ou une photo de la page, ou colle le texte.',true);}
+    else{var r=new FileReader();r.onload=function(){$('#extT').value=String(r.result||'').slice(0,60000);extSt('Texte lu. Vérifie-le puis analyse.');};r.readAsText(f);}
+    this.value='';
+  });
+  function extLocal(text){
+    var H=[['desc',/^\s*(organisation|dispositif|description|consigne|but du jeu|déroulement|deroulement)\s*[:\-–]?\s*/i],['vars',/^\s*(évolutions?|evolutions?|variantes?|progressions?)\s*[:\-–]?\s*/i],['reg',/^\s*(régulations?|regulations?|critères de réussite|criteres de reussite|consignes? de régulation)\s*[:\-–]?\s*/i],['comp',/^\s*(comportements?\s+attendus?|attendus?|objectifs?|critères d.observation)\s*[:\-–]?\s*/i],['mat',/^\s*(matériel|materiel)\s*[:\-–]?\s*/i],['nb',/^\s*(effectif|joueuses?|nombre)\s*[:\-–]?\s*/i]];
+    var lines=String(text).split(/\r?\n/),o={nom:'',organisation:'',evolution:'',regulation:'',comportements:'',materiel:'',effectif:'',duree:0,type:'',mots_cles:'',schema:null},cur='desc',first=true,buf={desc:[],vars:[],reg:[],comp:[],mat:[],nb:[]};
+    lines.forEach(function(L){var t=L.trim();if(!t)return;var hit=null;H.forEach(function(h){if(!hit&&h[1].test(t))hit=h;});
+      if(hit){cur=hit[0];t=t.replace(hit[1],'');if(t)buf[cur].push(t);return;}
+      if(first&&t.length<90&&!/[.!?]$/.test(t)){o.nom=t.replace(/^[#*\s]+/,'');first=false;return;}first=false;buf[cur].push(t);});
+    o.organisation=buf.desc.join('\n');o.evolution=buf.vars.join('\n');o.regulation=buf.reg.join('\n');o.comportements=buf.comp.join('\n');o.materiel=buf.mat.join(' ');o.effectif=buf.nb.join(' ');
+    var d=String(text).match(/(\d{1,3})\s*(?:min|minutes|')/i);if(d)o.duree=+d[1];
+    var m=String(text).match(/(\d)\s*(?:contre|vs|c\.)\s*(\d)/i);
+    if(m){var na=Math.min(7,+m[1]),nd=Math.min(7,+m[2]),it=[],ar=[],i;
+      for(i=0;i<na;i++)it.push({t:'pa',x:30,y:3+(14*(i+.5))/na,l:String(i+1)});
+      for(i=0;i<nd;i++)it.push({t:'pd',x:34,y:3+(14*(i+.5))/nd});
+      it.push({t:'gk',x:39.3,y:10});it.push({t:'ball',x:29.2,y:3+(14*.5)/na});
+      ar.push({k:'pass',x1:29.8,y1:it[0].y,x2:30.2,y2:it[Math.min(1,na-1)].y});
+      o.schema={items:it,arrows:ar};}
+    return {exercices:[o]};
+  }
+  var DR_OK={pa:1,pd:1,gk:1,gx:1,co:1,ball:1,cone:1,disc:1,dummy:1,hurdle:1,ladder:1,hoop:1,bench:1,mat:1,zone:1,text:1},AR_OK={run:1,pass:1,dribble:1,shot:1};
+  function extDrill(sc,title){
+    if(!sc||!Array.isArray(sc.items)||!sc.items.length||!window.__drillPut)return '';
+    var n=0,items=[],arrows=[],cl=function(v,a,b){v=+v;if(!isFinite(v))v=(a+b)/2;return Math.max(a,Math.min(b,v));};
+    sc.items.slice(0,60).forEach(function(i){if(!i||!DR_OK[i.t])return;var o={id:'x'+(++n),t:i.t,x:cl(i.x,23.5,41),y:cl(i.y,-1,21),r:0,s:1};if(i.l!=null&&String(i.l))o.l=String(i.l).slice(0,12);if(i.r)o.r=+i.r||0;items.push(o);});
+    (Array.isArray(sc.arrows)?sc.arrows:[]).slice(0,60).forEach(function(a){if(!a||!AR_OK[a.k])return;arrows.push({id:'x'+(++n),k:a.k,x1:cl(a.x1,23.5,41),y1:cl(a.y1,-1,21),x2:cl(a.x2,23.5,41),y2:cl(a.y2,-1,21),c:null});});
+    if(!items.length)return '';
+    return window.__drillPut({title:title||'Schéma importé',mode:'half',items:items,arrows:arrows});
+  }
+  function extApply(res){
+    var list=res&&Array.isArray(res.exercices)?res.exercices:[];if(!list.length)return 0;
+    var s=cs();if(!s){s=newSes();s.title='Séance importée';SES.push(s);cur=s.id;}
+    var cnt=0;
+    list.forEach(function(o){if(!o)return;var tp=EXT_T.indexOf(o.type)>=0?o.type:'Tactique',e=newEx(tp,Math.max(1,Math.min(240,parseInt(o.duree,10)||15)));
+      e.name=String(o.nom||o.name||'Exercice importé').slice(0,120);e.desc=String(o.organisation||'').slice(0,1500);e.vars=String(o.evolution||'').slice(0,1500);e.reg=String(o.regulation||'').slice(0,1500);e.comp=String(o.comportements||'').slice(0,1500);e.mat=String(o.materiel||'').slice(0,200);e.nb=String(o.effectif||'').slice(0,100);e.kw=String(o.mots_cles||'').slice(0,200);
+      var d=extDrill(o.schema,e.name);if(d)e.drill=d;s.ex.push(e);cnt++;});
+    s.updated=Date.now();store();renderAll();
+    setTimeout(function(){var c=document.querySelectorAll('#sEx .sx');if(c.length)c[c.length-1].scrollIntoView({behavior:'smooth',block:'center'});},50);
+    return cnt;
+  }
+  var EXT_P='Tu aides un entraîneur de handball féminin. Ci-joint un exercice ou une séance venant d’un document externe (photo, capture ou texte). Reproduis son contenu dans cette structure JSON, sans rien inventer, en français. Champs absents : "". Réponds UNIQUEMENT par le JSON.\n{"exercices":[{"nom":"","type":"Échauffement|Technique|Tactique|Jeu / opposition|Gardiennes|Physique|Retour au calme","duree":15,"organisation":"consigne, dispositif, déroulement","evolution":"évolutions et variantes","regulation":"régulations, critères de réussite","comportements":"comportements attendus","materiel":"","effectif":"","mots_cles":"mot1, mot2, mot3","schema":{"items":[{"t":"pa","x":30,"y":8,"l":"1"}],"arrows":[{"k":"pass","x1":30,"y1":8,"x2":31,"y2":12}]}}]}\nUn objet par exercice si le document en contient plusieurs. Le schéma ("schema") reproduit le dessin du document avec ces modules : t = pa (attaquante), pd (défenseure), gk (gardienne), co (entraîneur), ball, cone (plot), disc, dummy (mannequin), hurdle, ladder, hoop, bench, mat, zone. Tracés : run (course), pass (passe), dribble, shot (tir). Coordonnées en mètres sur le DEMI-TERRAIN d’attaque : x de 25 (ligne médiane) à 40 (ligne de but, but au centre en (40,10)), y de 0 à 20 (largeur). Ligne des 6 m : arc de rayon 6 autour de (40,10) ; 9 m : rayon 9. Gardienne vers (39.3,10). Place les éléments à leurs positions relatives du dessin. Si le document n’a aucun dessin, mets "schema": null.';
+  $('#extGo').addEventListener('click',function(){
+    if(extBusy)return;var txt=$('#extT').value.trim();
+    if(!extImg&&!txt){extSt('Ajoute une photo, un fichier ou du texte.',true);return;}
+    extBusy=true;$('#extGo').disabled=true;extSt('Analyse en cours…');
+    (async function(){
+      var smp=null,res=null,how='';
+      try{if(window.claude&&window.claude.use){smp=await Promise.race([window.claude.use('sample'),new Promise(function(r){setTimeout(function(){r(null);},4000);})]);}}catch(_){smp=null;}
+      var imgOk=false;try{if(smp&&smp.limits){var L=await smp.limits();imgOk=!!(L&&L.images);}}catch(_){}
+      if(smp&&(txt||(extImg&&imgOk))){
+        try{extCtl=new AbortController();var opt={signal:extCtl.signal,modelTier:'default',cache:false};if(extImg&&imgOk)opt.images=[extImg];
+          res=await smp.json(EXT_P+(txt?'\n\nTexte du document :\n'+txt.slice(0,40000):'\n\nLe document est l’image jointe.'),opt);how='ia';}
+        catch(e){res=null;if(e&&e.code==='cancelled'){extBusy=false;$('#extGo').disabled=false;return;}extSt('Analyse automatique impossible ('+((e&&e.code)||'erreur')+')'+(txt?' : lecture simple du texte.':'.'),true);}
+      }
+      if(!res&&txt){res=extLocal(txt);how='local';}
+      if(!res){extBusy=false;$('#extGo').disabled=false;
+        extSt(extImg&&smp&&!imgOk?'Lecture de photo indisponible ici.':'Lecture de photo impossible hors Claude : recopie ou dicte le texte de la photo (elle reste affichée au-dessus), puis « Analyser ».',true);return;}
+      var n=extApply(res);extBusy=false;$('#extGo').disabled=false;
+      if(!n){extSt('Rien trouvé dans le document.',true);return;}
+      $('#extDoc').hidden=true;
+      msg(n+' exercice'+(n>1?'s':'')+' créé'+(n>1?'s':'')+(how==='ia'?' depuis le document (à vérifier).':' depuis le texte (lecture simple : vérifie les cases et le schéma).'));
+    })();
+  });
   $('#insOk').addEventListener('click',function(){
     var s=insMode==='add'?cs():null;
     if(!s){s=newSes();s.title='Séance rapide';SES.push(s);cur=s.id;}
