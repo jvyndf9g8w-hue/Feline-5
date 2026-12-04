@@ -2305,7 +2305,11 @@ function lerpFrames(a,b,p){
   else ball={x:lerp(A.x,B.x,p),y:lerp(A.y,B.y,p),h:lerp(A.h,B.h,p)};
   var ang={};
   ALL.forEach(function(id){var a0=angOf(a,id),a1=angOf(b,id),d=((a1-a0)%360+540)%360-180;ang[id]=a0+d*p;});
-  return {pos:pos,ball:ball,ang:ang};
+  var pb={};
+  (S.props||[]).forEach(function(q){if(q.t!=='ball')return;var A2=propBall(q,a,a.pos),B2=propBall(q,b,b.pos);
+    if(A2.hold&&A2.hold===B2.hold){var hp2=pos[A2.hold];pb[q.id]={x:hp2[0],y:hp2[1],h:1};}
+    else pb[q.id]={x:lerp(A2.x,B2.x,p),y:lerp(A2.y,B2.y,p),h:lerp(A2.h,B2.h,p)};});
+  return {pos:pos,ball:ball,ang:ang,pb:pb};
 }
 
 function setMode(){
@@ -2659,8 +2663,15 @@ svg.addEventListener('pointercancel',endCurve);
 /* ===== mode entraînement : accessoires (ballons, plots, mannequins gonflables) + joueuses masquables ===== */
 if(!Array.isArray(S.props))S.props=[];
 if(!S.hide||typeof S.hide!=='object')S.hide={};
-var propLayer=el('g',{id:'propLayer'});tokLayer.parentNode.insertBefore(propLayer,tokLayer);
+var propLayer=el('g',{id:'propLayer'});tokLayer.parentNode.insertBefore(propLayer,ballLayer);
 var selProp=null,pdrag=null;
+function propState(p,f){
+  var i=S.frames.indexOf(f);
+  for(var k=(i<0?-1:i);k>=0;k--){var q=S.frames[k]&&S.frames[k].pb&&S.frames[k].pb[p.id];if(q)return q;}
+  return {x:p.x,y:p.y,hold:p.hold||null};
+}
+function propBall(p,f,pos){var st=propState(p,f),hp=(st.hold&&pos[st.hold]&&!defHidden(st.hold))?pos[st.hold]:null;return hp?{x:hp[0],y:hp[1],h:1,hold:st.hold}:{x:st.x,y:st.y,h:0,hold:null};}
+function propPb(f,id,st){f.pb=f.pb||{};f.pb[id]=st;}
 function propDraw(p,g){
   var K=p.t;
   el('circle',{r:1.1,fill:'transparent'},g);
@@ -2684,9 +2695,10 @@ function drawProps(){
   while(propLayer.firstChild)propLayer.removeChild(propLayer.firstChild);
   var vw=anim?anim:frameView(S.frames[S.cur]);
   (S.props||[]).forEach(function(p){
-    var hp=(p.t==='ball'&&p.hold&&vw.pos[p.hold]&&!defHidden(p.hold))?vw.pos[p.hold]:null,
-        xy=V(hp?hp[0]:p.x,hp?hp[1]:p.y),off=hp?.9:0,
-        g=el('g',{'data-prop':p.id,'class':'prop'+(p.t==='ball'?' ballg':''),transform:'translate('+(xy[0]+off)+' '+(xy[1]-off)+')'+(pdrag&&pdrag.id===p.id?' scale(1.2)':'')},propLayer);
+    var xy,off=0;
+    if(p.t==='ball'){var b=(anim&&anim.pb&&anim.pb[p.id])||propBall(p,S.frames[S.cur],vw.pos);xy=V(b.x,b.y);off=.9*b.h;}
+    else xy=V(p.x,p.y);
+    var g=el('g',{'data-prop':p.id,'class':'prop'+(p.t==='ball'?' ballg':''),transform:'translate('+(xy[0]+off)+' '+(xy[1]-off)+')'+(pdrag&&pdrag.id===p.id?' scale(1.2)':'')},propLayer);
     propDraw(p,g);
   });
 }
@@ -2717,17 +2729,17 @@ svg.addEventListener('pointerdown',function(e){
   if(!canEdit()){fsToast('Mode lecture. Touche « Modifier » pour déplacer les accessoires.');return;}
   e.preventDefault();e.stopPropagation();
   var id=g.getAttribute('data-prop'),p=S.props.filter(function(q){return q.id===id;})[0];if(!p)return;
-  var pv=pt(e),pw=W(pv[0],pv[1]);if(p.hold){var vw0=anim?anim:frameView(S.frames[S.cur]),hq=vw0.pos[p.hold];if(hq){p.x=hq[0];p.y=hq[1];}p.hold=null;}selProp=id;pdrag={id:id,dx:p.x-pw[0],dy:p.y-pw[1]};
+  var pv=pt(e),pw=W(pv[0],pv[1]);var bs=p.t==='ball'?propBall(p,S.frames[S.cur],frameView(S.frames[S.cur]).pos):{x:p.x,y:p.y};if(p.t==='ball')propPb(S.frames[S.cur],p.id,{x:bs.x,y:bs.y,hold:null});selProp=id;pdrag={id:id,dx:bs.x-pw[0],dy:bs.y-pw[1]};
   try{svg.setPointerCapture(e.pointerId);}catch(_){}
   drawProps();if(!$('#trPanel').hidden)trRender();
 });
 svg.addEventListener('pointermove',function(e){
   if(!pdrag)return;e.preventDefault();
   var p=S.props.filter(function(q){return q.id===pdrag.id;})[0];if(!p)return;
-  var pv=pt(e),pw=W(pv[0],pv[1]),c=clampW(pw[0]+pdrag.dx,pw[1]+pdrag.dy);p.x=c[0];p.y=c[1];drawProps();
+  var pv=pt(e),pw=W(pv[0],pv[1]),c=clampW(pw[0]+pdrag.dx,pw[1]+pdrag.dy);if(p.t==='ball')propPb(S.frames[S.cur],p.id,{x:c[0],y:c[1],hold:null});else{p.x=c[0];p.y=c[1];}drawProps();
 });
 function endProp(){if(!pdrag)return;var p=S.props.filter(function(q){return q.id===pdrag.id;})[0];
-  if(p&&p.t==='ball'){var f=S.frames[S.cur],best=null,bd=1.7;ALL.forEach(function(id){if(defHidden(id))return;var q=f.pos[id],d=Math.hypot(q[0]-p.x,q[1]-p.y);if(d<bd){bd=d;best=id;}});p.hold=best;}
+  if(p&&p.t==='ball'){var f=S.frames[S.cur],st=propState(p,f),best=null,bd=1.7;ALL.forEach(function(id){if(defHidden(id))return;var q=f.pos[id],d=Math.hypot(q[0]-st.x,q[1]-st.y);if(d<bd){bd=d;best=id;}});propPb(f,p.id,{x:st.x,y:st.y,hold:best});}
   pdrag=null;save();drawProps();}
 svg.addEventListener('pointerup',endProp);svg.addEventListener('pointercancel',endProp);
 
