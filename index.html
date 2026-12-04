@@ -908,7 +908,7 @@ body.phone .calgrid .cs small{display:none}
 #insTh select{width:100%;min-height:42px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font:500 15px/1 system-ui}
 #insTh .insrs{min-height:42px}
 .sxf .sxkw{grid-column:1/-1}
-#sQuick .pinkb,.xsrow .pinkb{background:linear-gradient(100deg,#e9147f,#ed1680 60%,#f4559f)!important;color:#fff!important;border:0!important;font-weight:800;box-shadow:0 2px 8px rgba(237,22,128,.35)}
+#sQuick .pinkb,.xsrow .pinkb,.autorow .pinkb{background:linear-gradient(100deg,#e9147f,#ed1680 60%,#f4559f)!important;color:#fff!important;border:0!important;font-weight:800;box-shadow:0 2px 8px rgba(237,22,128,.35)}
 #pdfView{position:fixed;inset:0;z-index:130;background:#0b1020;display:flex;flex-direction:column}
 #pdfView[hidden]{display:none}
 #pdfView .pvh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:calc(env(safe-area-inset-top,0px) + 26px) 14px 10px;color:#fff}
@@ -1992,15 +1992,15 @@ svg#board>rect{fill:transparent!important}
       <div style="display:grid;gap:10px" id="sEx"></div>
       <div class="autorow">
         <button type="button" class="btn primary" id="sRun" hidden>&#9654; Lancer la séance (mode terrain)</button>
-        <button type="button" class="btn primary" id="sPreview">&#128065; Aperçu avant envoi</button>
-        <button type="button" class="btn primary" id="sPdf">Envoyer le PDF (WhatsApp)</button>
-        <button type="button" class="btn" id="sPrint">Imprimer</button><button type="button" class="btn" id="sPrint1">Imprimer sur 1 page</button><select id="sTplSel" aria-label="Ajouter un modèle"><option value="">+ Modèle de bloc…</option><option value="warm">Échauffement type (20 min)</option><option value="end">Fin de séance (jeu + retour au calme)</option><option value="gk">Bloc gardiennes</option><option value="full">Séance complète (90 min)</option></select>
+        <button type="button" class="btn primary pinkb" id="sPreview">&#128065; Aperçu avant envoi</button>
+        <button type="button" class="btn primary pinkb" id="sPdf">Envoyer le PDF (WhatsApp)</button>
+        <button type="button" class="btn" id="sPrint">Imprimer</button><button type="button" class="btn" id="sPrint1">Imprimer sur 1 page</button><select id="sTplSel" hidden style="display:none" aria-label="Ajouter un modèle"><option value="">+ Modèle de bloc…</option><option value="warm">Échauffement type (20 min)</option><option value="end">Fin de séance (jeu + retour au calme)</option><option value="gk">Bloc gardiennes</option><option value="full">Séance complète (90 min)</option></select>
         <button type="button" class="btn" id="sLink">&#128279; Envoyer par lien</button>
         <button type="button" class="btn" id="sImp">&#128229; Importer (lien ou PDF)</button>
         <button type="button" class="btn primary" id="sUpd">&#128190; Enregistrer la séance complète</button>
         <button type="button" class="btn" id="sToLib" hidden style="display:none">Enregistrer la séance en bibliothèque</button>
         <a class="btn wa" id="sWa" target="_blank" rel="noopener">Résumé WhatsApp</a>
-        <button type="button" class="btn" id="sCopy">Copier le résumé</button>
+        <button type="button" class="btn" id="sCopy" hidden style="display:none">Copier le résumé</button>
         <button type="button" class="btn" id="sDup">Dupliquer la séance</button>
         <button type="button" class="btn danger" id="sDel">Supprimer la séance</button>
       </div>
@@ -6124,7 +6124,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       function inp1(lab,key){var l=document.createElement('label');l.textContent=lab;var m=document.createElement('input');m.type='text';m.value=e[key]||'';m.addEventListener('input',function(){e[key]=m.value;save();});l.appendChild(m);f.appendChild(l);}
       inp1('Matériel','mat');inp1('Effectif','nb');
       f.appendChild(teamsUI(e));b.appendChild(f);card.appendChild(b);
-      var sv=document.createElement('button');sv.type='button';sv.className='btn primary xsave';
+      var sv=document.createElement('button');sv.type='button';sv.className='btn primary xsave pinkb';
       function svLab(){sv.textContent=e.tlId?'\u2714 Enregistré dans la bibliothèque \u00B7 mettre à jour':'\u2605 Enregistrer cet exercice dans la bibliothèque';}
       svLab();sv.addEventListener('click',function(){saveExLib(e);svLab();sv.classList.add('done');setTimeout(function(){sv.classList.remove('done');},1500);});
       var srow=document.createElement('div');srow.className='xsrow';
