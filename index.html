@@ -908,7 +908,7 @@ body.phone .calgrid .cs small{display:none}
 #insTh select{width:100%;min-height:42px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font:500 15px/1 system-ui}
 #insTh .insrs{min-height:42px}
 .sxf .sxkw{grid-column:1/-1}
-#sQuick .pinkb{background:linear-gradient(100deg,#e9147f,#ed1680 60%,#f4559f)!important;color:#fff!important;border:0!important;font-weight:800;box-shadow:0 2px 8px rgba(237,22,128,.35)}
+#sQuick .pinkb,.xsrow .pinkb{background:linear-gradient(100deg,#e9147f,#ed1680 60%,#f4559f)!important;color:#fff!important;border:0!important;font-weight:800;box-shadow:0 2px 8px rgba(237,22,128,.35)}
 #pdfView{position:fixed;inset:0;z-index:130;background:#0b1020;display:flex;flex-direction:column}
 #pdfView[hidden]{display:none}
 #pdfView .pvh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:calc(env(safe-area-inset-top,0px) + 26px) 14px 10px;color:#fff}
@@ -6131,6 +6131,8 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
       function sbtn(l,fn){var q=document.createElement('button');q.type='button';q.className='btn';q.textContent=l;q.addEventListener('click',fn);srow.appendChild(q);}
       sbtn('\uD83D\uDCC4 Envoyer en PDF',function(){sendPdf(exAsSes(e),msg);});
       sbtn('\uD83D\uDD17 Envoyer par lien',function(){shareLink('ex',e,e.name||e.type,msg);});
+      (function(){var q=document.createElement('button');q.type='button';q.className='btn pinkb';q.textContent='+ Ajouter un exercice';q.addEventListener('click',function(){var ss=cs();if(!ss)return;var ix=ss.ex.indexOf(e),ne=newEx('Tactique',15);ss.ex.splice(ix<0?ss.ex.length:ix+1,0,ne);save();renderAll();msg('');
+        setTimeout(function(){var c=document.querySelectorAll('#sEx .sx'),n=ix<0?c.length-1:ix+1;if(c[n])c[n].scrollIntoView({behavior:'smooth',block:'center'});},50);});srow.appendChild(q);})();
       srow.appendChild(sv);card.appendChild(srow);box.appendChild(card);
     });
     if(!s.ex.length){var p=document.createElement('p');p.className='hint';p.textContent='Ajoute un exercice avec les boutons ci-dessus, ou pars de la « Séance type ».';box.appendChild(p);}
