@@ -2399,6 +2399,14 @@ function drawTrails(){
     var s2=seg(P2[0],P2[1],Q2[0],Q2[1],a.holder?R:0.3,(b.holder?R:0.3)+0.15);
     if(s2)el('line',{x1:s2[0],y1:s2[1],x2:s2[2],y2:s2[3],style:'stroke:var(--ball);stroke-width:.22;stroke-dasharray:.55 .4;stroke-linecap:round','marker-end':'url(#mB)'},trailsG);
   }
+  (S.props||[]).forEach(function(q){
+    if(q.t!=='ball')return;
+    var A3=propBall(q,a,a.pos),B3=propBall(q,b,b.pos);
+    if((A3.hold!==B3.hold||(!A3.hold&&!B3.hold))&&Math.hypot(B3.x-A3.x,B3.y-A3.y)>1.2){
+      var P3=V(A3.x,A3.y),Q3=V(B3.x,B3.y),s3=seg(P3[0],P3[1],Q3[0],Q3[1],A3.hold?R:0.3,(B3.hold?R:0.3)+0.15);
+      if(s3)el('line',{x1:s3[0],y1:s3[1],x2:s3[2],y2:s3[3],style:'stroke:var(--ball);stroke-width:.22;stroke-dasharray:.55 .4;stroke-linecap:round','marker-end':'url(#mB)'},trailsG);
+    }
+  });
 }
 
 function renderSteps(){
@@ -2726,8 +2734,11 @@ Array.prototype.forEach.call(document.querySelectorAll('.trBtn'),function(b){b.a
 svg.addEventListener('pointerdown',function(e){
   var g=e.target.closest&&e.target.closest('[data-prop]');
   if(!g||playing||VIEWER)return;
-  if(!canEdit()){fsToast('Mode lecture. Touche « Modifier » pour déplacer les accessoires.');return;}
+  var temp=!canEdit()&&tempOk();
+  if(!canEdit()&&!temp){fsToast('Mode lecture. Touche « Modifier » pour déplacer les accessoires.');return;}
   e.preventDefault();e.stopPropagation();
+  if(anim)stop();
+  if(temp&&!tmpBackup){tmpBackup=clone(S.frames);fsToast('Déplacement temporaire : l\'action enregistrée n\'est pas modifiée.');}
   var id=g.getAttribute('data-prop'),p=S.props.filter(function(q){return q.id===id;})[0];if(!p)return;
   var pv=pt(e),pw=W(pv[0],pv[1]);var bs=p.t==='ball'?propBall(p,S.frames[S.cur],frameView(S.frames[S.cur]).pos):{x:p.x,y:p.y};if(p.t==='ball')propPb(S.frames[S.cur],p.id,{x:bs.x,y:bs.y,hold:null});selProp=id;pdrag={id:id,dx:bs.x-pw[0],dy:bs.y-pw[1]};
   try{svg.setPointerCapture(e.pointerId);}catch(_){}
@@ -2736,11 +2747,11 @@ svg.addEventListener('pointerdown',function(e){
 svg.addEventListener('pointermove',function(e){
   if(!pdrag)return;e.preventDefault();
   var p=S.props.filter(function(q){return q.id===pdrag.id;})[0];if(!p)return;
-  var pv=pt(e),pw=W(pv[0],pv[1]),c=clampW(pw[0]+pdrag.dx,pw[1]+pdrag.dy);if(p.t==='ball')propPb(S.frames[S.cur],p.id,{x:c[0],y:c[1],hold:null});else{p.x=c[0];p.y=c[1];}drawProps();
+  var pv=pt(e),pw=W(pv[0],pv[1]),c=clampW(pw[0]+pdrag.dx,pw[1]+pdrag.dy);if(p.t==='ball')propPb(S.frames[S.cur],p.id,{x:c[0],y:c[1],hold:null});else{p.x=c[0];p.y=c[1];}drawProps();drawTrails();
 });
 function endProp(){if(!pdrag)return;var p=S.props.filter(function(q){return q.id===pdrag.id;})[0];
   if(p&&p.t==='ball'){var f=S.frames[S.cur],st=propState(p,f),best=null,bd=1.7;ALL.forEach(function(id){if(defHidden(id))return;var q=f.pos[id],d=Math.hypot(q[0]-st.x,q[1]-st.y);if(d<bd){bd=d;best=id;}});propPb(f,p.id,{x:st.x,y:st.y,hold:best});}
-  pdrag=null;save();drawProps();}
+  pdrag=null;save();drawProps();drawTrails();}
 svg.addEventListener('pointerup',endProp);svg.addEventListener('pointercancel',endProp);
 
 function pathName(id){try{return tok[id].t.textContent;}catch(e){return id;}}
