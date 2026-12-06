@@ -1101,6 +1101,37 @@ body.iwork #sessBanner{display:none!important}
 .ivt .x{border:0;background:#7992CC;color:#0e2347;border-radius:50%;width:28px;height:28px;font-weight:800;cursor:pointer}
 .ivnote{font-size:13px;opacity:.85;margin:0}
 
+#seqPage{display:none;gap:10px;color:#fff}
+body.qwork #seqPage{display:grid}
+body.qwork .wrap>*:not(#seqPage){display:none!important}
+body.qwork #sessBanner{display:none!important}
+#seqPage .snav .vsact{background:#fff;color:#143466}
+.sqgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;align-items:start}
+@media(max-width:860px){.sqgrid{grid-template-columns:1fr}}
+.sqbox{background:linear-gradient(100deg,#143466,#1c3f8c 60%,#3a5caf);border:1px solid rgba(121,146,204,.55);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.sqbox h3{margin:0;font:800 18px var(--disp);text-transform:uppercase}
+#sqVid{width:100%;max-height:46vh;background:#000;border-radius:10px}
+.sqteam,.sqact{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sqteam .vb.on,.sqact .vb.on{background:#fff}
+.sqact .vb{min-height:46px;font-size:15px}
+.sqact .vb.pk{background:#ed1680;color:#fff}
+.sqclip{display:flex;gap:8px;align-items:center;font-size:13px;flex-wrap:wrap}
+.sqclip input[type=number]{width:60px;border-radius:8px;border:0;min-height:34px;padding:0 6px}
+.sqf{display:flex;flex-wrap:wrap;gap:6px}
+.sqf select,.sqf input{border-radius:8px;border:0;min-height:38px;padding:0 8px;min-width:0;background:#fff;color:#143466;font-weight:700}
+.sqt td:nth-child(2){white-space:nowrap}
+.sqf input{flex:1;min-width:120px}
+.sqtw{overflow:auto;max-height:62vh;border-radius:10px}
+.sqt{width:100%;border-collapse:collapse;font-size:14px}
+.sqt th{position:sticky;top:0;background:#0e2347;text-align:left;padding:7px 8px;cursor:pointer;white-space:nowrap}
+.sqt td{padding:6px 8px;border-top:1px solid rgba(255,255,255,.12);vertical-align:middle}
+.sqt tr.on td{background:rgba(255,212,59,.22)}
+.sqt tr:hover td{background:rgba(255,255,255,.08)}
+.sqt .tm{border:0;border-radius:8px;background:#7992CC;color:#0e2347;font-weight:800;padding:4px 9px;cursor:pointer}
+.sqt .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#5576C6;margin-right:5px}.sqt .dot.t2{background:#ed1680}.sqt .dot.t0{background:#999}
+.sqt .x{border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer}
+.sqt .ks{font-size:11px;opacity:.7}
+.sqplay{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 #statPage{display:none;gap:10px;color:#fff}
 body.awork #statPage{display:grid}
 body.awork .wrap>*:not(#statPage){display:none!important}
@@ -1292,10 +1323,10 @@ body.desktop .btn:hover,body.desktop .seg button:hover{filter:brightness(1.08)}
 body.desktop ::-webkit-scrollbar{width:12px;height:12px}
 body.desktop ::-webkit-scrollbar-thumb{background:rgba(121,146,204,.6);border-radius:8px;border:3px solid transparent;background-clip:content-box}
 @media(min-width:1200px){
- body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork) .wrap{grid-template-columns:minmax(360px,420px) minmax(0,1fr);align-items:start;column-gap:16px}
- body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork) .wrap>*{grid-column:1;min-width:0}
- body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork) .wrap>#mainHead,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork) .wrap>#sub,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork) .wrap>.snav,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork) .wrap>.vwnav{grid-column:1/-1}
- body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork) .wrap>#stage{grid-column:2;grid-row:2/span 12;position:sticky;top:10px;align-self:start}
+ body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork) .wrap{grid-template-columns:minmax(360px,420px) minmax(0,1fr);align-items:start;column-gap:16px}
+ body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork) .wrap>*{grid-column:1;min-width:0}
+ body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork) .wrap>#mainHead,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork) .wrap>#sub,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork) .wrap>.snav,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork) .wrap>.vwnav{grid-column:1/-1}
+ body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork) .wrap>#stage{grid-column:2;grid-row:2/span 12;position:sticky;top:10px;align-self:start}
  body.desktop:not(.hwork) #board{max-height:calc(100vh - 110px)}
 }
 @media(min-width:1500px){
@@ -1397,7 +1428,7 @@ svg#board>rect{fill:transparent!important}
 </style>
 
 <div class="wrap">
-  <div class="vwnav" id="vwNav"><a class="btn" href="#page=home">&#127968; Accueil</a><a class="btn" id="vwBack" href="#page=main">&larr; Retour au tableau</a><strong>Page de travail vidéo</strong><a class="btn vsact" href="#page=video">&#9986; Découpage vidéo</a><a class="btn" href="#page=vstat">&#128202; Analyse vidéo stat</a><span class="grow"></span><a class="btn" href="#page=vlib" id="vwToLib">&#127910; Vidéothèque</a></div>
+  <div class="vwnav" id="vwNav"><a class="btn" href="#page=home">&#127968; Accueil</a><a class="btn" id="vwBack" href="#page=main">&larr; Retour au tableau</a><strong>Page de travail vidéo</strong><a class="btn vsact" href="#page=video">&#9986; Découpage vidéo</a><a class="btn" href="#page=vseq">&#127902; Séquenceur vidéo</a><a class="btn" href="#page=vstat">&#128202; Analyse vidéo stat</a><span class="grow"></span><a class="btn" href="#page=vlib" id="vwToLib">&#127910; Vidéothèque</a></div>
   <div class="snav" id="bNav"><a class="btn" href="#page=home">&#127968; Accueil</a><strong>Bibliothèque tactique</strong><span class="grow"></span><a class="btn" href="#page=main">&#9998; Créer un schéma</a></div>
   <header class="snav" id="mainHead"><a class="btn" href="#page=home">&#127968; Accueil</a><strong id="h1">Tableau tactique handball</strong><span class="grow"></span><span id="jumpVN" hidden></span></header>
   <p class="sub" id="sub"></p>
@@ -1426,8 +1457,35 @@ svg#board>rect{fill:transparent!important}
     <div class="panel" style="display:grid;gap:10px"><div class="libhead"><h2>Choisis la séance à lancer</h2></div><div class="hrow" id="fList"></div></div>
   </section>
 
+  <section id="seqPage" aria-label="Séquenceur vidéo">
+    <div class="snav"><a class="btn" href="#page=home">&#127968; Accueil</a><a class="btn" href="#page=video">&#9986; Découpage vidéo</a><a class="btn vsact" href="#page=vseq">&#127902; Séquenceur vidéo</a><a class="btn" href="#page=vstat">&#128202; Analyse vidéo stat</a><a class="btn" href="#page=vlib">&#127910; Vidéothèque</a></div>
+    <div class="sqgrid">
+      <div class="sqbox">
+        <h3>Séquençage de la vidéo</h3>
+        <label class="vsdrop" id="sqDrop" for="sqFile"><input type="file" id="sqFile" accept="video/*" hidden><span>Touche ici pour choisir la vidéo du match (elle reste sur ton appareil)</span></label>
+        <video id="sqVid" playsinline preload="metadata" hidden></video>
+        <div class="vsctl" id="sqCtl" hidden>
+          <input type="range" id="sqSeek" min="0" max="1000" value="0" aria-label="Position dans la vidéo">
+          <div class="vsruler" id="sqRuler"></div>
+          <div class="vsbtns"><button type="button" class="vb" id="sqB5">&#9198; &minus;5 s</button><button type="button" class="vb" id="sqBf">&#9664;|</button><button type="button" class="vb big" id="sqPlay">&#9654;</button><button type="button" class="vb" id="sqFf">|&#9654;</button><button type="button" class="vb" id="sqF5">+5 s &#9197;</button><button type="button" class="vb" id="sqRate">×1</button><span class="vst" id="sqTime">0:00</span></div>
+        </div>
+        <div class="vsph"><b>⚑ Marquer une séquence à l’instant de la vidéo</b></div>
+        <div class="sqteam" id="sqTeam"></div>
+        <div class="sqact" id="sqAct"></div>
+        <div class="vsmk"><input type="text" id="sqNote" placeholder="Note ou action personnalisée (optionnel)"><button type="button" class="vb pk" id="sqAdd" style="background:#ed1680;color:#fff">&#9873; Marquer</button></div>
+        <p class="vsnote" id="sqMsg">Choisis l’équipe et touche une action pendant la lecture : la séquence est repérée à cet instant. Sans besoin de faire les stats.</p>
+      </div>
+      <div class="sqbox">
+        <h3>Toutes les séquences</h3>
+        <div class="sqf"><select id="sqFA" aria-label="Filtrer par action"></select><select id="sqFT" aria-label="Filtrer par équipe"></select><select id="sqFS" aria-label="Source"><option value="">Stats + marqueurs</option><option value="ev">Actions des stats</option><option value="mk">Marqueurs du séquenceur</option></select><input type="search" id="sqFQ" placeholder="Rechercher (joueuse, détail…)"></div>
+        <div class="sqclip"><span>Lecture à la suite : </span><label>avant <input type="number" id="sqPre" min="0" max="30" value="4"> s</label><label>après <input type="number" id="sqPost" min="1" max="60" value="4"> s</label></div>
+        <div class="sqplay"><button type="button" class="vb" id="sqPlayAll">&#9654; Lire la sélection à la suite</button><button type="button" class="vb" id="sqStop" hidden>&#9632; Arrêter</button><span class="vsnote" id="sqCnt"></span></div>
+        <div class="sqtw"><table class="sqt" id="sqT"></table></div>
+      </div>
+    </div>
+  </section>
   <section id="statPage" aria-label="Analyse vidéo stat">
-    <div class="snav"><a class="btn" href="#page=home">&#127968; Accueil</a><a class="btn" href="#page=video">&#9986; Découpage vidéo</a><a class="btn vsact" href="#page=vstat">&#128202; Analyse vidéo stat</a><a class="btn" href="#page=vlib">&#127910; Vidéothèque</a><strong>Analyse vidéo stat</strong></div>
+    <div class="snav"><a class="btn" href="#page=home">&#127968; Accueil</a><a class="btn" href="#page=video">&#9986; Découpage vidéo</a><a class="btn" href="#page=vseq">&#127902; Séquenceur vidéo</a><a class="btn vsact" href="#page=vstat">&#128202; Analyse vidéo stat</a><a class="btn" href="#page=vlib">&#127910; Vidéothèque</a><strong>Analyse vidéo stat</strong></div>
     <div class="vsgrid">
       <div class="vsteam" id="vsT1"></div>
       <div class="vscenter">
@@ -1441,7 +1499,7 @@ svg#board>rect{fill:transparent!important}
           <div class="vsmk"><input type="text" id="vsMkN" placeholder="Nom du marqueur (optionnel)"><button type="button" class="vb" id="vsMkAdd">&#9873; Marqueur</button></div>
           <div class="vsmks" id="vsMks"></div>
         </div>
-        <div class="vstools"><button type="button" class="btn" id="vsEdit">&#9998; Éditer les lignes de stats</button><button type="button" class="btn" id="vsPdf">&#128196; Rapport PDF du match</button><button type="button" class="btn" id="vsUndo">&#8630; Annuler la dernière action</button><button type="button" class="btn" id="vsCsv">&#11015; Exporter CSV (Excel)</button><button type="button" class="btn" id="vsCsvP">&#11015; CSV bilan joueuses</button><button type="button" class="btn" id="vsNew">&#8635; Nouvelle analyse</button></div><p class="vsnote vskeys">⌨ Clavier : Espace lecture · ←/→ ±2 s (Maj ±5 s) · , . image par image · 1–9 joueuse équipe 1 (Maj+chiffre équipe 2) · Q/W/X possession · M repère · U ou Ctrl+Z annuler</p>
+        <div class="vstools"><a class="btn pinkb" href="#page=vseq" id="vsToSeq" style="background:#ed1680;color:#fff">&#127902; Retour au séquenceur (toutes les séquences)</a><button type="button" class="btn" id="vsEdit">&#9998; Éditer les lignes de stats</button><button type="button" class="btn" id="vsPdf">&#128196; Rapport PDF du match</button><button type="button" class="btn" id="vsUndo">&#8630; Annuler la dernière action</button><button type="button" class="btn" id="vsCsv">&#11015; Exporter CSV (Excel)</button><button type="button" class="btn" id="vsCsvP">&#11015; CSV bilan joueuses</button><button type="button" class="btn" id="vsNew">&#8635; Nouvelle analyse</button></div><p class="vsnote vskeys">⌨ Clavier : Espace lecture · ←/→ ±2 s (Maj ±5 s) · , . image par image · 1–9 joueuse équipe 1 (Maj+chiffre équipe 2) · Q/W/X possession · M repère · U ou Ctrl+Z annuler</p>
         <p class="vsnote" id="vsNote"></p>
       </div>
       <div class="vsteam t2" id="vsT2"></div>
@@ -5185,7 +5243,7 @@ $('#fsLibClose').addEventListener('click',closeFsLib);
   }
   function apply(){
     var vw=/^#page=video/.test(location.hash||'');
-    document.body.classList.toggle('vwork',vw);vwHost(vw);document.body.classList.toggle('zwork',/^#page=vlib/.test(location.hash||''));document.body.classList.toggle('bwork',/^#page=biblio/.test(location.hash||''));document.body.classList.toggle('ywork',/^#page=bibses/.test(location.hash||''));document.body.classList.toggle('cwork',/^#page=cal/.test(location.hash||''));if(window.__calShow)window.__calShow();if(window.__bsShow)window.__bsShow();var hh=location.hash||'';var hm=/^#page=home/.test(hh)||((hh===''||hh==='#')&&!/[?&]s=/.test(location.search||''));document.body.classList.toggle('hwork',hm);document.body.classList.toggle('twork',/^#page=terrain/.test(hh));document.body.classList.toggle('pwork',/^#page=pma/.test(hh));document.body.classList.toggle('iwork',/^#page=indiv/.test(hh));document.body.classList.toggle('kwork',/^#page=tests/.test(hh));document.body.classList.toggle('awork',/^#page=vstat/.test(hh));document.body.classList.toggle('lwork',/^#page=live/.test(hh));document.body.classList.toggle('ework',/^#page=phys/.test(hh));document.body.classList.toggle('fwork',/^#page=ptest/.test(hh));document.body.classList.toggle('gwork',/^#page=(vift|vma)/.test(hh));if(window.__phShow)window.__phShow();if(window.__bpShow)window.__bpShow();if(window.__lvShow)window.__lvShow();if(window.__vsShow)window.__vsShow();if(window.__tsShow)window.__tsShow();if(window.__ivShow)window.__ivShow();if(window.__pmaShow)window.__pmaShow();if(window.__fieldShow)window.__fieldShow();
+    document.body.classList.toggle('vwork',vw);vwHost(vw);document.body.classList.toggle('zwork',/^#page=vlib/.test(location.hash||''));document.body.classList.toggle('bwork',/^#page=biblio/.test(location.hash||''));document.body.classList.toggle('ywork',/^#page=bibses/.test(location.hash||''));document.body.classList.toggle('cwork',/^#page=cal/.test(location.hash||''));if(window.__calShow)window.__calShow();if(window.__bsShow)window.__bsShow();var hh=location.hash||'';var hm=/^#page=home/.test(hh)||((hh===''||hh==='#')&&!/[?&]s=/.test(location.search||''));document.body.classList.toggle('hwork',hm);document.body.classList.toggle('twork',/^#page=terrain/.test(hh));document.body.classList.toggle('pwork',/^#page=pma/.test(hh));document.body.classList.toggle('iwork',/^#page=indiv/.test(hh));document.body.classList.toggle('kwork',/^#page=tests/.test(hh));document.body.classList.toggle('awork',/^#page=vstat/.test(hh));document.body.classList.toggle('qwork',/^#page=vseq/.test(hh));if(window.__sqShow)window.__sqShow();document.body.classList.toggle('lwork',/^#page=live/.test(hh));document.body.classList.toggle('ework',/^#page=phys/.test(hh));document.body.classList.toggle('fwork',/^#page=ptest/.test(hh));document.body.classList.toggle('gwork',/^#page=(vift|vma)/.test(hh));if(window.__phShow)window.__phShow();if(window.__bpShow)window.__bpShow();if(window.__lvShow)window.__lvShow();if(window.__vsShow)window.__vsShow();if(window.__tsShow)window.__tsShow();if(window.__ivShow)window.__ivShow();if(window.__pmaShow)window.__pmaShow();if(window.__fieldShow)window.__fieldShow();
     document.body.classList.toggle('swork',/^#page=seance/.test(location.hash||''));
     document.body.classList.toggle('xwork',/^#page=exo/.test(location.hash||''));
     if(window.__sessShow)window.__sessShow();
@@ -7433,9 +7491,15 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     var b=$('#vsBar');b.innerHTML='';[[1,'#3A5CAF',p1],[2,'#ed1680',p2]].forEach(function(x){var i=el('i');i.style.width=x[2]+'%';i.style.background=x[1];b.appendChild(i);});}
   $('#vsP1').onclick=function(){setPos(1);};$('#vsP2').onclick=function(){setPos(2);};$('#vsP0').onclick=function(){setPos(0);};
   function all(){panel(1);panel(2);ruler();marks();logv();posUi();}
+  var sq=$('#sqVid');
+  function attach(){
+    if(!url)return;
+    if(vid.getAttribute('src')!==url){vid.src=url;}vid.hidden=false;$('#vsCtl').hidden=false;$('#vsDrop').style.display='none';
+    if(sq.getAttribute('src')!==url){sq.src=url;}sq.hidden=false;$('#sqCtl').hidden=false;$('#sqDrop').style.display='none';
+  }
   function load(f){
-    if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);vid.src=url;vid.hidden=false;$('#vsCtl').hidden=false;$('#vsDrop').style.display='none';
-    cur.vn=f.name;sv();$('#vsNote').textContent='Vidéo : '+f.name;
+    if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);attach();
+    cur.vn=f.name;sv();$('#vsNote').textContent='Vidéo : '+f.name;$('#sqMsg').textContent='Vidéo : '+f.name+' — partagée avec la page Analyse vidéo stat.';
   }
   $('#vsFile').onchange=function(){if(this.files&&this.files[0])load(this.files[0]);};
   vid.addEventListener('loadedmetadata',ruler);
@@ -7588,8 +7652,97 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
       pv._blob=blob;pv._name='Analyse-match.pdf';$('#pvTitle').textContent='Rapport d’analyse du match';pv.hidden=false;
     }catch(err){flash('PDF impossible : '+(err&&err.message||'erreur'));}
     b.disabled=false;b.innerHTML=lab;};
-  window.__vsShow=function(){if(!/^#page=vstat/.test(location.hash||''))return;all();if(cur.vn&&!vid.getAttribute('src'))$('#vsNote').textContent='Dernière vidéo : '+cur.vn+' (à rouvrir pour reprendre la lecture ; tes actions sont gardées).';};
+  /* ===== séquenceur vidéo ===== */
+  var SQA=['Tir','Perte de balle','Défense','Gardienne','Sanction','Temps fort','À revoir'],sqTeam=1,sqSort={k:'t',d:1},sqPlay=null,sqSel=null;
+  function sqNow(){return sq.getAttribute('src')?sq.currentTime:0;}
+  function sqRows(){
+    var rows=[];
+    cur.ev.forEach(function(e){rows.push({k:'ev',o:e,t:e.t,team:e.team,a:e.p[0]||'',d:e.p.slice(1).join(' › '),pl:e.pl||''});});
+    cur.mk.forEach(function(m){rows.push({k:'mk',o:m,t:m.t,team:m.team||0,a:m.a||'Marqueur',d:(m.a?(m.dn||''):(m.n||'')),pl:''});});
+    return rows;
+  }
+  function sqFiltered(){
+    var fa=$('#sqFA').value,ft=$('#sqFT').value,fs=$('#sqFS').value,q=$('#sqFQ').value.trim().toLowerCase();
+    var rows=sqRows().filter(function(r){
+      if(fa&&r.a!==fa)return false;if(ft&&String(r.team)!==ft)return false;if(fs&&r.k!==fs)return false;
+      if(q&&(r.a+' '+r.d+' '+r.pl).toLowerCase().indexOf(q)<0)return false;return true;});
+    var k=sqSort.k,d=sqSort.d;
+    rows.sort(function(x,y){var a=k==='t'?x.t:(k==='team'?x.team:(x[k]||'')),b=k==='t'?y.t:(k==='team'?y.team:(y[k]||''));
+      var c=(typeof a==='number')?a-b:String(a).localeCompare(String(b),'fr');return (c||x.t-y.t)*d;});
+    return rows;
+  }
+  function sqTeamName(t){return t===1?cur.n1:(t===2?cur.n2:'—');}
+  function sqUi(){
+    var T=$('#sqTeam');T.innerHTML='';
+    [[1,cur.n1],[2,cur.n2],[0,'Sans équipe']].forEach(function(x){var b=el('button','vb'+(sqTeam===x[0]?' on':''),x[1]);b.type='button';b.onclick=function(){sqTeam=x[0];sqUi();};T.appendChild(b);});
+    var A=$('#sqAct');A.innerHTML='';
+    SQA.forEach(function(a){var b=el('button','vb',a);b.type='button';b.onclick=function(){sqAdd(a);};A.appendChild(b);});
+    var fa=$('#sqFA'),fv=fa.value,set={};sqRows().forEach(function(r){set[r.a]=1;});SQA.forEach(function(a){set[a]=1;});
+    fa.innerHTML='<option value="">Toutes les actions</option>';Object.keys(set).sort().forEach(function(a){var o=el('option',null,a);o.value=a;fa.appendChild(o);});fa.value=set[fv]?fv:'';
+    var ftS=$('#sqFT'),tv=ftS.value;ftS.innerHTML='';[['','Les deux équipes'],['1',cur.n1],['2',cur.n2],['0','Sans équipe']].forEach(function(x){var o=el('option',null,x[1]);o.value=x[0];ftS.appendChild(o);});ftS.value=tv;
+    sqTable();sqRuler();
+  }
+  function sqTable(){
+    var t=$('#sqT');t.innerHTML='';var rows=sqFiltered();
+    var th=el('tr');[['t','Temps'],['team','Équipe'],['a','Action'],['d','Détail'],['',''] ].forEach(function(c){var h=el('th',null,c[1]+(sqSort.k===c[0]&&c[0]?(sqSort.d>0?' ▲':' ▼'):''));if(c[0])h.onclick=function(){if(sqSort.k===c[0])sqSort.d=-sqSort.d;else{sqSort.k=c[0];sqSort.d=1;}sqTable();};th.appendChild(h);});t.appendChild(th);
+    rows.forEach(function(r){
+      var tr=el('tr',sqSel===r.o?'on':''),c1=el('td'),b=el('button','tm',fmt2(r.t));b.type='button';b.onclick=function(){sqSel=r.o;sqGo(r.t);sqTable();};c1.appendChild(b);tr.appendChild(c1);
+      var c2=el('td');c2.appendChild(el('span','dot t'+r.team));c2.appendChild(document.createTextNode(sqTeamName(r.team)));tr.appendChild(c2);
+      tr.appendChild(el('td',null,r.a));
+      var c4=el('td',null,r.d+(r.pl?' · '+r.pl:''));if(r.k==='ev'){c4.appendChild(el('div','ks','stats'));}tr.appendChild(c4);
+      var c5=el('td');if(r.k==='mk'){var x=el('button','x','×');x.type='button';x.title='Supprimer ce marqueur';x.onclick=function(){cur.mk.splice(cur.mk.indexOf(r.o),1);sv();sqUi();};c5.appendChild(x);}tr.appendChild(c5);
+      t.appendChild(tr);});
+    $('#sqCnt').textContent=rows.length+' séquence'+(rows.length>1?'s':'')+(rows.length?'':' — ajoute-en avec les boutons d’action');
+  }
+  function sqRuler(){
+    var r=$('#sqRuler');r.innerHTML='';var d=sq.duration;if(!d||!isFinite(d))return;
+    sqFiltered().forEach(function(o){var i=el('i',o.k==='mk'?'mk':(o.team===2?'t2':''));i.style.left=(o.t/d*100)+'%';i.title=fmt2(o.t)+' '+o.a+' '+o.d;i.onclick=function(){sqGo(o.t);};r.appendChild(i);});
+  }
+  function sqPre(){return Math.max(0,+$('#sqPre').value||0);}
+  function sqPost(){return Math.max(1,+$('#sqPost').value||4);}
+  function sqGo(t){if(!sq.getAttribute('src')){$('#sqMsg').textContent='Choisis d’abord la vidéo pour lire cette séquence.';return;}sq.currentTime=Math.max(0,t-sqPre());sq.play();}
+  function sqAdd(a){
+    if(!sq.getAttribute('src')){$('#sqMsg').textContent='Choisis d’abord la vidéo du match.';return;}
+    var note=$('#sqNote').value.trim(),act=a||note||'Marqueur';
+    cur.mk.push({t:Math.round(sqNow()*10)/10,n:(a&&note?note:(a?'':'')),a:act,team:sqTeam});
+    cur.mk[cur.mk.length-1].n=(act+(a&&note?' · '+note:''))+(sqTeam?' · '+sqTeamName(sqTeam):'');
+    cur.mk[cur.mk.length-1].dn=a&&note?note:'';
+    $('#sqNote').value='';sv();sqUi();flash('⚑ '+act+' · '+fmt2(sqNow()));
+  }
+  function sqStopPlay(){sqPlay=null;$('#sqStop').hidden=true;}
+  function sqNext(){
+    if(!sqPlay)return;var r=sqPlay.rows[sqPlay.i];if(!r){sqStopPlay();sq.pause();return;}
+    sqSel=r.o;sq.currentTime=Math.max(0,r.t-sqPre());sq.play();sqTable();$('#sqMsg').textContent='Séquence '+(sqPlay.i+1)+' / '+sqPlay.rows.length+' — '+r.a+' '+r.d;
+  }
+  $('#sqPlayAll').onclick=function(){
+    if(!sq.getAttribute('src')){$('#sqMsg').textContent='Choisis d’abord la vidéo.';return;}
+    var rows=sqFiltered().sort(function(a,b){return a.t-b.t;});if(!rows.length){$('#sqMsg').textContent='Aucune séquence dans cette sélection.';return;}
+    sqPlay={rows:rows,i:0};$('#sqStop').hidden=false;sqNext();};
+  $('#sqStop').onclick=function(){sqStopPlay();sq.pause();};
+  sq.addEventListener('timeupdate',function(){
+    var d=sq.duration||0;$('#sqTime').textContent=fmt2(sq.currentTime)+' / '+fmt2(d);if(d)$('#sqSeek').value=sq.currentTime/d*1000;
+    if(sqPlay){var r=sqPlay.rows[sqPlay.i];if(r&&sq.currentTime>=r.t+sqPost()){sqPlay.i++;sqNext();}}});
+  sq.addEventListener('loadedmetadata',sqRuler);
+  sq.addEventListener('play',function(){$('#sqPlay').innerHTML='&#10074;&#10074;';});
+  sq.addEventListener('pause',function(){$('#sqPlay').innerHTML='&#9654;';});
+  $('#sqFile').onchange=function(){if(this.files&&this.files[0])load(this.files[0]);};
+  $('#sqSeek').oninput=function(){var d=sq.duration||0;sq.currentTime=this.value/1000*d;};
+  $('#sqPlay').onclick=function(){if(sq.paused)sq.play();else sq.pause();};
+  function sqJump(d){sq.currentTime=Math.max(0,Math.min(sq.duration||1e9,sq.currentTime+d));}
+  $('#sqB5').onclick=function(){sqJump(-5);};$('#sqF5').onclick=function(){sqJump(5);};
+  $('#sqBf').onclick=function(){sq.pause();sqJump(-0.04);};$('#sqFf').onclick=function(){sq.pause();sqJump(0.04);};
+  var sqRs=[1,0.5,0.25,2],sqRi=0;$('#sqRate').onclick=function(){sqRi=(sqRi+1)%sqRs.length;sq.playbackRate=sqRs[sqRi];this.textContent='×'+sqRs[sqRi];};
+  $('#sqAdd').onclick=function(){sqAdd('');};
+  $('#sqFA').onchange=$('#sqFT').onchange=$('#sqFS').onchange=function(){sqTable();sqRuler();};
+  $('#sqFQ').oninput=function(){sqTable();sqRuler();};
+  document.addEventListener('keydown',function(e){if(!document.body.classList.contains('qwork')||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.code==='Space'){e.preventDefault();$('#sqPlay').click();}else if(e.key==='ArrowLeft')sqJump(e.shiftKey?-5:-2);else if(e.key==='ArrowRight')sqJump(e.shiftKey?5:2);
+    else if(e.code==='KeyM'){sqAdd('');}});
+  window.__sqShow=function(){if(!/^#page=vseq/.test(location.hash||''))return;attach();sqUi();if(cur.vn&&!sq.getAttribute('src'))$('#sqMsg').textContent='Dernière vidéo : '+cur.vn+' (à rouvrir pour reprendre la lecture ; tes séquences et actions sont gardées).';};
+  window.__vsShow=function(){attach();if(!/^#page=vstat/.test(location.hash||''))return;all();if(cur.vn&&!vid.getAttribute('src'))$('#vsNote').textContent='Dernière vidéo : '+cur.vn+' (à rouvrir pour reprendre la lecture ; tes actions sont gardées).';};
   window.__vsShow();
+  window.__sqShow();
 })();
 
 /* ===== vidéo instantanée (direct différé, ralenti, replay, clip) ===== */
