@@ -643,6 +643,46 @@ body.jwork #sessBanner{display:none!important}
 #pjZoom{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:12px}
 #pjZoom[hidden]{display:none}#pjZoom .pjsvg{max-height:92vh;max-width:96vw;width:auto;border-radius:10px}#pjZoom .pjnum{display:none}
 @media(max-width:700px){#pjPage .pjmain{grid-template-columns:1fr}#pjPage .pjmain.notxt .pjtx{grid-template-columns:1fr}}
+#pjPage .pjhero{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(100deg,var(--p-d0),var(--p-d2));border-bottom:4px solid var(--p-ac)}
+#pjPage .pjhero h2{margin:0;color:#fff;font:800 clamp(20px,3.6vw,32px) system-ui}#pjPage .pjhero p{margin:4px 0 0;opacity:.85}
+#pjPage .pjidx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#pjPage .pjcard{position:relative;display:grid;gap:8px;align-content:start;padding:16px;border-radius:18px;background:linear-gradient(160deg,var(--p-d3),var(--p-d2) 70%);border:1px solid rgba(121,146,204,.5);box-shadow:0 4px 16px rgba(0,0,0,.3)}
+#pjPage .pjch{display:flex;align-items:center;justify-content:space-between}
+#pjPage .pjch svg{width:40px;height:40px;fill:none;stroke:var(--p-l1);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#pjPage .pjn{width:34px;height:34px;border-radius:50%;background:var(--p-ac);display:grid;place-items:center;font:800 18px system-ui}
+#pjPage .pjcard h3{margin:0;font:800 clamp(20px,2.6vw,26px) system-ui;font-style:italic;text-transform:uppercase}
+#pjPage .pjcard p{margin:0;font-size:14px;opacity:.88;line-height:1.35}
+#pjPage .pjchips{display:flex;flex-wrap:wrap;gap:6px}
+#pjPage .pjchips button{border:0;border-radius:10px;padding:6px 10px;font:600 12px system-ui;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+#pjPage .pjopen{justify-self:start;border:0;border-radius:12px;padding:10px 16px;font:700 14px system-ui;background:var(--p-ac);color:#fff;cursor:pointer}
+#pjHead .pjs{background:var(--p-ac);flex:0 0 auto}
+#pjPage .pjmine{display:grid;gap:10px;padding:12px;border-radius:16px;background:rgba(0,0,0,.25);border:1px dashed rgba(255,255,255,.35)}
+#pjPage .pjmh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#pjPage .pjmh h3{margin:0;font:700 16px system-ui}
+#pjPage .pjmb{display:flex;gap:8px;flex-wrap:wrap}
+#pjPage .pjadd{border:0;border-radius:12px;padding:11px 16px;font:700 14px system-ui;background:var(--p-ac);color:#fff;cursor:pointer}
+#pjPage .pjghost{border:1px solid rgba(255,255,255,.4);border-radius:12px;padding:10px 14px;font:600 13px system-ui;background:transparent;color:#fff;cursor:pointer}
+#pjPage .pjhint{margin:0;opacity:.8;font-size:13px}
+#pjPage .pjit{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:10px;align-items:start}
+#pjPage .pjitf{margin:0;border-radius:10px;overflow:hidden;border:2px solid rgba(255,255,255,.35);background:var(--p-d0);cursor:zoom-in}
+#pjPage .pjitf svg{display:block;width:100%;height:auto}
+#pjPage .pjitf figcaption{padding:6px 10px;font:700 13px system-ui}
+#pjPage .pjitt{min-height:120px;background:var(--p-d0);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;outline:none}
+#pjPage .pjitt:empty:before{content:attr(data-ph);opacity:.5}
+#pjPage .pjitt:focus{border-color:var(--p-ac)}
+#pjPage .pjitc{display:grid;gap:6px}
+#pjPage .pjitc button{width:38px;height:38px;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-size:16px;cursor:pointer}
+#pjPick{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:12px}
+#pjPick[hidden]{display:none}
+#pjPick .pjpk{width:min(920px,100%);max-height:90vh;overflow:auto;background:var(--p-d1);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:14px;display:grid;gap:10px;color:#fff}
+#pjPick .pjpkh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#pjPick .pjpkh button{border:0;border-radius:10px;width:38px;height:38px;background:rgba(255,255,255,.15);color:#fff;font-size:18px}
+#pjPick input{padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:#fff;font-size:16px}
+#pjPick .pjpkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+#pjPick .pjpc{display:grid;gap:6px;text-align:left;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font:600 13px system-ui}
+#pjPick .pjpt svg{display:block;width:100%;height:auto;border-radius:8px}
+#pjPage .pjpe,#pjPick .pjpe{margin:0;opacity:.8}
+@media(max-width:700px){#pjPage .pjidx{grid-template-columns:1fr}#pjPage .pjit{grid-template-columns:1fr}#pjPage .pjitc{display:flex}}
 #ptHub,#beepPage{display:none;gap:12px;color:#fff}
 body.fwork #ptHub,body.gwork #beepPage{display:grid}
 body.fwork .wrap>*:not(#ptHub),body.gwork .wrap>*:not(#beepPage){display:none!important}
@@ -1253,7 +1293,7 @@ body.awork #sessBanner{display:none!important}
 .vsman{display:flex;gap:6px;flex-wrap:wrap}.vsman input{flex:1 1 100px;min-width:0;border-radius:8px;border:0;padding:0 8px;min-height:38px}
 @media(max-width:1000px){.vsgrid{grid-template-columns:1fr 1fr}.vscenter{grid-column:1/3;grid-row:1}}
 @media(max-width:620px){.vsgrid{grid-template-columns:1fr}.vscenter{grid-column:1}}
-body.hwork:not(.phone) .hgrid2>.ht2:nth-child(n+4):not(.hterr){grid-column:span 2}
+body.hwork:not(.phone) .hgrid2>.ht2:nth-child(n+4):not(.hterr){grid-column:span 3;min-height:0}
 
 #livePage{display:none;position:fixed;inset:0;z-index:110;background:#000;color:#fff;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body.lwork #livePage{display:block}
@@ -1511,10 +1551,11 @@ svg#board>rect{fill:transparent!important}
   </section>
 
   <section id="pjPage" aria-label="Projet de jeu">
-    <div class="snav"><a class="btn" href="#page=home">&#127968; Accueil</a><strong>Projet de jeu &laquo;&nbsp;Jeunes Félines&nbsp;&raquo;</strong><span class="grow"></span><a class="btn" href="#page=main">&#9998; Créer un schéma</a></div>
+    <div class="snav"><a class="btn" href="#page=home">&#127968; Accueil</a><strong>Projet de jeu &laquo;&nbsp;Jeunes Félines&nbsp;&raquo;</strong><span class="grow"></span><button type="button" class="btn" id="pjIdx" hidden>&#9776; Sommaire</button><a class="btn" href="#page=main">&#9998; Créer un schéma</a></div>
     <div id="pjHead"></div>
     <div id="pjBody"></div>
     <div id="pjZoom" hidden></div>
+    <div id="pjPick" hidden></div>
   </section>
   <section id="fieldPage" aria-label="Mode terrain">
     <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><strong>Mode terrain</strong><span class="grow"></span><a class="btn" href="#page=seance">&#127947; Séances</a></div>
@@ -3996,6 +4037,7 @@ function writeLib(){
   catch(e){libHint("Impossible d'enregistrer dans ce navigateur. Utilise « Copier la bibliothèque » pour garder une copie.");return false;}
 }
 function byId(id){for(var i=0;i<LIB.length;i++){if(LIB[i].id===id)return LIB[i];}return null;}
+window.__tacLib=function(){return LIB.slice();};
 function snapshot(title,id){
   return {id:id||uid(),title:title,mode:S.mode,defense:S.defense,defLabels:S.defLabels.slice(),frames:clone(S.frames),paths:(function(){pathsBind();return S.paths.length>1?clone(S.paths):null;})(),pi:S.pi,updated:Date.now(),locked:false,dt:S.dt||0,extra:{AX:!!(S.extra&&S.extra.AX),GX:!!(S.extra&&S.extra.GX)},props:clone(S.props||[]),hide:clone(S.hide||{}),vt0:(S.vt0==null?null:S.vt0),vt1:(S.vt1==null?null:S.vt1)};
 }
@@ -6250,6 +6292,7 @@ document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastTap<3
     if(bx!=null){var bv=P(bx,by);E('circle',{cx:bv[0]+(f0.holder?1.0:0),cy:bv[1]-(f0.holder?.9:0),r:.55,fill:'#e8ff2a',stroke:'#1f3fbf','stroke-width':.15},svg);}
     return svg;
   }
+  window.__tacThumb=function(e){try{return thumb(e);}catch(_){return null;}};
   function thumbFor(e){
     if(e.drill2&&window.__drillThumb){var a1=e.drill?window.__drillThumb(e.drill):null,a2=window.__drillThumb(e.drill2);
       if(a1&&a2){var NSV='http://www.w3.org/2000/svg',v1=a1.getAttribute('viewBox').split(' ').map(Number),v2=a2.getAttribute('viewBox').split(' ').map(Number),g=1.2,H=Math.max(v1[3],v2[3]),W=v1[2]+g+v2[2],w=document.createElementNS(NSV,'svg');
@@ -8750,45 +8793,130 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
        'F;d 150 30;d 90 26;d 210 26;a 120 140;a 190 150;a 240 130;g 150 6;g 150 425;p 150 90 150 280;pc 40 120 40 200 40 300;pc 262 120 262 200 262 300;rd 150 120 150 60;rd 230 200 150 330']}
   ];
   /* ===== UI ===== */
-  var cur=0,GS=['Présentation','Défense','Transition','Attaque'];
-  function key(i){return 'hb-pj-'+i;}
-  function build(){
-    var h=$('#pjHead');if(!h)return;
-    h.innerHTML='';
-    GS.forEach(function(g){
-      var wrap=document.createElement('div');wrap.className='pjg';
-      var b=document.createElement('b');b.textContent=g;wrap.appendChild(b);
-      F.forEach(function(f,i){if(f.g!==g)return;var a=document.createElement('button');a.type='button';a.className='pjc';a.setAttribute('data-i',i);a.textContent=f.t.replace(/^(Défense 0-6 zone|Défense 0-6 fille à fille|Attaque) · /,'$1 ').replace('Défense 0-6 zone · ','').replace('Attaque · ','');a.onclick=function(){cur=i;show();};wrap.appendChild(a);});
-      h.appendChild(wrap);
+  var PARTS=[
+    ['Présentation','Le projet en bref et la dialectique : principes d’attaque contre zone et contre fille à fille.','M4 5h16v14H4zM8 9h8M8 13h5'],
+    ['Défense','0-6 zone, 0-6 fille à fille, supériorité et infériorité : principes et adaptations.','M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'],
+    ['Transition','Montée de balle, engagement rapide et repli défensif.','M3 12h14M13 6l6 6-6 6'],
+    ['Attaque','Supériorité, 7 contre 6, ouverture + entrée DC, YOYO, YOUGO, YAGO, entrée d’arrière, 2 pivots.','M5 19L19 5M9 5h10v10']
+  ];
+  var cur=0,part=null,U={ins:{},hide:{}};
+  function loadU(){try{var r=JSON.parse(localStorage.getItem('hb-pj-user')||'{}');if(r&&typeof r==='object'){U.ins=r.ins||{};U.hide=r.hide||{};}}catch(_){}}
+  function saveU(){try{localStorage.setItem('hb-pj-user',JSON.stringify(U));}catch(_){}}
+  loadU();
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function idxOf(g){var a=[];F.forEach(function(f,i){if(f.g===g)a.push(i);});return a;}
+  function lib(){try{return window.__tacLib?window.__tacLib():[];}catch(_){return [];}}
+  function thumbOf(e){try{return window.__tacThumb?window.__tacThumb(e):null;}catch(_){return null;}}
+  function shortT(f){return f.t.replace(/^Défense 0-6 (zone|fille à fille) · /,'').replace(/^Attaque · /,'').replace(/^Défense 0-6 zone$/,'0-6 zone');}
+  function zoomNode(n){var o=$('#pjZoom');o.innerHTML='';o.appendChild(n.cloneNode(true));o.hidden=false;}
+  function index(){
+    part=null;
+    $('#pjHead').innerHTML='';
+    var h='<div class="pjhero"><span class="pjar"></span><div><h2>Projet de jeu « Jeunes Félines »</h2><p>17 Félines · Défense, transition et attaque. Choisis un chapitre.</p></div></div><div class="pjidx">';
+    PARTS.forEach(function(P,k){
+      var ids=idxOf(P[0]);
+      h+='<div class="pjcard" data-p="'+k+'"><div class="pjch"><svg viewBox="0 0 24 24"><path d="'+P[2]+'"/></svg><span class="pjn">'+(k+1)+'</span></div><h3>'+P[0]+'</h3><p>'+P[1]+'</p><div class="pjchips">'+ids.map(function(i){return '<button type="button" data-i="'+i+'">'+esc(shortT(F[i]))+'</button>';}).join('')+'</div><button type="button" class="pjopen" data-p="'+k+'">Ouvrir le chapitre ›</button></div>';
     });
+    h+='</div>';
+    $('#pjBody').innerHTML=h;
+    Array.prototype.forEach.call(document.querySelectorAll('#pjBody .pjchips button'),function(b){b.onclick=function(e){e.stopPropagation();cur=+b.getAttribute('data-i');part=F[cur].g;show();};});
+    Array.prototype.forEach.call(document.querySelectorAll('#pjBody .pjopen'),function(b){b.onclick=function(){part=PARTS[+b.getAttribute('data-p')][0];cur=idxOf(part)[0];show();};});
+    var ib=$('#pjIdx');if(ib)ib.hidden=true;
+    window.scrollTo(0,0);
   }
-  function show(){
+  function heads(){
+    var hd=$('#pjHead');hd.innerHTML='';
+    var s=document.createElement('button');s.type='button';s.className='pjc pjs';s.textContent='☰ Sommaire';s.onclick=index;hd.appendChild(s);
+    var wrap=document.createElement('div');wrap.className='pjg';var b=document.createElement('b');b.textContent=part;wrap.appendChild(b);
+    idxOf(part).forEach(function(i){var a=document.createElement('button');a.type='button';a.className='pjc';a.setAttribute('data-i',i);a.textContent=shortT(F[i]);a.onclick=function(){cur=i;show();};wrap.appendChild(a);});
+    hd.appendChild(wrap);
+  }
+  function picker(f){
+    var o=$('#pjPick'),L=lib();
+    var h='<div class="pjpk"><div class="pjpkh"><b>Choisir un schéma de la bibliothèque tactique</b><button type="button" id="pjPkX">✕</button></div>';
+    if(!L.length)h+='<p class="pjpe">Ta bibliothèque tactique est vide. Enregistre d’abord un schéma depuis l’atelier tactique.</p>';
+    else h+='<input type="search" id="pjPkQ" placeholder="Rechercher un schéma…"><div class="pjpkg" id="pjPkG"></div>';
+    o.innerHTML=h+'</div>';o.hidden=false;
+    $('#pjPkX').onclick=function(){o.hidden=true;};
+    if(!L.length)return;
+    function fill(q){
+      var g=$('#pjPkG');g.innerHTML='';q=(q||'').toLowerCase();
+      L.forEach(function(e){
+        if(q&&(e.title||'').toLowerCase().indexOf(q)<0)return;
+        var c=document.createElement('button');c.type='button';c.className='pjpc';
+        var th=thumbOf(e);if(th){var w=document.createElement('div');w.className='pjpt';w.appendChild(th);c.appendChild(w);}
+        var t=document.createElement('span');t.textContent=e.title||'Sans titre';c.appendChild(t);
+        c.onclick=function(){var k=f.t;(U.ins[k]=U.ins[k]||[]).push({id:e.id,t:''});saveU();o.hidden=true;show(true);};
+        g.appendChild(c);
+      });
+      if(!g.firstChild)g.innerHTML='<p class="pjpe">Aucun résultat.</p>';
+    }
+    fill('');$('#pjPkQ').oninput=function(){fill(this.value);};
+  }
+  function mine(f,box){
+    var k=f.t,arr=U.ins[k]||[],m=document.createElement('div');m.className='pjmine';
+    var hh='<div class="pjmh"><h3>Mes schémas de la bibliothèque</h3><div class="pjmb"><button type="button" class="pjadd" id="pjAdd">＋ Insérer un schéma de la bibliothèque</button>'+(f.dg.length?'<button type="button" class="pjghost" id="pjHide">'+(U.hide[k]?'Afficher':'Masquer')+' les schémas types</button>':'')+'</div></div>';
+    m.innerHTML=hh;
+    if(!arr.length){var p=document.createElement('p');p.className='pjhint';p.textContent='Insère un schéma enregistré dans ta bibliothèque : il s’affiche à gauche, avec une zone de texte à droite pour tes consignes.';m.appendChild(p);}
+    arr.forEach(function(it,n){
+      var e=null;lib().forEach(function(x){if(x.id===it.id)e=x;});
+      var r=document.createElement('div');r.className='pjit';
+      var fg=document.createElement('figure');fg.className='pjitf';
+      var th=e?thumbOf(e):null;
+      if(th){fg.appendChild(th);var cap=document.createElement('figcaption');cap.textContent=e.title||'';fg.appendChild(cap);fg.onclick=function(){zoomNode(th);};}
+      else fg.innerHTML='<p class="pjpe">Schéma introuvable (supprimé de la bibliothèque ?)</p>';
+      var tx=document.createElement('div');tx.className='pjitt';tx.contentEditable='true';tx.setAttribute('data-ph','Écris ici le texte qui accompagne ce schéma…');tx.innerHTML=it.t||'';
+      tx.oninput=function(){it.t=tx.innerHTML;saveU();};
+      var ct=document.createElement('div');ct.className='pjitc';
+      function btn(l,tt,fn){var b=document.createElement('button');b.type='button';b.textContent=l;b.title=tt;b.onclick=fn;ct.appendChild(b);}
+      btn('▲','Monter',function(){if(n>0){arr.splice(n-1,0,arr.splice(n,1)[0]);saveU();show(true);}});
+      btn('▼','Descendre',function(){if(n<arr.length-1){arr.splice(n+1,0,arr.splice(n,1)[0]);saveU();show(true);}});
+      btn('⇄','Changer de schéma',function(){arr.splice(n,1);saveU();pickAt=n;picker(f);});
+      btn('✕','Retirer',function(){if(confirm('Retirer ce schéma de la fiche ?')){arr.splice(n,1);saveU();show(true);}});
+      r.appendChild(fg);r.appendChild(tx);r.appendChild(ct);m.appendChild(r);
+    });
+    box.appendChild(m);
+    m.querySelector('#pjAdd').onclick=function(){picker(f);};
+    var hb=m.querySelector('#pjHide');if(hb)hb.onclick=function(){U.hide[k]=U.hide[k]?0:1;saveU();show(true);};
+  }
+  var pickAt=-1;
+  function show(keep){
+    if(!part){index();return;}
     var f=F[cur],box=$('#pjBody');if(!box)return;
-    Array.prototype.forEach.call(document.querySelectorAll('#pjHead .pjc'),function(a){a.classList.toggle('on',+a.getAttribute('data-i')===cur);});
+    heads();
+    Array.prototype.forEach.call(document.querySelectorAll('#pjHead .pjc[data-i]'),function(a){a.classList.toggle('on',+a.getAttribute('data-i')===cur);});
     var onA=document.querySelector('#pjHead .pjc.on');if(onA&&onA.scrollIntoView){try{onA.scrollIntoView({block:'nearest',inline:'center'});}catch(_){}}
-    var html='<div class="pjttl"><span class="pjar"></span><h2>'+f.t+'</h2></div><div class="pjmain'+(f.dg.length?'':' notxt')+'">';
-    if(f.dg.length){
+    var hide=U.hide[f.t]&&f.dg.length,showDg=f.dg.length&&!hide;
+    var html='<div class="pjttl"><span class="pjar"></span><h2>'+f.t+'</h2></div><div class="pjmain'+(showDg?'':' notxt')+'">';
+    if(showDg){
       html+='<div class="pjdg n'+f.dg.length+'">';
       f.dg.forEach(function(d,i){html+='<figure class="pjfg" data-d="'+i+'">'+render(d,/^F;/.test(d)?'F':'H')+'<span class="pjnum">'+(i+1)+'</span></figure>';});
       html+='</div>';
     }
-    html+='<div class="pjtx">'+f.txt.map(function(t){return '<div class="pjbox">'+t+'</div>';}).join('')+'</div></div>';
-    html+='<div class="pjnav"><button type="button" id="pjPrev">‹ Précédent</button><span>'+(cur+1)+' / '+F.length+'</span><button type="button" id="pjNext">Suivant ›</button></div>';
+    html+='<div class="pjtx">'+f.txt.map(function(t){return '<div class="pjbox">'+t+'</div>';}).join('')+'</div></div><div id="pjMineHost"></div>';
+    var ids=idxOf(part),pos=ids.indexOf(cur);
+    html+='<div class="pjnav"><button type="button" id="pjPrev">‹ '+(pos>0?'Précédent':'Sommaire')+'</button><span>'+part+' · '+(pos+1)+' / '+ids.length+'</span><button type="button" id="pjNext">'+(pos<ids.length-1?'Suivant ›':'Sommaire ›')+'</button></div>';
     box.innerHTML=html;
-    $('#pjPrev').onclick=function(){cur=(cur+F.length-1)%F.length;show();window.scrollTo(0,0);};
-    $('#pjNext').onclick=function(){cur=(cur+1)%F.length;show();window.scrollTo(0,0);};
-    Array.prototype.forEach.call(box.querySelectorAll('.pjfg'),function(fg){fg.onclick=function(){var o=$('#pjZoom');o.innerHTML=fg.innerHTML;o.hidden=false;};});
-    try{localStorage.setItem('hb-pj-cur',cur);}catch(_){}
+    mine(f,$('#pjMineHost'));
+    $('#pjPrev').onclick=function(){if(pos>0){cur=ids[pos-1];show();}else index();window.scrollTo(0,0);};
+    $('#pjNext').onclick=function(){if(pos<ids.length-1){cur=ids[pos+1];show();}else index();window.scrollTo(0,0);};
+    Array.prototype.forEach.call(box.querySelectorAll('.pjfg'),function(fg){fg.onclick=function(){var s=fg.querySelector('svg');if(s)zoomNode(s);};});
+    var ib=$('#pjIdx');if(ib)ib.hidden=false;
+    if(!keep)window.scrollTo(0,0);
   }
+  var wasOn=false;
   window.__pjShow=function(){
-    if(!/^#page=projet/.test(location.hash||''))return;
-    if(!$('#pjHead').firstChild){build();try{var c=+localStorage.getItem('hb-pj-cur');if(c>=0&&c<F.length)cur=c;}catch(_){}}
-    show();
+    var on=/^#page=projet/.test(location.hash||'');
+    if(!on){wasOn=false;return;}
+    if(!wasOn){wasOn=true;part=null;}
+    show(true);
   };
-  window.__pjShow();window.__pjShow();var z=$('#pjZoom');if(z)z.onclick=function(){z.hidden=true;};
+  var z=$('#pjZoom');if(z)z.onclick=function(){z.hidden=true;};
+  var pk=$('#pjPick');if(pk)pk.addEventListener('click',function(e){if(e.target===pk)pk.hidden=true;});
+  var ib=$('#pjIdx');if(ib)ib.onclick=index;
   window.__pjData=F;
+  window.__pjShow();
 })();
-
 </script>
 <script>
 if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
