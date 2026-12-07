@@ -610,6 +610,39 @@ body.xwork #sessBanner{display:none!important}
  body.desktop .calgrid .cd{min-height:112px}
 }
 
+#pjPage{display:none;gap:12px;color:#fff;--pj-floor:var(--p-l2);--pj-zone:var(--p-d2)}
+body.jwork #pjPage{display:grid}
+body.jwork .wrap>*:not(#pjPage){display:none!important}
+body.jwork #sessBanner{display:none!important}
+#pjHead{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;-webkit-overflow-scrolling:touch}
+#pjHead .pjg{display:flex;gap:6px;align-items:center;flex:0 0 auto;padding:6px 8px;border-radius:14px;background:rgba(0,0,0,.28)}
+#pjHead .pjg b{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--p-lt);padding:0 4px}
+#pjHead .pjc{border:0;border-radius:12px;padding:8px 12px;font:700 13px system-ui;background:rgba(255,255,255,.12);color:#fff;white-space:nowrap;cursor:pointer}
+#pjHead .pjc.on{background:var(--p-ac)}
+#pjPage .pjttl{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:linear-gradient(90deg,var(--p-d0),var(--p-d2));border-bottom:4px solid var(--p-ac)}
+#pjPage .pjttl h2{margin:0;color:#fff;text-transform:none;font:800 clamp(18px,3.2vw,28px) system-ui}
+#pjPage .pjar{width:38px;height:22px;background:#fff;clip-path:polygon(0 28%,60% 28%,60% 0,100% 50%,60% 100%,60% 72%,0 72%)}
+#pjPage .pjmain{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start}
+#pjPage .pjmain.notxt{grid-template-columns:1fr}
+#pjPage .pjdg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#pjPage .pjdg.n1{grid-template-columns:1fr}
+#pjPage .pjfg{position:relative;margin:0;border-radius:10px;overflow:hidden;border:2px solid rgba(255,255,255,.35);cursor:zoom-in;background:var(--pj-floor)}
+#pjPage .pjsvg{display:block;width:100%;height:auto}
+#pjPage .pjnum{position:absolute;right:6px;bottom:6px;background:#000;color:#fff;border:1px solid #fff;border-radius:4px;width:24px;height:24px;display:grid;place-items:center;font:800 14px system-ui}
+#pjPage .pjtx{display:grid;gap:10px}
+#pjPage .pjmain.notxt .pjtx{grid-template-columns:repeat(2,minmax(0,1fr))}
+#pjPage .pjbox{background:var(--p-d0);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;box-shadow:0 3px 12px rgba(0,0,0,.35)}
+#pjPage .pjbox p{margin:0 0 8px}#pjPage .pjbox p:last-child{margin:0}
+#pjPage .pjbox h4{margin:0 0 6px;font:700 16px system-ui;color:var(--p-lt)}
+#pjPage .pjbox ul{margin:0;padding-left:20px}#pjPage .pjbox li{margin:3px 0}
+#pjPage .pjbox .c{text-align:center}
+#pjPage .pjbox hr{border:0;border-top:1px solid rgba(255,255,255,.2);margin:10px 0}
+#pjPage .pr{font-style:normal;font-weight:700;color:#ff5a5a}#pjPage .pg{font-style:normal;font-weight:700;color:#4ff08a}
+#pjPage .pjnav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#pjPage .pjnav button{border:0;border-radius:12px;padding:12px 18px;font:700 15px system-ui;background:var(--p-ac);color:#fff;cursor:pointer}
+#pjZoom{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:12px}
+#pjZoom[hidden]{display:none}#pjZoom .pjsvg{max-height:92vh;max-width:96vw;width:auto;border-radius:10px}#pjZoom .pjnum{display:none}
+@media(max-width:700px){#pjPage .pjmain{grid-template-columns:1fr}#pjPage .pjmain.notxt .pjtx{grid-template-columns:1fr}}
 #ptHub,#beepPage{display:none;gap:12px;color:#fff}
 body.fwork #ptHub,body.gwork #beepPage{display:grid}
 body.fwork .wrap>*:not(#ptHub),body.gwork .wrap>*:not(#beepPage){display:none!important}
@@ -1347,10 +1380,10 @@ body.desktop .btn:hover,body.desktop .seg button:hover{filter:brightness(1.08)}
 body.desktop ::-webkit-scrollbar{width:12px;height:12px}
 body.desktop ::-webkit-scrollbar-thumb{background:rgba(121,146,204,.6);border-radius:8px;border:3px solid transparent;background-clip:content-box}
 @media(min-width:1200px){
- body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork) .wrap{grid-template-columns:minmax(360px,420px) minmax(0,1fr);align-items:start;column-gap:16px}
- body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork) .wrap>*{grid-column:1;min-width:0}
- body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork) .wrap>#mainHead,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork) .wrap>#sub,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork) .wrap>.snav,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork) .wrap>.vwnav{grid-column:1/-1}
- body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork) .wrap>#stage{grid-column:2;grid-row:2/span 12;position:sticky;top:10px;align-self:start}
+ body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork):not(.jwork) .wrap{grid-template-columns:minmax(360px,420px) minmax(0,1fr);align-items:start;column-gap:16px}
+ body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork):not(.jwork) .wrap>*{grid-column:1;min-width:0}
+ body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork):not(.jwork) .wrap>#mainHead,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork):not(.jwork) .wrap>#sub,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork):not(.jwork) .wrap>.snav,body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork):not(.jwork) .wrap>.vwnav{grid-column:1/-1}
+ body.desktop:not(.vwork):not(.swork):not(.xwork):not(.hwork):not(.twork):not(.bwork):not(.ywork):not(.zwork):not(.pwork):not(.iwork):not(.kwork):not(.cwork):not(.awork):not(.lwork):not(.ework):not(.fwork):not(.gwork):not(.qwork):not(.jwork) .wrap>#stage{grid-column:2;grid-row:2/span 12;position:sticky;top:10px;align-self:start}
  body.desktop:not(.hwork) #board{max-height:calc(100vh - 110px)}
 }
 @media(min-width:1500px){
@@ -1466,6 +1499,7 @@ svg#board>rect{fill:transparent!important}
     </div>
     <div class="hgrid2" id="hGrid">
       <a class="ht2" href="#page=biblio"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg></span><b>Bibliothèque tactique</b><span class="td">Tes systèmes et schémas enregistrés</span><i class="tb"></i></a>
+      <a class="ht2" href="#page=projet"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 13h18M12 4v9"/><path d="M7 8l2 2M16 17l2-2"/></svg></span><b>Projet de jeu</b><span class="td">Défense, transition, attaque : le projet &laquo;&nbsp;Jeunes Félines&nbsp;&raquo; en schémas</span><i class="tb"></i></a>
       <a class="ht2" href="#page=exo"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 3l5 15H7z"/><path d="M9 11h6M3 21h18M5 18h14"/></svg></span><b>Schémas d&rsquo;entraînement</b><span class="td">Plots, mannequins, haies, ballons</span><i class="tb"></i></a>
       <a class="ht2" href="#page=bibses"><span class="ti"><svg viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 015.5 4H10l2 2.5h6.5A2.5 2.5 0 0121 9v8.5a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 17.5z"/><path d="M3 10h18"/></svg></span><b>Bibliothèque de séances d&rsquo;entraînement</b><span class="td">Tes séances prêtes à l&rsquo;emploi</span><i class="tb"></i></a>
       <a class="ht2" href="#page=video"><span class="ti"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10l6-3v10l-6-3"/><path d="M8 10.5v3l2.6-1.5z"/></svg></span><b>Analyse vidéo</b><span class="td">Importer, découper et analyser</span><i class="tb"></i></a>
@@ -1476,6 +1510,12 @@ svg#board>rect{fill:transparent!important}
     </div>
   </section>
 
+  <section id="pjPage" aria-label="Projet de jeu">
+    <div class="snav"><a class="btn" href="#page=home">&#127968; Accueil</a><strong>Projet de jeu &laquo;&nbsp;Jeunes Félines&nbsp;&raquo;</strong><span class="grow"></span><a class="btn" href="#page=main">&#9998; Créer un schéma</a></div>
+    <div id="pjHead"></div>
+    <div id="pjBody"></div>
+    <div id="pjZoom" hidden></div>
+  </section>
   <section id="fieldPage" aria-label="Mode terrain">
     <div class="snav"><a class="btn" href="#page=home">&larr; Accueil</a><strong>Mode terrain</strong><span class="grow"></span><a class="btn" href="#page=seance">&#127947; Séances</a></div>
     <div class="panel" style="display:grid;gap:10px"><div class="libhead"><h2>Choisis la séance à lancer</h2></div><div class="hrow" id="fList"></div></div>
@@ -5276,6 +5316,7 @@ $('#fsLibClose').addEventListener('click',closeFsLib);
     document.body.classList.toggle('vwork',vw);vwHost(vw);document.body.classList.toggle('zwork',/^#page=vlib/.test(location.hash||''));document.body.classList.toggle('bwork',/^#page=biblio/.test(location.hash||''));document.body.classList.toggle('ywork',/^#page=bibses/.test(location.hash||''));document.body.classList.toggle('cwork',/^#page=cal/.test(location.hash||''));if(window.__calShow)window.__calShow();if(window.__bsShow)window.__bsShow();var hh=location.hash||'';var hm=/^#page=home/.test(hh)||((hh===''||hh==='#')&&!/[?&]s=/.test(location.search||''));document.body.classList.toggle('hwork',hm);document.body.classList.toggle('twork',/^#page=terrain/.test(hh));document.body.classList.toggle('pwork',/^#page=pma/.test(hh));document.body.classList.toggle('iwork',/^#page=indiv/.test(hh));document.body.classList.toggle('kwork',/^#page=tests/.test(hh));document.body.classList.toggle('awork',/^#page=vstat/.test(hh));document.body.classList.toggle('qwork',/^#page=vseq/.test(hh));if(window.__sqShow)window.__sqShow();document.body.classList.toggle('lwork',/^#page=live/.test(hh));document.body.classList.toggle('ework',/^#page=phys/.test(hh));document.body.classList.toggle('fwork',/^#page=ptest/.test(hh));document.body.classList.toggle('gwork',/^#page=(vift|vma)/.test(hh));if(window.__phShow)window.__phShow();if(window.__bpShow)window.__bpShow();if(window.__lvShow)window.__lvShow();if(window.__vsShow)window.__vsShow();if(window.__tsShow)window.__tsShow();if(window.__ivShow)window.__ivShow();if(window.__pmaShow)window.__pmaShow();if(window.__fieldShow)window.__fieldShow();
     document.body.classList.toggle('swork',/^#page=seance/.test(location.hash||''));
     document.body.classList.toggle('xwork',/^#page=exo/.test(location.hash||''));
+    document.body.classList.toggle('jwork',/^#page=projet/.test(location.hash||''));if(window.__pjShow)window.__pjShow();
     if(window.__sessShow)window.__sessShow();
     if(window.__exoShow)window.__exoShow();
     try{window.scrollTo(0,0);}catch(_){}
@@ -8537,6 +8578,217 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   window.__bpDbg=function(){return {ev:ev,state:state,key:key};};
   if(/^#page=(vift|vma)/.test(location.hash||''))window.__bpShow();
 })();
+</script>
+<script>
+/* ===== Projet de jeu « Jeunes Félines » ===== */
+(function(){
+  var $=function(s){return document.querySelector(s);};
+  var A0={1:[18,24],2:[62,112],3:[150,140],4:[238,112],5:[282,24],6:[150,97]};
+  var D0={1:[58,25],2:[77,61],3:[117,89],4:[182,89],5:[223,61],6:[242,25]};
+  var COL={y:'#ffe14a',r:'#ff3b3b',m:'#14181f',k:'#ff2e93',g:'#33d17a',o:'#ff9a3c',w:'#ffffff',p:'#a45bff'};
+  var uid=0;
+  function nums(a){return a.map(Number);}
+  function courtHalf(){
+    return '<rect width="300" height="215" fill="var(--pj-floor)"/>'+
+      '<path d="M60,0 A90,90 0 0 0 240,0 Z" fill="var(--pj-zone)" stroke="#fff" stroke-width="2.2"/>'+
+      '<path d="M15,0 A135,135 0 0 0 285,0" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/>'+
+      '<rect x="130" y="-2" width="40" height="7" fill="#fff"/><rect x="128" y="0" width="44" height="3" fill="#b01c3a"/>'+
+      '<path d="M141,92 h18" stroke="#fff" stroke-width="2.4"/>';
+  }
+  function courtFull(){
+    return '<rect width="300" height="430" fill="var(--pj-floor)"/>'+
+      '<path d="M60,0 A90,90 0 0 0 240,0 Z" fill="var(--pj-zone)" stroke="#fff" stroke-width="2.2"/>'+
+      '<path d="M15,0 A135,135 0 0 0 285,0" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/>'+
+      '<path d="M60,430 A90,90 0 0 1 240,430 Z" fill="var(--pj-zone)" stroke="#fff" stroke-width="2.2"/>'+
+      '<path d="M15,430 A135,135 0 0 1 285,430" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/>'+
+      '<path d="M0,215 H300" stroke="#fff" stroke-width="2"/>'+
+      '<rect x="130" y="-2" width="40" height="7" fill="#fff"/><rect x="130" y="425" width="40" height="7" fill="#fff"/>';
+  }
+  function pawn(x,y,att,ex){
+    var f=att?'#f3f6fc':'#35c25f',s=att?'#7f8aa5':'#0b5d2a';
+    return '<g transform="translate('+x+','+y+')"><circle r="9.5" fill="'+f+'" stroke="'+s+'" stroke-width="1.6"/><path d="M-4,-1.5 Q0,-8 4,-1.5 Q0,2.5 -4,-1.5Z" fill="'+s+'" opacity=".55"/></g>';
+  }
+  function arrow(pts,c,dash,curve,id){
+    var d;
+    if(curve&&pts.length>=6){d='M'+pts[0]+','+pts[1]+' Q'+pts[2]+','+pts[3]+' '+pts[4]+','+pts[5];}
+    else{d='M'+pts[0]+','+pts[1];for(var i=2;i<pts.length;i+=2)d+=' L'+pts[i]+','+pts[i+1];}
+    return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+(dash?3:3.4)+'" stroke-linecap="round" stroke-linejoin="round"'+(dash?' stroke-dasharray="8 6"':'')+' marker-end="url(#'+id+')"/>';
+  }
+  function render(tok,kind){
+    var id='ah'+(++uid)+'_',full=kind==='F',defs='',body='',att={},def={},ex=[],cust=0;
+    Object.keys(COL).forEach(function(k){defs+='<marker id="'+id+k+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="'+COL[k]+'"/></marker>';});
+    var T=tok.split(';').map(function(s){return s.trim();}).filter(Boolean);
+    var addA=0,addD=0;
+    T.forEach(function(t){if(t==='A')addA=1;else if(t==='D')addD=1;});
+    if(addA)for(var i in A0)att[i]=A0[i].slice();
+    if(addD)for(var j in D0)def[j]=D0[j].slice();
+    var shapes=[],over=[];
+    T.forEach(function(t){
+      var p=t.split(/\s+/),c=p[0],n=nums(p.slice(1));
+      var m=/^([ad])(\d)$/.exec(c);
+      if(m){var tgt=m[1]==='a'?att:def;if(p[1]==='-')delete tgt[m[2]];else tgt[m[2]]=[n[0],n[1]];return;}
+      if(c==='a'){ex.push(['a',n[0],n[1]]);return;}
+      if(c==='d'){ex.push(['d',n[0],n[1]]);return;}
+      if(c==='g'){ex.push(['g',n[0],n[1]]);return;}
+      if(c==='b'){ex.push(['b',n[0],n[1]]);return;}
+      if(c==='zn'){shapes.push('<path d="M'+(150-122*Math.cos(.35))+','+(122*Math.sin(.35))+' A122,122 0 0 0 '+(150+122*Math.cos(.35))+','+(122*Math.sin(.35))+' L'+(150+96*Math.cos(.35))+','+(96*Math.sin(.35))+' A96,96 0 0 1 '+(150-96*Math.cos(.35))+','+(96*Math.sin(.35))+' Z" fill="rgba(255,40,40,.88)" stroke="#8a0f0f" stroke-width="1.5"/>');return;}
+      if(c==='tri'){shapes.push('<polygon points="'+n.join(' ')+'" fill="rgba(255,46,147,.12)" stroke="'+COL.k+'" stroke-width="3"/>');return;}
+      if(c==='o'){shapes.push('<ellipse cx="'+n[0]+'" cy="'+n[1]+'" rx="'+n[2]+'" ry="'+(n[3]||n[2])+'" fill="none" stroke="'+(COL[p[5]]||COL.y)+'" stroke-width="3.2"/>');return;}
+      if(c==='of'){shapes.push('<ellipse cx="'+n[0]+'" cy="'+n[1]+'" rx="'+n[2]+'" ry="'+(n[3]||n[2])+'" fill="rgba(51,209,122,.28)" stroke="#0d7a3c" stroke-width="2"/>');return;}
+      if(c==='ob'){shapes.push('<rect x="'+n[0]+'" y="'+n[1]+'" width="'+n[2]+'" height="'+n[3]+'" rx="3" fill="rgba(255,154,60,.85)" stroke="#a85200" stroke-width="2" transform="rotate('+(n[4]||0)+' '+(n[0]+n[2]/2)+' '+(n[1]+n[3]/2)+')"/>');return;}
+      if(c==='x'){over.push('<g transform="translate('+n[0]+','+n[1]+')" stroke="#ff2a2a" stroke-width="4.5" stroke-linecap="round"><path d="M-7,-9 L7,9 M7,-9 L-7,9"/></g>');return;}
+      if(c==='q'){over.push('<text x="'+n[0]+'" y="'+n[1]+'" fill="#ff2a2a" font-size="24" font-weight="900" font-family="system-ui">?</text>');return;}
+      if(c==='lab'){over.push('<g transform="translate('+n[0]+','+n[1]+')"><rect x="-7" y="-8" width="14" height="14" rx="2" fill="#111" stroke="#fff" stroke-width="1"/><text y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="system-ui">'+p[3]+'</text></g>');return;}
+      var K={p:['y',1,0],y:['y',0,0],m:['m',0,0],md:['m',1,0],r:['r',0,0],rd:['r',1,0],k:['k',1,0],ks:['k',0,0],pc:['y',1,1],yc:['y',0,1],rc:['r',0,1],mc:['m',0,1],kc:['k',0,1],gr:['g',0,0],gd:['g',1,0]};
+      if(K[c]){var k=K[c];over.push(arrow(n,COL[k[0]],k[1],k[2],id+k[0]));return;}
+    });
+    Object.keys(def).forEach(function(i){body+=pawn(def[i][0],def[i][1],0);});
+    Object.keys(att).forEach(function(i){body+=pawn(att[i][0],att[i][1],1);});
+    ex.forEach(function(e){if(e[0]==='a')body+=pawn(e[1],e[2],1);else if(e[0]==='d')body+=pawn(e[1],e[2],0);else if(e[0]==='g')body+='<path d="M'+(e[1]-12)+','+e[2]+' a12,12 0 0 1 24,0Z" fill="#ffd23c" stroke="#8a6a00" stroke-width="1.5"/>';});
+    var balls='';ex.forEach(function(e){if(e[0]==='b')balls+='<circle cx="'+e[1]+'" cy="'+e[2]+'" r="5.2" fill="#ff8a1c" stroke="#7a3a00" stroke-width="1.3"/>';});
+    return '<svg class="pjsvg" viewBox="0 0 300 '+(full?430:215)+'" xmlns="http://www.w3.org/2000/svg"><defs>'+defs+'</defs>'+(full?courtFull():courtHalf())+'<path d="M141,-1 h18" stroke="#ffd23c" stroke-width="0"/><path d="M130,-2 a20,0 0 0 0 0,0" fill="none"/><path d="M138,6 a12,12 0 0 1 24,0Z" fill="#ffd23c" stroke="#8a6a00" stroke-width="1.5"/>'+shapes.join('')+body+over.join('')+balls+'</svg>';
+  }
+  window.__pjRender=render;
+  var R='<i class="pr">',G='<i class="pg">',E='</i>';
+  var F=[
+  {g:'Présentation',t:'Le projet en « Bref »',txt:[
+   '<p>Créée en juin 2025, les Félines ont pour objectif de <b>professionnaliser le handball sur Toulouse</b> et d’apporter de la stabilité et de la visibilité à nos jeunes handballeuses prometteuses.</p><p>À ce jour, dans la formation, <b>3 clubs féminins majeurs</b> s’unissent pour structurer une filière performance jeune. Il est temps de se donner des moyens communs pour avancer et donner à nos joueuses un plan clair et partagé pour leur faciliter l’ascension dans la performance, tout en gardant la force de chacun des clubs. Pour cela, <b>2 axes fondamentaux</b> : le projet de Formation et le projet de Jeu…</p>',
+   '<p>Dans ce document, nous nous baserons sur le projet de jeu qui devra être partagé par les 3 clubs de manière progressive dans un premier temps, et exploité à la volonté des entraîneurs 18F et 15F.</p><p><b>En défense :</b> 0-6 de zone principalement et une 0-6 fille à fille, voire 1-5 fille à fille en second.</p><p><b>En montée de balle :</b> structurer le changement de statut et apporter rapidement le danger dans la moitié de terrain adverse en cherchant à contourner, puis traverser en attaquant fort central.</p><p><b>En attaque :</b> exploiter le projet de jeu de la N1 pour apporter des enclenchements formateurs pour la prise de décision.</p><p><b>En repli défensif :</b> retour rapide à la zone pour refaire le front défensif.</p>'],dg:[]},
+  {g:'Présentation',t:'La dialectique',txt:[
+   '<h4>Principes d’attaque d’une défense de zone</h4><ul><li>Occupation maximale de l’espace</li><li>La vitesse et la qualité de circulation de la balle</li><li>Le renversement</li><li>Créer un point de fixation</li><li>Jeu en continuité</li><li>Concentrer des joueuses dans un secteur pour libérer des espaces à attaquer à l’opposé</li><li>L’attaque dans l’intervalle</li><li>Positionnement du pivot qui « coupe » / « retarde » la défense</li></ul>',
+   '<h4>Principes d’attaque d’une défense fille à fille</h4><ul><li>Le un contre un avec ou sans ballon</li><li>Les mouvements de joueuse sans ballon avec changement de secteur</li><li>Association de mouvements de joueuses</li><li>Notion de « passe et va »</li><li>Bloc et bloc-remise</li></ul>'],dg:[]},
+  {g:'Défense',t:'Défense 0-6 zone · principe de base',txt:['<p class="c r"><b>PRINCIPE FONDAMENTAL : défendre son secteur !</b></p><p>Empêcher les balles de pénétrer son espace par la passe ou par l’action du porteur de balle. Le défenseur doit donc être <b>entre la balle et sa zone à protéger</b>. Il doit intervenir tôt sur la trajectoire de balle ou tôt sur le porteur de balle qui cherche à rentrer balle en main dans son secteur.</p><p>La défense se déplace et agit <b>dans le temps de passe</b> : l’objectif est d’arriver en même temps que la balle sur son adversaire lorsque nous sommes dans la zone de danger. La profondeur sera déterminée par le rapport de force ou par l’intention du moment.</p><p>Il est important de <b>définir la zone de danger</b> : celle-ci est relativement stable mais peut évoluer en fonction des profils de tireuses adverses.</p><p>Sur les espaces externes nous ne sortirons pas pour agresser lorsque nous ne sommes pas en danger dans la circulation de balle. Possible impact dans cette zone lorsque nous serons en montée inversée pour couper la vitesse de circulation de balle après un retard excessif du numéro 2.</p><p>Sur les secteurs nous voyons des <b>zones de chevauchement</b> où les défenseurs doivent agir en commun.</p>'],
+   dg:['A;D;zn;a3 150 150;b 228 120;md 228 120 190 108;m 150 70 150 90;m 205 70 190 85;m 95 70 110 85',
+       'A;D;of 58 38 28 34;of 92 62 28 30;of 125 74 28 28;of 175 74 28 28;of 208 62 28 30;of 242 38 28 34;x 18 58;x 282 58;a3 150 190;b 160 196']},
+  {g:'Défense',t:'Défense 0-6 zone · sortie en triangle',txt:['<p><b>1)</b> Dans le temps de passe, la sortie du défenseur guide la mise en place d’une défense en <b>triangle face au ballon</b> avec les deux partenaires proches.</p><p><b>2)</b> Hors de la zone de danger, nous demandons de ne pas sortir externe mais de venir impacter dès que l’attaquant a les deux appuis dans les 9 m externes.</p><p><b>3)</b> La protection de son secteur est une priorité : la joueuse la plus directe face au porteur de balle doit intervenir pour couvrir son secteur. Si le porteur de balle cherche à jouer avec le pivot, les deux défenseurs proches cherchent à intervenir sur la passe dedans. Si échec, les deux défenseurs enterrent le ballon pour éviter le retournement du pivot.</p><p><b>4)</b> Le déplacement collectif se fait dans le temps de passe. Le P3 doit analyser la profondeur pour sortir dans le temps de passe si la joueuse se retrouve dans la zone de danger. La prise en compte ballon – défenseur est importante pour l’analyse de la profondeur à donner.</p>'],
+   dg:['A;D;a2 70 118;b 76 124;d2 90 76;tri 78 98 118 92 96 62;m 77 70 88 90',
+       'A;D;a1 18 40;b 24 48;x 26 30;r 24 48 22 18;m 40 40 20 38;m 70 30 52 38',
+       'A;D;a3 150 150;b 150 143;m 112 92 138 126;m 188 92 162 126;a6 150 97',
+       'A;D;zn;a2 62 150;b 58 156;md 58 156 140 118;m 70 30 88 62;m 112 70 128 92;m 182 70 168 92']},
+  {g:'Défense',t:'Défense 0-6 zone · placement du P2',txt:['<p><b>1.</b> Les défenseurs cherchent à garder la possibilité de passer <b>devant ou derrière le pivot</b> et d’éviter qu’il ne casse le flottement.</p><p>'+R+'2. Le placement du P2 est tel qu’il induit une course externe de l’arrière.'+E+' Lors de son accès au but, le P2 devra se rapprocher pour impacter dans les 9 m externes avec la priorité de fermer le centre.</p><p><b>3.</b> Dans la suite du 2., le P1 devra analyser le duel entre l’arrière et le P2. Venir ou fermer en fonction du gain de la ligne d’épaule.</p><p><b>4.</b> Une fois le ballon ressorti de l’arrière vers le demi-centre, le P2 devra se déplacer en courant vers interne pour protéger son secteur par rapport à la balle. Pour limiter la possibilité de renverser, '+R+'le P1 devra directement se mettre en ½ position et dissuader le jeu rapide en renversement.'+E+'</p>'],
+   dg:['A;D;a2 40 130;b 46 138;y 120 90 100 92;y 140 100 108 104;a3 150 175',
+       'A;D;a2 66 116;b 60 124;r 84 104 62 80;m 66 55 70 78;mc 82 63 96 72 110 80',
+       'A;D;a2 62 120;b 66 126;o 40 40 22 22 y;o 62 66 22 24 r;m 24 54 20 52',
+       'A;D;b 28 120;o 30 50 22 22 y;m 30 40 60 60;m 75 62 100 76;m 120 90 128 120;md 28 126 108 150']},
+  {g:'Défense',t:'Défense 0-6 zone · défense à 2 pivots',txt:['<p><b>1)</b> Sur une défense 2 pivots, cela ne change pas les comportements avec la volonté de couvrir les secteurs et de sortir dans le temps de passe dans la zone de danger.</p><p><b>2)</b> Lorsque l’arrière arrive à libérer le ballon vers l’externe avec la relation 1-2 opposé balle, elle doit être précise pour combler ou non le retard. Le 1 doit analyser « ? » le retard du 2 par rapport à la course de l’arrière.</p><p>Dans le positionnement du pivot 1-2, cela dépendra de la course de l’arrière :</p><p>'+R+'3) Course plutôt externe, dans la zone dangereuse, le 2 ne sort pas et glisse pour fermer.'+E+' <b>4)</b> Course plutôt interne, dans la zone dangereuse, le 3 sort malgré le placement du pivot.</p>'],
+   dg:['A;D;a6 125 97;d3 135 90;tri 82 104 124 88 100 72;a2 78 128;b 82 134;m 58 34 78 26',
+       'A;D;a2 80 140;b 84 146;y 130 90 238 70;md 84 146 190 135;q 270 42;m 90 70 130 74',
+       'A;D;a2 160 140;b 156 146;md 156 146 60 146;m 205 80 160 80;m 160 80 120 80;m 140 90 95 84',
+       'A;D;b 150 160;rc 70 170 100 150 120 112;md 215 138 168 136;m 175 80 150 96;m 130 96 108 100']},
+  {g:'Défense',t:'Défense 0-6 zone · adaptations',txt:['<p><b>1)</b> Dans le cas de la perte de duel du P3 sorti, <b>le deuxième P3 vient aider</b> et agite une montée inversée du P2 puis du P1.</p><p><b>2)</b> Lorsque le P1 intervient, nous pouvons avoir une compensation du P3 pour venir fermer l’espace à l’aile.</p><p>'+R+'3) Le poste 1 a une activité capitale'+E+' pour mettre une dissuasion dans la course de l’arrière et provoquer de l’incertitude dans l’accès au but. Lors du lâché de balle, le poste 1 doit analyser le retard du poste 2… se repositionner ou intervenir tôt sur l’arrière.</p><p><b>Dans le cas 4)</b> si le 3 doit sortir très haut dans la zone de danger, notamment sur des tireuses de loin / très loin, nous demanderons d’inverser les 3 avec redescente à l’opposé pour combler le retard côté balle.</p>'],
+   dg:['A;D;a2 70 124;b 74 130;o 80 100 20 20 r;md 80 130 130 148;m 225 70 218 100',
+       'A;D;a3 170 150;b 176 156;y 130 90 280 20;y 238 85 262 56;m 85 90 120 84;m 205 75 190 100',
+       'A;D;a3 150 160;b 160 156;q 258 35;y 190 90 280 28;y 245 80 255 58;md 170 156 240 140',
+       'A;D;b 205 160;md 205 160 38 38;m 215 60 190 74;m 175 80 165 100']},
+  {g:'Défense',t:'Défense 0-6 fille à fille',txt:['<p><b>▪ Aligner HAUT quand PAS de pivot — aligner BAS quand pivot.</b></p><p>▪ Côté pivot : rester bas autour du pivot. Attention au glissement : pas dans le dos.</p><p>▪ Amener vers les extérieurs.</p><p>▪ Opposé pivot, le poste 2 s’aligne haut avec le poste 3 haut : alignement tête sur l’épaule interne.</p><p>▪ Vigilance des postes 1 si rentrée d’ailière : interdiction dans le dos.</p><p class="c r"><b>RÉPARTITION</b><br><b>CHANGER « DEVANT » – GLISSER « DERRIÈRE » / FORCER À RALENTIR</b></p>'],
+   dg:['A;D;a5 282 40;a4 250 130;b 256 136;x 238 88;r 90 70 70 52;r 240 100 226 74;m 205 130 235 115',
+       'A;D;a3 150 175;b 155 182;of 75 66 30 40 ;ob 190 70 70 24 -10;x 240 82;o 255 140 24 36 r;o 280 36 20 30 y;o 150 178 18 20 r;ks 240 60 260 40']},
+  {g:'Défense',t:'Défense 0-6 fille à fille · lecture',txt:['<p><b>1 : VOIR pour mieux agir</b> : ballon / joueuse.</p><p><b>2 :</b> forcer à jouer externe et récupérer à l’opposé. Ne pas sortir externe en n° 2 côté pivot.</p><p><b>3 :</b> désalignement à la perte du crédit d’action.</p><p><b>4 :</b> pas de ballon dans le dos – alignement à hauteur du ballon / position a vers la position b.</p>'],
+   dg:['A;D;a1 12 118;b 16 124;k 20 124 130 124;k 150 120 150 160;k 160 120 282 70;md 20 124 150 116',
+       'A;D;a1 20 80;b 26 86;y 80 40 12 42;gr 55 40 50 8;x 50 50;r 78 55 30 62;m 150 120 150 140;p 120 80 40 60',
+       'A;D;a5 282 90;b 290 96;o 280 90 24 24 r;m 80 110 60 130;m 150 130 150 150',
+       'A;D;a2 40 118;b 46 124;m 70 90 110 106;r 60 116 20 140;y 120 112 190 112;lab 112 100 a;lab 145 100 b;lab 40 125 a;lab 90 118 b']},
+  {g:'Défense',t:'Défense 0-6 fille à fille · 2 pivots',txt:['<p><b>1 :</b> 2 pivots 2-3 et 2-3. Montée inversée du P1 opposée pour ralentir la course ou intercepter ou rajouter une passe.</p><p><b>2 et 3 :</b> gestion de la rentrée de l’ailière / relation P1 et P2. P1 perçoit tôt la rentrée pour freiner et amener devant P2.</p><p>'+G+'2 : P1 et P2 désalignés = garde sa joueuse = dire : 2 pivot « GARDE ».'+E+'</p><p>'+G+'3 : P1 et P2 alignés = change joueuse = dire : 2 pivot « CHANGE ».'+E+'</p><p><b>4 :</b> P2 opposé gêne la course du DC. En fonction de la situation : sortie du P3 si DC tire ou du P2 opposé si P3 est trop en retard.</p>'],
+   dg:['A;D;a6 130 97;a 168 97;b 160 150;k 270 70 288 40;k 268 52 285 92;m 250 60 270 56',
+       'A;D;a2 44 118;b 40 112;rc 285 60 230 90 200 100;r 220 108 120 100;kc 262 40 268 74 276 92',
+       'A;D;a5 292 70;a 130 97;a 168 97;rc 290 60 258 100 200 96;r 200 100 130 100;k 250 44 262 70',
+       'A;D;a6 160 100;q 190 50;k 218 44 200 70;k 190 66 178 90;m 130 105 100 120']},
+  {g:'Défense',t:'Défense en supériorité et en infériorité',txt:['<h4>Supériorité</h4><p><i>Selon le niveau adverse et les intentions.</i></p><p><b>1)</b> Ramener interne les actions.</p><p><b>2)</b> Défense étagée 5 – 1 avec libero – prise à 2 du pivot si rentrée.</p><p><b>3)</b> Rester dans la défense 0-6 zone.</p><h4>Infériorité</h4><p><b>4)</b> 0-5 avec intentions de sortir dans le temps de passe.</p><p>Perturber pour ne pas subir et retrouver une égalité numérique.</p><p>Rester sur les principes de base de notre 0-6 de zone.</p><p>Sur le changement de statut, nous privilégions la récupération de balle à la contre-attaque – MB.</p>'],
+   dg:['A;D;a3 140 160;b 147 166;a5 282 40;x 20 60;x 282 60',
+       'A;D;d1 78 88;d2 100 58;d3 150 78;d4 190 58;d5 225 78;d6 -;a3 150 150;b 156 156',
+       'A;D;a2 46 118;b 52 124;a6 130 97;d6 -;d5 230 70',
+       'A;D;d6 -;o 80 58 38 40 y;o 160 162 20 22 r;x 120 112;r 30 115 160 160;b 26 112']},
+  {g:'Transition',t:'Montée de balle · jeu de transition',txt:['<p><b>1.</b> Les P1 partent au déclenchement du tir / perte de balle / faute, etc.</p><p>'+R+'Les P1 / P2 peuvent échanger les rôles en fonction des profils ou en fonction de la position du P2, notamment sur un P2 très étagé.'+E+'</p><p><b>2.</b> Au même signal : les P2 et P3 s’occupent du retour de balle et analysent la récupération de la balle. Si la balle est sécurisée, le P3 / pivot court en montée de balle et se place central.</p><p><b>3.</b> Montée de balle rapide en choisissant rapidement le côté surnombre et battre le repli. Volonté d’apporter le danger rapidement au centre.</p><p><b>4.</b> En fin de montée de balle, premier temps sur l’arrière 1 qui donne central au DC qui transmet à l’arrière 2. Dans ce temps de passe le pivot glisse en 2-3 côté balle.</p><p>'+G+'Capacité à reproduire cette situation et explorer les opportunités en lecture.'+E+'</p>'],
+   dg:['A;D;a1 18 150;a5 282 150;a3 150 190;b 215 110;p 42 40 36 130;p 20 60 20 150;p 282 40 282 150;q 28 170',
+       'A;D;a1 20 120;a5 280 150;a2 70 180;a4 235 180;a6 120 100;mc 40 100 90 110 120 130;ks 70 40 70 90;ks 150 70 150 120;ks 240 50 240 100;b 214 118',
+       'F;a 150 40;b 150 30;a 90 120;a 150 200;d 150 100;y 150 40 150 120;p 150 120 90 160;p 150 120 230 160;d 60 300;a 70 260;a 235 270;a 150 260;m 70 260 70 330;m 235 270 235 330;r 150 262 150 332;y 150 262 150 262']},
+  {g:'Transition',t:'Engagement rapide',txt:['<p class="c">Prendre de vitesse la réorganisation défensive du côté du tir.</p><p class="c"><b>Engagement rapide :</b> changement de secteur du poste 1 qui n’a pas subi le tir.</p><p class="c">Le P1 vient attaquer dans le 2-3.</p><p class="c">Le pivot vient rapidement se placer central.</p><p class="c"><b>L’objectif est de jouer rapidement un 4 contre 3 externe.</b></p><hr><p><b>Cas particulier du tir central :</b> nous ciblerons en début de match quel côté est le plus pertinent et nous systématiserons un côté.</p>'],
+   dg:['A;D;a3 150 150;b 275 28;rd 150 105 150 75;a2 40 130;a4 235 130',
+       'F;d 60 40;d 100 50;d 150 40;a 150 70;a 270 30;b 276 24;rd 276 24 240 8;y 120 215 120 215;md 150 90 150 200;kc 120 150 100 190 110 210;p 40 20 40 200;m 150 90 160 330;kc 150 330 150 360 200 360;lab 190 20 a']},
+  {g:'Attaque',t:'Attaque en supériorité et en 7 contre 6',txt:['<h4>Supériorité</h4><p>Fixation simple côté pivot ou opposé pivot.</p><p>Possibilité de continuer les annonces habituelles en recherchant l’écartement max et l’exploitation de la circulation de balle.</p><h4>7 contre 6</h4><p>Se donner le max de chances de marquer – <b>YOUGO</b> avec première balle côté banc pour enchaîner vite opposé.</p><p>Sortie arrière côté banc ou DC si l’arrière tire.</p>'],
+   dg:['A;D;a3 150 140;b 150 146;y 40 60 20 50;p 150 140 70 150;r 150 140 150 104;rd 150 140 278 122;rd 150 140 22 122',
+       'A;D;a 150 190;b 270 140;a4 252 116;q 150 72;p 270 140 230 150;p 215 125 90 140;r 150 175 150 120;r 270 100 258 52;r 60 50 50 20',
+       'A;D;b 20 138;a1 18 24;a 62 112;a3 150 190;a 150 140;a2 30 120;d3 140 95;d4 160 92;d2 110 80',
+       'A;D;b 14 30;a1 12 32;a2 40 110;a3 150 140;a 150 190;d1 62 30;d2 88 66;d3 130 92']},
+  {g:'Attaque',t:'Attaque 6 contre 6 sans GB ou en infériorité simple',txt:['<h4>Supériorité</h4><p>Objectif de gagner du temps et de se donner le max de chances de marquer – annonces habituelles avec jeu avec tendance opposé banc. Sortie arrière côté banc ou DC si l’arrière tire.</p><h4>Infériorité</h4><p>Chercher le en deux contre deux sur les secteurs externes avec 5 autour.</p><p>Rentrée de la pivot et exploiter 2 vs 2 opposé.</p><p>Pivot 1-2 et jeu autour de l’ailier.</p>'],
+   dg:['A;D;b 215 138;a4 215 140;rc 100 130 70 95 52 82;r 60 150 52 90;p 215 138 270 120',
+       'A;D;b 40 40;a1 40 44;a3 150 178;p 150 178 230 138;p 150 178 70 130;r 190 190 240 190;r 280 120 280 200',
+       'A;D;b 14 135;a2 22 130;rc 20 50 90 110 232 134;p 40 120 50 70',
+       'A;D;b 18 50;a1 16 48;a2 40 110;rc 20 60 40 110 100 116;m 120 82 98 100']},
+  {g:'Attaque',t:'Attaque · ouverture + entrée DC',txt:['<p><b>1 :</b> décentrer la pointe en gardant suffisamment de profondeur pour jouer un <b>3 contre 2</b> et donner un ballon qualitatif à son arrière opposé. Une fois le ballon donné, le DC rentre en pivot en 2-3.</p><p><b>2 :</b> l’arrière doit prendre en compte le placement défensif pour aller chercher externe ou venir courir interne pour une prise de tir en première intention.</p><p><b>3 :</b> lorsque le 3H vient rapidement sur l’arrière, il jouera en renversement sur l’arrière opposé pour jouer un 3 VS 2 + continuité dans le jeu autour.</p><p><b>4 :</b> nous pouvons apporter une variante avec une sortie en poste du pivot.</p>'],
+   dg:['A;D;a3 150 150;b 138 158;p 138 156 54 128;r 235 108 205 88;r 276 70 238 88',
+       'A;D;b 40 100;a2 40 110;yc 42 96 70 90 20 50;rd 242 106 200 82;r 200 150 190 90;kc 240 200 190 140 150 100',
+       'A;D;b 60 185;a2 70 190;r 280 70 218 100;rd 100 170 270 120;p 120 190 240 160',
+       'A;D;a 150 100;b 62 150;yc 20 170 80 160 148 108;rd 235 102 200 84;p 252 118 190 94;r 150 100 150 120;r 150 100 130 120']},
+  {g:'Attaque',t:'Attaque · YOYO',txt:['<p><b>1 :</b> l’arrière joue avec son ailière qui sort en poste pour attraper le ballon et effectue un appui externe pour écarter le P1 du P2.</p><p><b>2 :</b> l’arrière donne et court en feintant une rentrée en 2ᵉ pivot et ressort en DC. Le DC effectue une course pour venir attaquer la balle dans 1-2 venant de l’aile.</p><p><b>3 :</b> le porteur de balle s’engage donc externe pour jouer dans un premier temps un 3 VS 2 puis continuité dans du jeu autour.</p><p><b>4 :</b> nous pouvons apporter une variante avec un glissement du pivot lorsque la balle arrivera à l’aile pour '+R+'isoler'+E+' le poste 2 face à l’arrière, notamment sur les défenses F à F.</p>'],
+   dg:['A;D;b 30 126;a2 22 128;rc 160 160 270 150 200 140;yc 20 70 20 40 30 20;p 40 90 30 40;rd 20 80 20 52',
+       'A;D;a2 40 90;b 44 94;rd 44 94 10 20;rd 150 170 150 150;rc 150 150 40 170 20 110;rd 245 60 220 40',
+       'A;D;b 75 110;a2 78 108;p 82 104 22 24;p 90 102 50 60;p 125 125 180 70;rd 165 130 112 70;p 150 160 272 120',
+       'A;D;b 14 40;a1 12 44;rc 90 190 30 150 18 60;rd 118 86 150 90;rd 190 92 220 92']},
+  {g:'Attaque',t:'Attaque · YOUGO',txt:['<p><b>1 :</b> le DC transmet la balle à l’arrière côté pivot pour directement jouer un <b>3 VS 2 externe</b>. Au lâcher de balle, le DC court devant l’arrière opposé pour solliciter un changement de secteur.</p><p><b>2 :</b> l’arrière va donner central à l’arrière gauche qui court en position de DC. Si la défense s’étage, l’arrière droit peut jouer autour du pivot pour aller dans l’espace 3-3.</p><p><b>3 :</b> même configuration de la base arrière avec le pivot dans l’espace 3-3. L’idée de faire courir central la meilleure dans le duel en isolant un P3.</p><p><b>4 :</b> lors de la passe ARD vers le centre, le pivot glisse pour attirer un des P3 et isoler le second P3.</p>'],
+   dg:['A;D;a3 150 160;b 154 166;a2 40 140;p 160 160 268 118;rc 60 165 110 150 148 130;rc 30 160 90 145 148 120;y 160 160 280 100',
+       'A;D;a2 232 108;b 232 108;a3 150 170;rc 250 112 210 100 175 96;kc 260 60 270 90 240 120;p 230 130 160 180;pc 276 110 270 70 232 72',
+       'A;D;a3 150 160;b 154 166;rc 50 128 70 106 148 100;p 160 160 268 118;rc 20 120 60 110 148 128',
+       'A;D;b 150 190;a3 150 190;a6 150 97;md 130 104 175 104;kc 150 170 150 140 150 112;p 160 190 250 140']},
+  {g:'Attaque',t:'Attaque · YAGO',txt:['<p><b>1 :</b> le DC se lance à partir d’une passe opposé pivot pour aller courir dans les 3-3 et chercher à croiser avec le pivot qui sort derrière le DC.</p><p><b>2 :</b> le pivot arrondi sa course pour identifier l’accès au but. Il poursuit en libérant son ballon à l’arrière et plonge dans la défense en 2-3. À l’opposé, le DC vient faire un croisé sans ballon avec l’arrière.</p><p><b>3 :</b> l’objectif de l’arrière est d’exploiter l’espace 1-2 en cherchant le <b>3 VS 2 externe</b>.</p><p><b>4 :</b> l’arrière pourra transmettre le ballon directement à l’arrière venu central pour chercher à jouer un duel sur de la F à F ou de jouer en continuité si le flottement est excessif. L’arrière gauche jouera autour du pivot pour relancer un point de fixation pour attaquer sur les défenses de zone.</p>'],
+   dg:['A;D;b 180 130;a3 150 128;a2 40 128;a 240 125;p 40 128 135 128;rc 200 125 230 190 160 160;rc 240 150 250 110 235 108',
+       'A;D;a3 150 190;b 80 140;a2 78 140;rc 190 100 270 50 250 120;rc 240 70 210 150 280 110;rd 78 130 128 60;p 120 150 40 100;rd 152 120 152 100',
+       'A;D;a2 20 90;b 22 94;rd 40 80 130 20;p 22 94 120 120;p 40 110 240 130;r 280 100 270 120',
+       'A;D;a2 20 100;b 24 104;kc 20 160 30 140 50 120;p 170 170 80 110;rd 150 170 150 122;of 110 72 30 22']},
+  {g:'Attaque',t:'Attaque · entrée d’arrière',txt:['<p><b>1 :</b> l’arrière reste écartée, le DC vient proche pour ouvrir l’espace central. Une fois la passe Ar–DC réalisée, l’arrière rentre en 2ᵉ pivot en 2-3 à l’opposé. L’arrière opposée va avec une grande course interne pour tirer de loin central.</p><p><b>2 :</b> si la solution n’est pas exploitable, l’arrière renverse sur le DC qui jouera un 3VS2 externe.</p><p><b>3 :</b> variante de la rentrée d’arrière avec un DC qui reste central sur la passe de l’arrière pour être directement dangereux central. Si le DC n’a pas de solution, il transmet directement à l’arrière opposé pour jouer un 3 vs 2 externe puis un jeu autour du pivot.</p><p><b>4 :</b> lors de la manœuvre de l’arrière, le DC rééquilibre le jeu pour assurer la continuité à l’opposé.</p>'],
+   dg:['A;D;a2 28 120;b 30 126;a3 100 150;p 30 126 100 150;rc 100 160 160 190 240 140;rc 260 125 230 100 150 98;pc 250 170 180 160 150 150',
+       'A;D;a3 150 170;b 54 140;a2 50 140;p 54 140 118 164;y 150 170 20 140;md 150 165 150 125',
+       'A;D;a3 150 190;b 22 118;p 56 118 140 138;r 150 180 150 120;p 160 140 240 120;kc 270 90 240 100 200 100',
+       'A;D;b 20 140;a3 150 160;md 60 140 150 112;rd 150 160 150 130;kc 280 90 280 110 230 130;p 160 160 20 110;rc 100 190 150 150 160 120;rc 240 120 160 130 112 130']},
+  {g:'Attaque',t:'Attaque · jeu en 2 pivots',txt:['<h4>1 et 2 : dissymétrique</h4><p>Pivot 1-2 et 2-3 avec premier temps côté 1-2 pour isoler le P3.</p><h4>3 et 4 : symétrique</h4><p>Pivot 2-3 et 2-3 avec enchaînement de jeu autour et réécartement.</p><p>Dans les deux cas, l’idée est de jouer le coup sur un temps mais de ne pas rester longtemps dans cette situation.</p>'],
+   dg:['A;D;a6 100 96;a 130 98;b 22 118;a2 24 122;p 30 110 120 96;p 50 90 100 96',
+       'A;D;a6 100 96;a 130 98;a2 28 130;b 26 140;o 140 72 34 20 y;rd 55 125 100 150;p 150 135 240 130;p 240 100 180 90',
+       'A;D;a6 130 96;a 168 96;b 12 128;a2 20 126;p 36 110 70 96;p 22 88 108 96;p 200 130 276 100',
+       'A;D;a6 130 96;a 168 96;b 276 118;a4 270 120;p 250 130 180 150;p 268 90 215 98;p 250 140 200 150']},
+  {g:'Transition',t:'Repli défensif',txt:['<p class="c">Couper les relations longues par une <b>anticipation</b>.</p><p class="c">Aide de la gardienne pour dissuader les relances longues.</p><p class="c"><b>Retour à la zone le plus vite possible.</b></p><hr><p><b>Attention à être vigilant au repli défensif lorsque nous sommes en 2 pivots dedans.</b></p>'],
+   dg:['A;D;a5 282 30;b 288 28;a1 18 160;a3 150 190;p 150 190 150 214;p 18 160 18 214;p 282 60 282 190;pc 270 50 200 40 160 36;rd 232 66 236 40',
+       'F;d 150 30;d 90 26;d 210 26;a 120 140;a 190 150;a 240 130;g 150 6;g 150 425;p 150 90 150 280;pc 40 120 40 200 40 300;pc 262 120 262 200 262 300;rd 150 120 150 60;rd 230 200 150 330']}
+  ];
+  /* ===== UI ===== */
+  var cur=0,GS=['Présentation','Défense','Transition','Attaque'];
+  function key(i){return 'hb-pj-'+i;}
+  function build(){
+    var h=$('#pjHead');if(!h)return;
+    h.innerHTML='';
+    GS.forEach(function(g){
+      var wrap=document.createElement('div');wrap.className='pjg';
+      var b=document.createElement('b');b.textContent=g;wrap.appendChild(b);
+      F.forEach(function(f,i){if(f.g!==g)return;var a=document.createElement('button');a.type='button';a.className='pjc';a.setAttribute('data-i',i);a.textContent=f.t.replace(/^(Défense 0-6 zone|Défense 0-6 fille à fille|Attaque) · /,'$1 ').replace('Défense 0-6 zone · ','').replace('Attaque · ','');a.onclick=function(){cur=i;show();};wrap.appendChild(a);});
+      h.appendChild(wrap);
+    });
+  }
+  function show(){
+    var f=F[cur],box=$('#pjBody');if(!box)return;
+    Array.prototype.forEach.call(document.querySelectorAll('#pjHead .pjc'),function(a){a.classList.toggle('on',+a.getAttribute('data-i')===cur);});
+    var onA=document.querySelector('#pjHead .pjc.on');if(onA&&onA.scrollIntoView){try{onA.scrollIntoView({block:'nearest',inline:'center'});}catch(_){}}
+    var html='<div class="pjttl"><span class="pjar"></span><h2>'+f.t+'</h2></div><div class="pjmain'+(f.dg.length?'':' notxt')+'">';
+    if(f.dg.length){
+      html+='<div class="pjdg n'+f.dg.length+'">';
+      f.dg.forEach(function(d,i){html+='<figure class="pjfg" data-d="'+i+'">'+render(d,/^F;/.test(d)?'F':'H')+'<span class="pjnum">'+(i+1)+'</span></figure>';});
+      html+='</div>';
+    }
+    html+='<div class="pjtx">'+f.txt.map(function(t){return '<div class="pjbox">'+t+'</div>';}).join('')+'</div></div>';
+    html+='<div class="pjnav"><button type="button" id="pjPrev">‹ Précédent</button><span>'+(cur+1)+' / '+F.length+'</span><button type="button" id="pjNext">Suivant ›</button></div>';
+    box.innerHTML=html;
+    $('#pjPrev').onclick=function(){cur=(cur+F.length-1)%F.length;show();window.scrollTo(0,0);};
+    $('#pjNext').onclick=function(){cur=(cur+1)%F.length;show();window.scrollTo(0,0);};
+    Array.prototype.forEach.call(box.querySelectorAll('.pjfg'),function(fg){fg.onclick=function(){var o=$('#pjZoom');o.innerHTML=fg.innerHTML;o.hidden=false;};});
+    try{localStorage.setItem('hb-pj-cur',cur);}catch(_){}
+  }
+  window.__pjShow=function(){
+    if(!/^#page=projet/.test(location.hash||''))return;
+    if(!$('#pjHead').firstChild){build();try{var c=+localStorage.getItem('hb-pj-cur');if(c>=0&&c<F.length)cur=c;}catch(_){}}
+    show();
+  };
+  window.__pjShow();window.__pjShow();var z=$('#pjZoom');if(z)z.onclick=function(){z.hidden=true;};
+  window.__pjData=F;
+})();
+
 </script>
 <script>
 if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
