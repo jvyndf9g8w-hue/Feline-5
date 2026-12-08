@@ -712,6 +712,8 @@ body.jwork #sessBanner{display:none!important}
 #pjPage .pjtiles{grid-template-columns:repeat(2,minmax(0,1fr))}#pjPage .pjtiles .ht2{min-height:clamp(130px,26vh,240px);cursor:pointer}#pjPage .pjtiles .ht2 b{font-size:clamp(20px,3.4vw,30px)}
 #pjPage .pjtiles .ht2{align-content:center;justify-items:center;text-align:center;gap:10px}#pjPage .pjtiles .ht2 .ti{position:static;width:clamp(56px,9vw,92px);height:clamp(56px,9vw,92px)}#pjPage .pjtiles .ht2 b{margin-top:0}#pjPage .pjtiles .ht2 .tb{left:50%;transform:translateX(-50%)}#pjPage .pjaxt .ht2{min-height:clamp(110px,20vh,180px)}#pjPage .pjaxt .ht2 .ti{width:clamp(44px,6vw,64px);height:clamp(44px,6vw,64px)}#pjPage .pjaxt .pjnew{opacity:.7;border-style:dashed}
 #pjPage .pjtiles:not(.pjaxt) .ht2{min-height:clamp(150px,calc((100vh - 160px)/2),460px)}#pjPage .pjtiles:not(.pjaxt){gap:12px}#pjHead .pjtab.pjhome{background:var(--p-ac);margin-right:6px}
+#pjPage .pjtiles:not(.pjaxt) .ht2{min-height:clamp(90px,calc((100vh - 160px)/4),230px)}#pjPage .pjtiles:not(.pjaxt){align-content:center;min-height:calc(100vh - 200px)}#pjPage .pjaxt .ht2{min-height:clamp(70px,10vh,92px)}#pjPage .pjtiles .ht2 .ti{width:clamp(40px,6vw,60px);height:clamp(40px,6vw,60px)}#pjPage .pjaxt .ht2 .ti{width:clamp(34px,4.5vw,46px);height:clamp(34px,4.5vw,46px)}
+#pjPage .pjdeco{position:absolute;inset:0;color:var(--p-l1);opacity:.2;pointer-events:none}#pjPage .pjdeco svg{width:100%;height:100%;display:block}#pjPage .pjtiles .ht2>*:not(.pjdeco){position:relative}#pjPage .pjtiles .ht2 .ti{position:relative}#pjPage .pjtiles .ht2 .tb{position:absolute}
 #ptHub,#beepPage{display:none;gap:12px;color:#fff}
 body.fwork #ptHub,body.gwork #beepPage{display:grid}
 body.fwork .wrap>*:not(#ptHub),body.gwork .wrap>*:not(#beepPage){display:none!important}
@@ -8888,6 +8890,13 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     ['Transition','Montée de balle, engagement rapide et repli défensif.','M3 12h14M13 6l6 6-6 6'],
     ['Attaque','Supériorité, 7 contre 6, ouverture + entrée DC, YOYO, YOUGO, YAGO, entrée d’arrière, 2 pivots.','M5 19L19 5M9 5h10v10']
   ];
+  var DECO=[
+    '<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice"><circle cx="40" cy="92" r="46" fill="none" stroke="currentColor" stroke-width="7"/><path d="M-4 80c30 6 62 6 90 24M12 52c20 20 40 28 60 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M130 14c20 10 44 14 70 8" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg>',
+    '<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice"><path d="M-6 100c40-40 86-52 150-44" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/><path d="M110 118c30-30 56-44 96-46" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><circle cx="168" cy="26" r="22" fill="none" stroke="currentColor" stroke-width="6"/></svg>',
+    '<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice"><path d="M20 118l36-56M44 118l36-56M68 118l36-56" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="160" cy="84" r="40" fill="none" stroke="currentColor" stroke-width="7"/><path d="M122 70c20 6 44 4 76 22" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>',
+    '<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice"><path d="M-4 30c50 6 90 30 120 80" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><circle cx="150" cy="40" r="34" fill="none" stroke="currentColor" stroke-width="6"/><path d="M124 22c14 14 34 22 52 20M130 58c16 4 30 2 44-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>'
+  ];
+  function deco(k){return '<span class="pjdeco">'+DECO[k%DECO.length]+'</span>';}
   var KEY2='hb-pj-v3',PJ=null,part=null,ci=0,axSel=null;
   function nid(){return 'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
   function byT(t){var r=null;F.forEach(function(f){if(f.t===t)r=f;});return r;}
@@ -8959,7 +8968,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     var h='<div class="hgrid2 pjtiles">';
     PARTS.forEach(function(P,k){
       var L=PJ.parts[P[0]],ax=[];L.forEach(function(f){if(ax.indexOf(f.ax)<0)ax.push(f.ax);});
-      h+='<a class="ht2 pjtile" href="#" data-p="'+k+'"><span class="ti"><svg viewBox="0 0 24 24"><path d="'+P[2]+'"/></svg></span><b>'+P[0]+'</b><i class="tb"></i></a>';
+      h+='<a class="ht2 pjtile" href="#" data-p="'+k+'">'+deco(k)+'<span class="ti"><svg viewBox="0 0 24 24"><path d="'+P[2]+'"/></svg></span><b>'+P[0]+'</b><i class="tb"></i></a>';
     });
     h+='</div>';
     $('#pjBody').innerHTML=h;
@@ -8970,7 +8979,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     var hd=$('#pjHead');hd.innerHTML='';hd.appendChild(tabsRow(PARTS.map(function(P){return P[0];}).indexOf(part)));
     var P=null;PARTS.forEach(function(q){if(q[0]===part)P=q;});
     var h='<div class="hgrid2 pjtiles pjaxt">';
-    axes().forEach(function(a,k){h+='<a class="ht2 pjtile" href="#" data-a="'+k+'"><span class="ti"><svg viewBox="0 0 24 24"><path d="'+P[2]+'"/></svg></span><b>'+esc(a)+'</b><i class="tb"></i></a>';});
+    axes().forEach(function(a,k){h+='<a class="ht2 pjtile" href="#" data-a="'+k+'">'+deco(k)+'<span class="ti"><svg viewBox="0 0 24 24"><path d="'+P[2]+'"/></svg></span><b>'+esc(a)+'</b><i class="tb"></i></a>';});
     h+='<a class="ht2 pjtile pjnew" href="#" data-a="new"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><b>Ajouter un axe</b><i class="tb"></i></a></div>';
     $('#pjBody').innerHTML=h;
     var AX=axes();
