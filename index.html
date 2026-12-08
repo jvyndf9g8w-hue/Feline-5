@@ -711,6 +711,7 @@ body.jwork #sessBanner{display:none!important}
 #pjPage .pjpl2{padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.18)}#pjPage .pjpl2 h3{margin:0 0 6px;font:800 16px system-ui;text-transform:uppercase}#pjPage .pjpl2 ul{margin:0;padding:0;list-style:none;display:grid;gap:2px}#pjPage .pjpl2 button{background:none;border:0;color:var(--p-lt);font:600 14px system-ui;padding:5px 0;text-align:left;cursor:pointer}
 #pjPage .pjtiles{grid-template-columns:repeat(2,minmax(0,1fr))}#pjPage .pjtiles .ht2{min-height:clamp(130px,26vh,240px);cursor:pointer}#pjPage .pjtiles .ht2 b{font-size:clamp(20px,3.4vw,30px)}
 #pjPage .pjtiles .ht2{align-content:center;justify-items:center;text-align:center;gap:10px}#pjPage .pjtiles .ht2 .ti{position:static;width:clamp(56px,9vw,92px);height:clamp(56px,9vw,92px)}#pjPage .pjtiles .ht2 b{margin-top:0}#pjPage .pjtiles .ht2 .tb{left:50%;transform:translateX(-50%)}#pjPage .pjaxt .ht2{min-height:clamp(110px,20vh,180px)}#pjPage .pjaxt .ht2 .ti{width:clamp(44px,6vw,64px);height:clamp(44px,6vw,64px)}#pjPage .pjaxt .pjnew{opacity:.7;border-style:dashed}
+#pjPage .pjtiles:not(.pjaxt) .ht2{min-height:clamp(150px,calc((100vh - 160px)/2),460px)}#pjPage .pjtiles:not(.pjaxt){gap:12px}#pjHead .pjtab.pjhome{background:var(--p-ac);margin-right:6px}
 #ptHub,#beepPage{display:none;gap:12px;color:#fff}
 body.fwork #ptHub,body.gwork #beepPage{display:grid}
 body.fwork .wrap>*:not(#ptHub),body.gwork .wrap>*:not(#beepPage){display:none!important}
@@ -1588,7 +1589,7 @@ body.hwork:not(.phone) .ht2 .td{font-size:clamp(12px,1.1vw,15px)!important}
   </section>
 
   <section id="pjPage" aria-label="Projet de jeu">
-    <div class="snav"><a class="btn" href="#page=home">&#127968; Accueil</a><strong>Projet de jeu &laquo;&nbsp;Jeunes Félines&nbsp;&raquo;</strong><span class="grow"></span><button type="button" class="btn" id="pjIdx" hidden>&#9776; Sommaire</button><a class="btn" href="#page=main">&#9998; Créer un schéma</a></div>
+    <div class="snav"><a class="btn" href="#page=home">&#127968; Accueil</a><strong>Projet de jeu &laquo;&nbsp;Jeunes Félines&nbsp;&raquo;</strong><span class="grow"></span><button type="button" class="btn" id="pjExpTop">&#128196; Exporter le projet</button><a class="btn" href="#page=main">&#9998; Créer un schéma</a></div>
     <div id="pjHead"></div>
     <div id="pjBody"></div>
     <div id="pjZoom" hidden></div>
@@ -8949,6 +8950,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   function zoomNode(n){var o=$('#pjZoom');o.innerHTML='';o.appendChild(n.cloneNode(true));o.hidden=false;}
   function tabsRow(k){
     var r=document.createElement('div');r.className='pjr pjtabs';
+    var hb=document.createElement('button');hb.type='button';hb.className='pjtab pjhome';hb.textContent='🏠 Accueil projet';hb.onclick=function(){part=null;axSel=null;ci=0;show();};r.appendChild(hb);
     PARTS.forEach(function(P,i){var b=document.createElement('button');b.type='button';b.className='pjtab'+(i===k?' on':'');b.textContent=P[0];b.onclick=function(){part=P[0];ci=0;axSel=null;show();};r.appendChild(b);});
     return r;
   }
@@ -8959,12 +8961,10 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
       var L=PJ.parts[P[0]],ax=[];L.forEach(function(f){if(ax.indexOf(f.ax)<0)ax.push(f.ax);});
       h+='<a class="ht2 pjtile" href="#" data-p="'+k+'"><span class="ti"><svg viewBox="0 0 24 24"><path d="'+P[2]+'"/></svg></span><b>'+P[0]+'</b><i class="tb"></i></a>';
     });
-    h+='</div><div class="pjexrow"><button type="button" class="pjadd" id="pjExp">📄 Exporter le projet en document (animé)</button><button type="button" class="pjghost" id="pjRst">↺ Réinitialiser le projet (textes d’origine)</button></div><p class="pjhint">Le document est un fichier unique qui s’ouvre sur iPad, téléphone et ordinateur (Safari, Chrome…), avec les schémas animés. Envoie-le par WhatsApp, mail ou AirDrop. Imprimer / PDF depuis le navigateur donne une version fixe.</p>';
+    h+='</div>';
     $('#pjBody').innerHTML=h;
     Array.prototype.forEach.call(document.querySelectorAll('#pjBody .pjtile'),function(b){b.onclick=function(e){e.preventDefault();part=PARTS[+b.getAttribute('data-p')][0];ci=0;axSel=null;show();};});
-    $('#pjExp').onclick=doExport;
-    $('#pjRst').onclick=function(){if(confirm('Remettre tous les sous-chapitres et textes d’origine ? Tes modifications et schémas insérés seront perdus.')){PJ={parts:defaults()};save2();index();}};
-    var ib=$('#pjIdx');if(ib)ib.hidden=true;window.scrollTo(0,0);
+    window.scrollTo(0,0);
   }
   function axisIndex(){
     var hd=$('#pjHead');hd.innerHTML='';hd.appendChild(tabsRow(PARTS.map(function(P){return P[0];}).indexOf(part)));
@@ -9206,7 +9206,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   };
   var z=$('#pjZoom');if(z)z.onclick=function(){z.hidden=true;};
   var pk=$('#pjPick');if(pk)pk.addEventListener('click',function(e){if(e.target===pk)pk.hidden=true;});
-  var ib=$('#pjIdx');if(ib)ib.onclick=index;
+  var ex=$('#pjExpTop');if(ex)ex.onclick=doExport;
   window.__pjData=F;
   window.__pjShow();
 })();
