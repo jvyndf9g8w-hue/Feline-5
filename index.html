@@ -709,6 +709,8 @@ body.jwork #sessBanner{display:none!important}
 #pjHead .pjtabs{gap:6px}#pjHead .pjtab{border:0;border-radius:10px;padding:6px 14px;font:800 13px system-ui;letter-spacing:.02em;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;flex:0 0 auto}#pjHead .pjtab.on{background:var(--p-ac)}
 #pjPage .pjplan{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 #pjPage .pjpl2{padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.18)}#pjPage .pjpl2 h3{margin:0 0 6px;font:800 16px system-ui;text-transform:uppercase}#pjPage .pjpl2 ul{margin:0;padding:0;list-style:none;display:grid;gap:2px}#pjPage .pjpl2 button{background:none;border:0;color:var(--p-lt);font:600 14px system-ui;padding:5px 0;text-align:left;cursor:pointer}
+#pjPage .pjtiles{grid-template-columns:repeat(2,minmax(0,1fr))}#pjPage .pjtiles .ht2{min-height:clamp(130px,26vh,240px);cursor:pointer}#pjPage .pjtiles .ht2 b{font-size:clamp(20px,3.4vw,30px)}
+#pjPage .pjtiles .ht2{align-content:center;justify-items:center;text-align:center;gap:10px}#pjPage .pjtiles .ht2 .ti{position:static;width:clamp(56px,9vw,92px);height:clamp(56px,9vw,92px)}#pjPage .pjtiles .ht2 b{margin-top:0}#pjPage .pjtiles .ht2 .tb{left:50%;transform:translateX(-50%)}#pjPage .pjaxt .ht2{min-height:clamp(110px,20vh,180px)}#pjPage .pjaxt .ht2 .ti{width:clamp(44px,6vw,64px);height:clamp(44px,6vw,64px)}#pjPage .pjaxt .pjnew{opacity:.7;border-style:dashed}
 #ptHub,#beepPage{display:none;gap:12px;color:#fff}
 body.fwork #ptHub,body.gwork #beepPage{display:grid}
 body.fwork .wrap>*:not(#ptHub),body.gwork .wrap>*:not(#beepPage){display:none!important}
@@ -8885,7 +8887,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     ['Transition','Montée de balle, engagement rapide et repli défensif.','M3 12h14M13 6l6 6-6 6'],
     ['Attaque','Supériorité, 7 contre 6, ouverture + entrée DC, YOYO, YOUGO, YAGO, entrée d’arrière, 2 pivots.','M5 19L19 5M9 5h10v10']
   ];
-  var KEY2='hb-pj-v3',PJ=null,part=null,ci=0;
+  var KEY2='hb-pj-v3',PJ=null,part=null,ci=0,axSel=null;
   function nid(){return 'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
   function byT(t){var r=null;F.forEach(function(f){if(f.t===t)r=f;});return r;}
   function cut(h,m){var i=h.indexOf(m);return i<0?[h,'']:[h.slice(0,i),h.slice(i)];}
@@ -8947,22 +8949,35 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   function zoomNode(n){var o=$('#pjZoom');o.innerHTML='';o.appendChild(n.cloneNode(true));o.hidden=false;}
   function tabsRow(k){
     var r=document.createElement('div');r.className='pjr pjtabs';
-    PARTS.forEach(function(P,i){var b=document.createElement('button');b.type='button';b.className='pjtab'+(i===k?' on':'');b.textContent=P[0];b.onclick=function(){part=P[0];ci=0;show();};r.appendChild(b);});
+    PARTS.forEach(function(P,i){var b=document.createElement('button');b.type='button';b.className='pjtab'+(i===k?' on':'');b.textContent=P[0];b.onclick=function(){part=P[0];ci=0;axSel=null;show();};r.appendChild(b);});
     return r;
   }
   function index(){
-    part=null;var hd=$('#pjHead');hd.innerHTML='';hd.appendChild(tabsRow(-1));
-    var h='<div class="pjhero"><span class="pjar"></span><div><h2>Projet de jeu « Jeunes Félines »</h2><p>17 Félines · Choisis un chapitre dans les onglets ci-dessus.</p></div></div><div class="pjplan">';
+    part=null;var hd=$('#pjHead');hd.innerHTML='';
+    var h='<div class="hgrid2 pjtiles">';
     PARTS.forEach(function(P,k){
       var L=PJ.parts[P[0]],ax=[];L.forEach(function(f){if(ax.indexOf(f.ax)<0)ax.push(f.ax);});
-      h+='<div class="pjpl2"><h3>'+(k+1)+'. '+P[0]+'</h3><ul>'+ax.map(function(a){var i0=0;L.forEach(function(f,i){if(f.ax===a&&!i0)i0=i+1;});return '<li><button type="button" data-p="'+k+'" data-i="'+Math.max(0,i0-1)+'">'+esc(a)+'</button></li>';}).join('')+'</ul></div>';
+      h+='<a class="ht2 pjtile" href="#" data-p="'+k+'"><span class="ti"><svg viewBox="0 0 24 24"><path d="'+P[2]+'"/></svg></span><b>'+P[0]+'</b><i class="tb"></i></a>';
     });
     h+='</div><div class="pjexrow"><button type="button" class="pjadd" id="pjExp">📄 Exporter le projet en document (animé)</button><button type="button" class="pjghost" id="pjRst">↺ Réinitialiser le projet (textes d’origine)</button></div><p class="pjhint">Le document est un fichier unique qui s’ouvre sur iPad, téléphone et ordinateur (Safari, Chrome…), avec les schémas animés. Envoie-le par WhatsApp, mail ou AirDrop. Imprimer / PDF depuis le navigateur donne une version fixe.</p>';
     $('#pjBody').innerHTML=h;
-    Array.prototype.forEach.call(document.querySelectorAll('#pjBody .pjpl2 button'),function(b){b.onclick=function(){part=PARTS[+b.getAttribute('data-p')][0];ci=+b.getAttribute('data-i');show();};});
+    Array.prototype.forEach.call(document.querySelectorAll('#pjBody .pjtile'),function(b){b.onclick=function(e){e.preventDefault();part=PARTS[+b.getAttribute('data-p')][0];ci=0;axSel=null;show();};});
     $('#pjExp').onclick=doExport;
     $('#pjRst').onclick=function(){if(confirm('Remettre tous les sous-chapitres et textes d’origine ? Tes modifications et schémas insérés seront perdus.')){PJ={parts:defaults()};save2();index();}};
     var ib=$('#pjIdx');if(ib)ib.hidden=true;window.scrollTo(0,0);
+  }
+  function axisIndex(){
+    var hd=$('#pjHead');hd.innerHTML='';hd.appendChild(tabsRow(PARTS.map(function(P){return P[0];}).indexOf(part)));
+    var P=null;PARTS.forEach(function(q){if(q[0]===part)P=q;});
+    var h='<div class="hgrid2 pjtiles pjaxt">';
+    axes().forEach(function(a,k){h+='<a class="ht2 pjtile" href="#" data-a="'+k+'"><span class="ti"><svg viewBox="0 0 24 24"><path d="'+P[2]+'"/></svg></span><b>'+esc(a)+'</b><i class="tb"></i></a>';});
+    h+='<a class="ht2 pjtile pjnew" href="#" data-a="new"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><b>Ajouter un axe</b><i class="tb"></i></a></div>';
+    $('#pjBody').innerHTML=h;
+    var AX=axes();
+    Array.prototype.forEach.call(document.querySelectorAll('#pjBody .pjtile'),function(b){b.onclick=function(e){e.preventDefault();var d=b.getAttribute('data-a');
+      if(d==='new'){var n=prompt('Nom du nouvel axe :');if(!n||!n.trim())return;list().push({id:nid(),t:n.trim(),ax:n.trim(),sh:n.trim(),dg:[],blocs:[{s:null,t:''}]});save2();axisIndex();return;}
+      var a=AX[+d],n0=0;list().forEach(function(f,i){if(f.ax===a&&!n0)n0=i+1;});ci=Math.max(0,n0-1);axSel=a;show();};});
+    window.scrollTo(0,0);
   }
   function axes(){var o=[];list().forEach(function(f){if(o.indexOf(f.ax)<0)o.push(f.ax);});return o;}
   function heads(){
@@ -9070,6 +9085,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   }
   function show(keep){
     if(!part){index();return;}
+    if(axSel===null){axisIndex();return;}
     var L=list();if(ci>=L.length)ci=Math.max(0,L.length-1);
     heads();var box=$('#pjBody');
     var f=L[ci];
@@ -9185,7 +9201,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   window.__pjShow=function(){
     var on=/^#page=projet/.test(location.hash||'');
     if(!on){wasOn=false;return;}
-    if(!wasOn){wasOn=true;part=null;}
+    if(!wasOn){wasOn=true;part=null;axSel=null;}
     show(true);
   };
   var z=$('#pjZoom');if(z)z.onclick=function(){z.hidden=true;};
