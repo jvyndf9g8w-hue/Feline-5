@@ -691,6 +691,7 @@ body.jwork #sessBanner{display:none!important}
 #pjPage .pjbar input{flex:1;min-width:0}
 #pjPage .pjpl>span{font:700 13px system-ui;padding:0 4px 4px}
 #pjPage .pjrst{justify-self:start}
+#pjPage .pjexrow{display:flex;gap:10px;flex-wrap:wrap}
 #pjHead .pjplus{background:transparent;border:1px dashed rgba(255,255,255,.5)}
 #pjPage .pjit.rt{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto}
 #pjPage .pjsv svg,#pjPick .pjpt svg{display:block;width:100%;height:auto}
@@ -8899,10 +8900,11 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
       var L=PJ.parts[P[0]];
       h+='<div class="pjcard"><div class="pjch"><svg viewBox="0 0 24 24"><path d="'+P[2]+'"/></svg><span class="pjn">'+(k+1)+'</span></div><h3>'+P[0]+'</h3><p>'+P[1]+'</p><div class="pjchips">'+L.map(function(f,i){return '<button type="button" data-p="'+k+'" data-i="'+i+'">'+esc(f.t)+'</button>';}).join('')+'</div><button type="button" class="pjopen" data-p="'+k+'">Ouvrir le chapitre ›</button></div>';
     });
-    h+='</div><button type="button" class="pjghost pjrst" id="pjRst">↺ Réinitialiser le projet (textes d’origine)</button>';
+    h+='</div><div class="pjexrow"><button type="button" class="pjadd" id="pjExp">📄 Exporter le projet en document (animé)</button><button type="button" class="pjghost" id="pjRst">↺ Réinitialiser le projet (textes d’origine)</button></div><p class="pjhint">Le document est un fichier unique qui s’ouvre sur iPad, téléphone et ordinateur (Safari, Chrome…), avec les schémas animés. Envoie-le par WhatsApp, mail ou AirDrop. Imprimer / PDF depuis le navigateur donne une version fixe.</p>';
     $('#pjBody').innerHTML=h;
     Array.prototype.forEach.call(document.querySelectorAll('#pjBody .pjchips button'),function(b){b.onclick=function(){part=PARTS[+b.getAttribute('data-p')][0];ci=+b.getAttribute('data-i');show();};});
     Array.prototype.forEach.call(document.querySelectorAll('#pjBody .pjopen'),function(b){b.onclick=function(){part=PARTS[+b.getAttribute('data-p')][0];ci=0;show();};});
+    $('#pjExp').onclick=doExport;
     $('#pjRst').onclick=function(){if(confirm('Remettre tous les sous-chapitres et textes d’origine ? Tes modifications et schémas insérés seront perdus.')){PJ={parts:defaults()};save2();index();}};
     var ib=$('#pjIdx');if(ib)ib.hidden=true;window.scrollTo(0,0);
   }
@@ -9004,6 +9006,84 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     $('#pjNext').onclick=function(){if(ci<L.length-1){ci++;show();}else index();window.scrollTo(0,0);};
     var ib=$('#pjIdx');if(ib)ib.hidden=false;
     if(!keep)window.scrollTo(0,0);
+  }
+  /* ===== Export : document autonome (HTML) avec schémas animés ===== */
+  function cssTok(){
+    var out=[],re=/\.(tok|figB|figH|torso[AD]|sleeve[AD]|olU|olF|forearm|hand|hl|hlh|tailO|tailI|tie[AD]|ear|face|hair|lab|shd|ballg|bsh|seam|bhl)\b/;
+    try{Array.prototype.forEach.call(document.styleSheets,function(sh){var rs;try{rs=sh.cssRules;}catch(_){return;}
+      Array.prototype.forEach.call(rs,function(r){if(r.type===1&&r.selectorText&&re.test(r.selectorText)&&!/#(stage|board)\b|body\.|:hover|\.drag|\.orient|\.ring|\.hit/.test(r.selectorText))out.push(r.cssText);});});}catch(_){}
+    return out.join('\n');
+  }
+  function themeVars(){
+    var cs=getComputedStyle(document.documentElement),n=['att','att-edge','att-ink','def','def-edge','def-ink','def-trail','ball','apron','p-d0','p-d1','p-d1b','p-d2','p-d3','p-d4','p-l1','p-l2','p-ac','p-lt','p-lt2','p-ln','p-w1','p-w2'],o='';
+    n.forEach(function(k){var v=cs.getPropertyValue('--'+k).trim();if(v)o+='--'+k+':'+v+';';});return ':root{'+o+'}';
+  }
+  function buildDoc(){
+    var board=document.querySelector('#board');if(!board)return null;
+    var used={},modeFull=false,modeHalf=false;
+    PARTS.forEach(function(P){PJ.parts[P[0]].forEach(function(f){f.blocs.forEach(function(b){if(b.s)used[b.s]=1;});});});
+    var ENT={};
+    lib().forEach(function(e){if(used[e.id]){ENT[e.id]={title:e.title,mode:e.mode,defense:e.defense,defLabels:e.defLabels,extra:e.extra,frames:e.frames};if(e.mode==='full')modeFull=true;else modeHalf=true;}});
+    var bc=board.cloneNode(true);
+    ['trails','ink','propLayer','props','fullSurround'].forEach(function(id){});
+    Array.prototype.forEach.call(bc.querySelectorAll('#trails,#ink,#propLayer,#hintLayer'),function(n){n.remove();});
+    var gh=bc.querySelector('#gHalf'),gf=bc.querySelector('#gFull');
+    if(!modeHalf&&gh)gh.remove();if(!modeFull&&gf)gf.remove();
+    Array.prototype.forEach.call(bc.querySelectorAll('#tokens .tok'),function(g){g.removeAttribute('transform');});
+    bc.setAttribute('width','0');bc.setAttribute('height','0');bc.removeAttribute('role');bc.removeAttribute('aria-label');
+    bc.setAttribute('style','position:absolute;left:-9999px');
+    var firstSvg=bc.outerHTML;
+    function j(o){return JSON.stringify(o).replace(/</g,'\\u003c');}
+    var h='';
+    h+='<nav class="top"><b>Projet de jeu « Jeunes Félines »</b>'+PARTS.map(function(P,k){return '<a href="#c'+k+'">'+P[0]+'</a>';}).join('')+'</nav>';
+    h+='<header class="hero"><div class="ar"></div><div><h1>Projet de jeu « Jeunes Félines »</h1><p>17 Félines · Défense, transition et attaque</p></div></header>';
+    h+='<section class="toc">'+PARTS.map(function(P,k){return '<div class="card"><span class="n">'+(k+1)+'</span><h2><a href="#c'+k+'">'+P[0]+'</a></h2><p>'+P[1]+'</p><ul>'+PJ.parts[P[0]].map(function(f,i){return '<li><a href="#f'+k+'_'+i+'">'+esc(f.t)+'</a></li>';}).join('')+'</ul></div>';}).join('')+'</section>';
+    PARTS.forEach(function(P,k){
+      h+='<section class="part" id="c'+k+'"><h2 class="pt"><span class="ar"></span>'+(k+1)+'. '+P[0]+'</h2>';
+      PJ.parts[P[0]].forEach(function(f,i){
+        h+='<article class="fiche" id="f'+k+'_'+i+'"><h3>'+esc(f.t)+'</h3>';
+        f.blocs.forEach(function(b){
+          var hasS=b.s&&ENT[b.s];
+          h+='<div class="bloc'+(hasS?(b.r?' rt':''):' nos')+'">';
+          if(hasS)h+='<div class="sch" data-e="'+esc(b.s)+'"></div>';
+          h+='<div class="txt">'+(b.t||'')+'</div></div>';
+        });
+        h+='</article>';
+      });
+      h+='</section>';
+    });
+    var css=themeVars()+'\n'+cssTok()+'\n'+
+      '*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;background:var(--p-d0,#0a1530);color:#fff;-webkit-text-size-adjust:100%}'+
+      '.top{position:sticky;top:0;z-index:20;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 14px;background:var(--p-d1,#0e2347);border-bottom:3px solid var(--p-ac,#ed1680)}.top b{margin-right:auto;font-size:14px}.top a{color:#fff;text-decoration:none;background:rgba(255,255,255,.14);padding:7px 12px;border-radius:10px;font-weight:700;font-size:14px}'+
+      '.hero{display:flex;gap:16px;align-items:center;margin:16px auto;max-width:1200px;padding:20px;border-radius:16px;background:linear-gradient(100deg,var(--p-d0,#0a1530),var(--p-d2,#143466));border-bottom:4px solid var(--p-ac,#ed1680)}.hero h1{margin:0;font-size:clamp(22px,4vw,38px);font-style:italic;text-transform:uppercase}.hero p{margin:4px 0 0;opacity:.85}'+
+      '.ar{width:40px;height:24px;background:#fff;flex:none;clip-path:polygon(0 28%,60% 28%,60% 0,100% 50%,60% 100%,60% 72%,0 72%)}'+
+      '.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:1200px;margin:0 auto;padding:0 14px}.card{position:relative;padding:16px;border-radius:16px;background:linear-gradient(160deg,var(--p-d3,#1c3f8c),var(--p-d2,#143466));border:1px solid rgba(255,255,255,.2)}.card h2{margin:0 0 4px;font-style:italic;text-transform:uppercase}.card h2 a{color:#fff;text-decoration:none}.card p{margin:0 0 8px;opacity:.85;font-size:14px}.card ul{margin:0;padding-left:18px;font-size:14px}.card li a{color:var(--p-lt,#cfdcff)}.n{position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--p-ac,#ed1680);display:grid;place-items:center;font-weight:800}'+
+      '.part{max-width:1200px;margin:28px auto 0;padding:0 14px}.pt{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:12px 16px;border-radius:14px;background:linear-gradient(90deg,var(--p-d0,#0a1530),var(--p-d2,#143466));border-bottom:4px solid var(--p-ac,#ed1680);font-size:clamp(20px,3vw,28px)}'+
+      '.fiche{margin:0 0 22px;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);break-inside:avoid}.fiche h3{margin:0 0 12px;font-size:clamp(18px,2.6vw,24px);color:var(--p-lt,#cfdcff)}'+
+      '.bloc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start;margin-bottom:14px}.bloc.rt .sch{order:2}.bloc.rt{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.bloc.nos{grid-template-columns:1fr}'+
+      '.txt{background:var(--p-d0,#0a1530);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px;font-size:15px}.txt p{margin:0 0 8px}.txt p:last-child{margin:0}.txt h4{margin:0 0 6px;color:var(--p-lt,#cfdcff)}.txt ul{margin:0;padding-left:20px}.txt .c{text-align:center}.pr{font-style:normal;font-weight:700;color:#ff5a5a}.pg{font-style:normal;font-weight:700;color:#4ff08a}.txt hr{border:0;border-top:1px solid rgba(255,255,255,.2)}'+
+      '.sch{border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.3);background:var(--p-d0,#0a1530)}.sch .sv{cursor:zoom-in}.sch svg.pjsvgb{display:block;width:100%;height:auto}.sch .shd{display:none}.bar{display:flex;gap:10px;align-items:center;padding:8px}.bar button{width:44px;height:44px;border:0;border-radius:50%;background:var(--p-ac,#ed1680);color:#fff;font-size:18px}.bar input{flex:1;min-width:0}.cap{padding:0 10px 8px;font-weight:700;font-size:13px}'+
+      '#zm{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);display:none;place-items:center;padding:10px}#zm.on{display:grid}#zm svg{max-width:96vw;max-height:92vh;width:auto;height:auto}'+
+      '@media(max-width:760px){.bloc,.bloc.rt{grid-template-columns:1fr}.bloc.rt .sch{order:0}}'+
+      '@media print{.top{display:none}body{background:#fff;color:#000}.fiche,.card,.hero,.pt{background:#fff!important;color:#000;border:1px solid #999}.txt{background:#fff;color:#000}.bar{display:none}}';
+    var anim=window.__tacAnim.toString();
+    var js='var IDS_A=["AG","ARG","DC","ARD","AD","P","AX"],IDS_D=["D1","D2","D3","D4","D5","D6"];var ENT='+j(ENT)+';var anim='+anim+';\n'+
+      '(function(){var els=document.querySelectorAll(".sch[data-e]");Array.prototype.forEach.call(els,function(box){var e=ENT[box.getAttribute("data-e")];if(!e)return;e=Object.assign({},e);var A=anim(e);if(!A){box.textContent="Schéma indisponible";return;}'+
+      'var sv=document.createElement("div");sv.className="sv";sv.appendChild(A.svg);box.appendChild(sv);var bar=document.createElement("div");bar.className="bar";var pb=document.createElement("button");pb.textContent="▶";var rg=document.createElement("input");rg.type="range";rg.min=0;rg.max=Math.max(1,A.n-1)*100;rg.value=0;bar.appendChild(pb);bar.appendChild(rg);box.appendChild(bar);'+
+      'var cp=document.createElement("div");cp.className="cap";cp.textContent=e.title||"";box.appendChild(cp);var t=0,run=false,last=0;function set(v){t=v;A.set(t);rg.value=Math.round(t*100);}'+
+      'function tick(ts){if(!run)return;t+=(ts-last)/1000/1.3;last=ts;if(t>=A.n-1){set(A.n-1);run=false;pb.textContent="↺";return;}set(t);requestAnimationFrame(tick);}'+
+      'pb.onclick=function(){if(run){run=false;pb.textContent="▶";return;}if(t>=A.n-1)set(0);run=true;pb.textContent="⏸";last=performance.now();requestAnimationFrame(tick);};rg.oninput=function(){run=false;pb.textContent="▶";set(rg.value/100);};'+
+      'sv.onclick=function(){var z=document.getElementById("zm");z.innerHTML="";z.appendChild(A.svg.cloneNode(true));z.className="on";};});'+
+      'document.getElementById("zm").onclick=function(){this.className="";};})();';
+    return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projet de jeu – Jeunes Félines</title><style>'+css+'</style></head><body>'+firstSvg+h+'<div id="zm"></div><script>'+js.replace(/<\/script/gi,'<\\/script')+'<\/script></body></html>';
+  }
+  window.__pjExport=buildDoc;
+  function doExport(){
+    var html=buildDoc();if(!html){alert('Export impossible.');return;}
+    var name='Projet-de-jeu-Jeunes-Felines.html',blob=new Blob([html],{type:'text/html'});
+    try{var file=new File([blob],name,{type:'text/html'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Projet de jeu – Jeunes Félines'}).catch(function(){});return;}}catch(_){}
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href);},4000);
   }
   var wasOn=false;
   window.__pjShow=function(){
