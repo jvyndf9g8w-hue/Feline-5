@@ -691,6 +691,8 @@ body.jwork #sessBanner{display:none!important}
 #pjPage .pjbar input{flex:1;min-width:0}
 #pjPage .pjpl>span{font:700 13px system-ui;padding:0 4px 4px}
 #pjPage .pjrst{justify-self:start}
+#pjPage .pjx{position:absolute;left:6px;top:6px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(0,0,0,.75);color:#fff;font-size:15px;cursor:pointer}
+#pjPage .pjtyp{margin-bottom:12px}
 #pjPage .pjexrow{display:flex;gap:10px;flex-wrap:wrap}
 #pjHead .pjplus{background:transparent;border:1px dashed rgba(255,255,255,.5)}
 #pjPage .pjit.rt{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto}
@@ -8876,11 +8878,12 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   function nid(){return 'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
   function defaults(){
     var o={};PARTS.forEach(function(P){o[P[0]]=[];});
-    F.forEach(function(f){o[f.g].push({id:nid(),t:f.t,blocs:f.txt.map(function(t){return {s:null,t:t};})});});
+    F.forEach(function(f){o[f.g].push({id:nid(),t:f.t,dg:f.dg.slice(),blocs:f.txt.map(function(t){return {s:null,t:t};})});});
     return o;
   }
+  function origOf(t){var r=null;F.forEach(function(f){if(f.t===t)r=f;});return r;}
   function load2(){
-    try{var r=JSON.parse(localStorage.getItem(KEY2)||'null');if(r&&r.parts){PJ=r;PARTS.forEach(function(P){if(!PJ.parts[P[0]])PJ.parts[P[0]]=[];});return;}}catch(_){}
+    try{var r=JSON.parse(localStorage.getItem(KEY2)||'null');if(r&&r.parts){PJ=r;PARTS.forEach(function(P){if(!PJ.parts[P[0]])PJ.parts[P[0]]=[];PJ.parts[P[0]].forEach(function(f){if(f.dg===undefined){var o=origOf(f.t);f.dg=o?o.dg.slice():[];}});});save2();return;}}catch(_){}
     PJ={parts:defaults()};
     try{var u=JSON.parse(localStorage.getItem('hb-pj-user')||'{}');var ins=u.ins||{};
       Object.keys(PJ.parts).forEach(function(p){PJ.parts[p].forEach(function(f){(ins[f.t]||[]).forEach(function(it){f.blocs.push({s:it.id,t:it.t||''});});});});}catch(_){}
@@ -8913,7 +8916,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     var s=document.createElement('button');s.type='button';s.className='pjc pjs';s.textContent='☰ Sommaire';s.onclick=index;hd.appendChild(s);
     var wrap=document.createElement('div');wrap.className='pjg';var b=document.createElement('b');b.textContent=part;wrap.appendChild(b);
     list().forEach(function(f,i){var a=document.createElement('button');a.type='button';a.className='pjc'+(i===ci?' on':'');a.setAttribute('data-i',i);a.textContent=f.t;a.onclick=function(){ci=i;show();};wrap.appendChild(a);});
-    var ad=document.createElement('button');ad.type='button';ad.className='pjc pjplus';ad.textContent='＋ Sous-chapitre';ad.onclick=function(){var t=prompt('Titre du nouveau sous-chapitre :');if(!t||!t.trim())return;list().push({id:nid(),t:t.trim(),blocs:[{s:null,t:''}]});ci=list().length-1;save2();show();};
+    var ad=document.createElement('button');ad.type='button';ad.className='pjc pjplus';ad.textContent='＋ Sous-chapitre';ad.onclick=function(){var t=prompt('Titre du nouveau sous-chapitre :');if(!t||!t.trim())return;list().push({id:nid(),t:t.trim(),dg:[],blocs:[{s:null,t:''}]});ci=list().length-1;save2();show();};
     wrap.appendChild(ad);hd.appendChild(wrap);
     var on=hd.querySelector('.pjc.on');if(on&&on.scrollIntoView){try{on.scrollIntoView({block:'nearest',inline:'center'});}catch(_){}}
   }
@@ -8987,13 +8990,33 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     m.querySelector('#pjAddS').onclick=function(){picker(function(id){f.blocs.push({s:id,t:''});save2();show(true);});};
     m.querySelector('#pjAddT').onclick=function(){f.blocs.push({s:null,t:''});save2();show(true);};
   }
+  function typ(f,host){
+    var o=origOf(f.t);
+    if(!f.dg||!f.dg.length){
+      if(o&&o.dg.length){var bk=document.createElement('button');bk.type='button';bk.className='pjghost';bk.textContent='↺ Rétablir les schémas types';bk.onclick=function(){f.dg=o.dg.slice();save2();show(true);};host.appendChild(bk);}
+      return;
+    }
+    var w=document.createElement('div');w.className='pjmine pjtyp';
+    var hh=document.createElement('div');hh.className='pjmh';hh.innerHTML='<h3>Schémas types</h3><div class="pjmb"><button type="button" class="pjghost">🗑 Supprimer tous les schémas types</button></div>';
+    hh.querySelector('button').onclick=function(){if(confirm('Supprimer tous les schémas types de ce sous-chapitre ?')){f.dg=[];save2();show(true);}};
+    w.appendChild(hh);
+    var g=document.createElement('div');g.className='pjdg n'+f.dg.length;
+    f.dg.forEach(function(d,i){
+      var fg=document.createElement('figure');fg.className='pjfg';fg.innerHTML=render(d,/^F;/.test(d)?'F':'H')+'<span class="pjnum">'+(i+1)+'</span>';
+      var x=document.createElement('button');x.type='button';x.className='pjx';x.textContent='✕';x.title='Supprimer ce schéma type';
+      x.onclick=function(ev){ev.stopPropagation();f.dg.splice(i,1);save2();show(true);};
+      fg.onclick=function(){var sv=fg.querySelector('svg');if(sv)zoomNode(sv);};fg.appendChild(x);g.appendChild(fg);
+    });
+    w.appendChild(g);host.appendChild(w);
+  }
   function show(keep){
     if(!part){index();return;}
     var L=list();if(ci>=L.length)ci=Math.max(0,L.length-1);
     heads();var box=$('#pjBody');
     var f=L[ci];
     if(!f){box.innerHTML='<div class="pjttl"><span class="pjar"></span><h2>'+part+'</h2></div><p class="pjhint">Aucun sous-chapitre. Utilise « ＋ Sous-chapitre ».</p>';return;}
-    box.innerHTML='<div class="pjttl"><span class="pjar"></span><h2>'+esc(f.t)+'</h2><span class="grow"></span><div class="pjtools"><button type="button" id="pjRen" title="Renommer">✎</button><button type="button" id="pjL" title="Déplacer à gauche">◀</button><button type="button" id="pjR" title="Déplacer à droite">▶</button><button type="button" id="pjDel" title="Supprimer ce sous-chapitre">🗑</button></div></div><div id="pjMineHost"></div>';
+    box.innerHTML='<div class="pjttl"><span class="pjar"></span><h2>'+esc(f.t)+'</h2><span class="grow"></span><div class="pjtools"><button type="button" id="pjRen" title="Renommer">✎</button><button type="button" id="pjL" title="Déplacer à gauche">◀</button><button type="button" id="pjR" title="Déplacer à droite">▶</button><button type="button" id="pjDel" title="Supprimer ce sous-chapitre">🗑</button></div></div><div id="pjTypHost"></div><div id="pjMineHost"></div>';
+    typ(f,$('#pjTypHost'));
     blocs(f,$('#pjMineHost'));
     $('#pjRen').onclick=function(){var t=prompt('Nouveau titre :',f.t);if(t&&t.trim()){f.t=t.trim();save2();show(true);}};
     $('#pjL').onclick=function(){if(ci>0){L.splice(ci-1,0,L.splice(ci,1)[0]);ci--;save2();show(true);}};
@@ -9035,13 +9058,13 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     var firstSvg=bc.outerHTML;
     function j(o){return JSON.stringify(o).replace(/</g,'\\u003c');}
     var h='';
-    h+='<nav class="top"><b>Projet de jeu « Jeunes Félines »</b>'+PARTS.map(function(P,k){return '<a href="#c'+k+'">'+P[0]+'</a>';}).join('')+'</nav>';
-    h+='<header class="hero"><div class="ar"></div><div><h1>Projet de jeu « Jeunes Félines »</h1><p>17 Félines · Défense, transition et attaque</p></div></header>';
-    h+='<section class="toc">'+PARTS.map(function(P,k){return '<div class="card"><span class="n">'+(k+1)+'</span><h2><a href="#c'+k+'">'+P[0]+'</a></h2><p>'+P[1]+'</p><ul>'+PJ.parts[P[0]].map(function(f,i){return '<li><a href="#f'+k+'_'+i+'">'+esc(f.t)+'</a></li>';}).join('')+'</ul></div>';}).join('')+'</section>';
+    h+='<nav class="top"><button type="button" class="tb home" data-k="-1">☰ Sommaire</button><b class="tt">Projet de jeu « Jeunes Félines »</b>'+PARTS.map(function(P,k){return '<button type="button" class="tb" data-k="'+k+'">'+P[0]+'</button>';}).join('')+'</nav><div class="chips" id="chips"></div>';
+    h+='<main><section class="home" id="home"><header class="hero"><div class="ar"></div><div><h1>Projet de jeu « Jeunes Félines »</h1><p>17 Félines · Défense, transition et attaque. Touche un chapitre.</p></div></header><div class="toc">'+PARTS.map(function(P,k){return '<div class="card"><span class="n">'+(k+1)+'</span><h2><button type="button" class="lk" data-k="'+k+'" data-i="0">'+P[0]+'</button></h2><p>'+P[1]+'</p><ul>'+PJ.parts[P[0]].map(function(f,i){return '<li><button type="button" class="lk" data-k="'+k+'" data-i="'+i+'">'+esc(f.t)+'</button></li>';}).join('')+'</ul></div>';}).join('')+'</div></section>';
     PARTS.forEach(function(P,k){
-      h+='<section class="part" id="c'+k+'"><h2 class="pt"><span class="ar"></span>'+(k+1)+'. '+P[0]+'</h2>';
+      h+='<section class="part" data-k="'+k+'"><h2 class="pt"><span class="ar"></span>'+(k+1)+'. '+P[0]+'</h2>';
       PJ.parts[P[0]].forEach(function(f,i){
-        h+='<article class="fiche" id="f'+k+'_'+i+'"><h3>'+esc(f.t)+'</h3>';
+        h+='<article class="fiche" data-k="'+k+'" data-i="'+i+'"><h3>'+esc(f.t)+'</h3>';
+        if(f.dg&&f.dg.length){h+='<div class="typ">'+f.dg.map(function(d,n){return '<figure>'+render(d,/^F;/.test(d)?'F':'H')+'<span class="num">'+(n+1)+'</span></figure>';}).join('')+'</div>';}
         f.blocs.forEach(function(b){
           var hasS=b.s&&ENT[b.s];
           h+='<div class="bloc'+(hasS?(b.r?' rt':''):' nos')+'">';
@@ -9052,6 +9075,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
       });
       h+='</section>';
     });
+    h+='</main>';
     var css=themeVars()+'\n'+cssTok()+'\n'+
       '*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;background:var(--p-d0,#0a1530);color:#fff;-webkit-text-size-adjust:100%}'+
       '.top{position:sticky;top:0;z-index:20;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 14px;background:var(--p-d1,#0e2347);border-bottom:3px solid var(--p-ac,#ed1680)}.top b{margin-right:auto;font-size:14px}.top a{color:#fff;text-decoration:none;background:rgba(255,255,255,.14);padding:7px 12px;border-radius:10px;font-weight:700;font-size:14px}'+
@@ -9065,16 +9089,29 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
       '.sch{border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.3);background:var(--p-d0,#0a1530)}.sch .sv{cursor:zoom-in}.sch svg.pjsvgb{display:block;width:100%;height:auto}.sch .shd{display:none}.bar{display:flex;gap:10px;align-items:center;padding:8px}.bar button{width:44px;height:44px;border:0;border-radius:50%;background:var(--p-ac,#ed1680);color:#fff;font-size:18px}.bar input{flex:1;min-width:0}.cap{padding:0 10px 8px;font-weight:700;font-size:13px}'+
       '#zm{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);display:none;place-items:center;padding:10px}#zm.on{display:grid}#zm svg{max-width:96vw;max-height:92vh;width:auto;height:auto}'+
       '@media(max-width:760px){.bloc,.bloc.rt{grid-template-columns:1fr}.bloc.rt .sch{order:0}}'+
-      '@media print{.top{display:none}body{background:#fff;color:#000}.fiche,.card,.hero,.pt{background:#fff!important;color:#000;border:1px solid #999}.txt{background:#fff;color:#000}.bar{display:none}}';
+      '.tb{border:0;color:#fff;background:rgba(255,255,255,.14);padding:10px 14px;border-radius:10px;font:700 15px system-ui;cursor:pointer;min-height:44px}.tb.act{background:var(--p-ac,#ed1680)}.tb.home{background:rgba(255,255,255,.22)}.top .tt{margin-right:auto;font-size:14px}\n.chips{display:none}.chips.vis{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;background:var(--p-d1,#0e2347);position:sticky;top:64px;z-index:19;-webkit-overflow-scrolling:touch}.chip{flex:0 0 auto;border:0;border-radius:999px;padding:9px 14px;background:rgba(255,255,255,.14);color:#fff;font:600 14px system-ui;cursor:pointer;white-space:nowrap}.chip.act{background:var(--p-ac,#ed1680)}\n.lk{background:none;border:0;color:var(--p-lt,#cfdcff);font:inherit;text-align:left;padding:4px 0;cursor:pointer;text-decoration:underline}.card h2 .lk{color:#fff;font:inherit;font-style:italic;text-transform:uppercase;text-decoration:none}.home .hero{margin:16px 14px}\n.js .home,.js .part,.js .fiche{display:none}.js .home.on,.js .part.on,.js .fiche.on{display:block}\n.nv{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 30px}.nv button{border:0;border-radius:12px;padding:14px 20px;background:var(--p-ac,#ed1680);color:#fff;font:700 15px system-ui;min-height:48px;cursor:pointer}\n.typ{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}.typ figure{position:relative;margin:0;border-radius:10px;overflow:hidden;border:2px solid rgba(255,255,255,.3);cursor:zoom-in;background:var(--p-l2,#5576c6)}.typ svg{display:block;width:100%;height:auto}.typ .num{position:absolute;right:6px;bottom:6px;background:#000;color:#fff;border:1px solid #fff;border-radius:4px;width:24px;height:24px;display:grid;place-items:center;font:800 14px system-ui}\n.home .toc{padding:0 14px}\n@media(max-width:520px){.typ{grid-template-columns:1fr}.top .tt{display:none}.chips.vis{top:116px}}\n:root{--pj-floor:var(--p-l2,#5576c6);--pj-zone:var(--p-d2,#143466)}\n'+
+      '@media print{.js .home,.js .part,.js .fiche{display:block!important}.chips,.nv,.tb{display:none!important}.top{display:none}body{background:#fff;color:#000}.fiche,.card,.hero,.pt{background:#fff!important;color:#000;border:1px solid #999}.txt{background:#fff;color:#000}.bar{display:none}}';
     var anim=window.__tacAnim.toString();
-    var js='var IDS_A=["AG","ARG","DC","ARD","AD","P","AX"],IDS_D=["D1","D2","D3","D4","D5","D6"];var ENT='+j(ENT)+';var anim='+anim+';\n'+
+    var js='var IDS_A=["AG","ARG","DC","ARD","AD","P","AX"],IDS_D=["D1","D2","D3","D4","D5","D6"];var ENT='+j(ENT)+';var anim='+anim+';var NAMES='+j(PARTS.map(function(P){return PJ.parts[P[0]].map(function(f){return f.t;});}))+';\n'+
       '(function(){var els=document.querySelectorAll(".sch[data-e]");Array.prototype.forEach.call(els,function(box){var e=ENT[box.getAttribute("data-e")];if(!e)return;e=Object.assign({},e);var A=anim(e);if(!A){box.textContent="Schéma indisponible";return;}'+
       'var sv=document.createElement("div");sv.className="sv";sv.appendChild(A.svg);box.appendChild(sv);var bar=document.createElement("div");bar.className="bar";var pb=document.createElement("button");pb.textContent="▶";var rg=document.createElement("input");rg.type="range";rg.min=0;rg.max=Math.max(1,A.n-1)*100;rg.value=0;bar.appendChild(pb);bar.appendChild(rg);box.appendChild(bar);'+
       'var cp=document.createElement("div");cp.className="cap";cp.textContent=e.title||"";box.appendChild(cp);var t=0,run=false,last=0;function set(v){t=v;A.set(t);rg.value=Math.round(t*100);}'+
       'function tick(ts){if(!run)return;t+=(ts-last)/1000/1.3;last=ts;if(t>=A.n-1){set(A.n-1);run=false;pb.textContent="↺";return;}set(t);requestAnimationFrame(tick);}'+
       'pb.onclick=function(){if(run){run=false;pb.textContent="▶";return;}if(t>=A.n-1)set(0);run=true;pb.textContent="⏸";last=performance.now();requestAnimationFrame(tick);};rg.oninput=function(){run=false;pb.textContent="▶";set(rg.value/100);};'+
       'sv.onclick=function(){var z=document.getElementById("zm");z.innerHTML="";z.appendChild(A.svg.cloneNode(true));z.className="on";};});'+
-      'document.getElementById("zm").onclick=function(){this.className="";};})();';
+      'Array.prototype.forEach.call(document.querySelectorAll(".typ figure"),function(f){f.onclick=function(){var z=document.getElementById("zm");z.innerHTML="";z.appendChild(f.querySelector("svg").cloneNode(true));z.className="on";};});'+
+      'document.getElementById("zm").onclick=function(){this.className="";};'+
+      /* navigation par chapitres */
+      'var body=document.body;body.className+=" js";var K=-1,I=0;var chips=document.getElementById("chips");'+
+      'function show(k,i){K=k;I=i||0;Array.prototype.forEach.call(document.querySelectorAll(".home,.part,.fiche"),function(n){n.classList.remove("on");});'+
+      'Array.prototype.forEach.call(document.querySelectorAll(".tb"),function(b){b.classList.toggle("act",+b.getAttribute("data-k")===k);});chips.innerHTML="";'+
+      'if(k<0){document.getElementById("home").classList.add("on");chips.className="chips";}else{'+
+      'var part=document.querySelector(".part[data-k=\\""+k+"\\"]");part.classList.add("on");var fs=part.querySelectorAll(".fiche");if(I>=fs.length)I=fs.length-1;'+
+      'Array.prototype.forEach.call(fs,function(f,n){f.classList.toggle("on",n===I);var c=document.createElement("button");c.type="button";c.className="chip"+(n===I?" act":"");c.textContent=NAMES[k][n];c.onclick=function(){show(k,n);};chips.appendChild(c);});chips.className="chips vis";'+
+      'var nv=part.querySelector(".nv");if(nv)nv.remove();nv=document.createElement("div");nv.className="nv";var pv=document.createElement("button");pv.textContent=I>0?"‹ Précédent":"‹ Sommaire";pv.onclick=function(){if(I>0)show(k,I-1);else show(-1);};var nx=document.createElement("button");nx.textContent=I<fs.length-1?"Suivant ›":"Chapitre suivant ›";nx.onclick=function(){if(I<fs.length-1)show(k,I+1);else if(k<NAMES.length-1)show(k+1,0);else show(-1);};var sp=document.createElement("span");sp.textContent=(I+1)+" / "+fs.length;nv.appendChild(pv);nv.appendChild(sp);nv.appendChild(nx);part.appendChild(nv);}'+
+      'window.scrollTo(0,0);try{history.replaceState(null,"",k<0?"#":"#c"+k+"-"+I);}catch(_){}}'+
+      'Array.prototype.forEach.call(document.querySelectorAll(".tb,.lk"),function(b){b.onclick=function(){show(+b.getAttribute("data-k"),+(b.getAttribute("data-i")||0));};});'+
+      'var m=/#c(\\d+)-(\\d+)/.exec(location.hash);if(m)show(+m[1],+m[2]);else show(-1);})();';
     return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projet de jeu – Jeunes Félines</title><style>'+css+'</style></head><body>'+firstSvg+h+'<div id="zm"></div><script>'+js.replace(/<\/script/gi,'<\\/script')+'<\/script></body></html>';
   }
   window.__pjExport=buildDoc;
