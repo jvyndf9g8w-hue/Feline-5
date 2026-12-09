@@ -736,6 +736,7 @@ body.phone #pjHead .pjtab{padding:7px 11px;font-size:12.5px;white-space:nowrap}
 #pjHead .pjtab.pjback{background:rgba(255,255,255,.22);margin-left:6px}
 #pjPage .pjsubs2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.18)}#pjPage .pjsubs2 b{font:800 13px system-ui;text-transform:uppercase;letter-spacing:.04em;color:var(--p-l1);margin-right:4px}
 #pjPage .pjsubs2 .pjc{border:0;border-radius:12px;padding:9px 14px;font:700 13px system-ui;background:rgba(255,255,255,.14);color:#fff;white-space:nowrap;cursor:pointer}#pjPage .pjsubs2 .pjplus{background:transparent;border:1px dashed rgba(255,255,255,.55)}
+#pjPage .pjsubs2{gap:14px;padding:16px 18px}#pjPage .pjsubs2 b{font-size:22px}#pjPage .pjsubs2 .pjc{padding:18px 28px;font-size:26px;border-radius:20px}#pjPage .pjic1 .pjitt{min-height:260px}body.phone #pjPage .pjsubs2 .pjc{padding:14px 18px;font-size:19px}body.phone #pjPage .pjsubs2 b{font-size:16px;flex:1 1 100%}
 #ptHub,#beepPage{display:none;gap:12px;color:#fff}
 body.fwork #ptHub,body.gwork #beepPage{display:grid}
 body.fwork .wrap>*:not(#ptHub),body.gwork .wrap>*:not(#beepPage){display:none!important}
@@ -9104,7 +9105,6 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   function typ(f,host){
     var o=origOf(f.t);
     if(!f.dg||!f.dg.length){
-      if(o&&o.dg.length){var bk=document.createElement('button');bk.type='button';bk.className='pjghost';bk.textContent='↺ Rétablir les schémas types';bk.onclick=function(){f.dg=o.dg.slice();save2();show(true);};host.appendChild(bk);}
       return;
     }
     var w=document.createElement('div');w.className='pjmine pjtyp';
@@ -9124,10 +9124,10 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     var L=list(),f=L[ci];heads();var box=$('#pjBody');
     var D=PJ.intro||(PJ.intro={}),k=part+'|'+f.ax,o=D[k]||(D[k]={i:'',p:''});
     var subs=L.filter(function(x){return x.ax===f.ax;});
-    box.innerHTML='<div class="pjttl"><span class="pjar"></span><h2>'+esc(f.ax)+'</h2></div><div class="pjintro"><section class="pjic"><h3>Intention</h3><div class="pjitt" id="pjIi" contenteditable="true" data-ph="Écris ici l’intention : ce que l’équipe cherche à obtenir…"></div></section><section class="pjic"><h3>Principes</h3><div class="pjitt" id="pjIp" contenteditable="true" data-ph="Écris ici les principes de jeu : règles, repères, consignes clés…"></div></section></div><div class="pjnav"><button type="button" id="pjGo">Voir les schémas et le détail ›</button></div>';
-    var ei=$('#pjIi'),ep=$('#pjIp');ei.innerHTML=o.i||'';ep.innerHTML=o.p||'';
-    ei.oninput=function(){o.i=ei.innerHTML;save2();};ep.oninput=function(){o.p=ep.innerHTML;save2();};
-    $('#pjGo').onclick=function(){introOn=false;show();};
+    if(o.p){var em=(o.i||'').replace(/<[^>]*>|&nbsp;|\s/g,'');o.i=(em?o.i+'<br>':'')+o.p;o.p='';save2();}
+    box.innerHTML='<div class="pjttl"><span class="pjar"></span><h2>'+esc(f.ax)+'</h2></div><section class="pjic pjic1"><h3>Intention</h3><div class="pjitt" id="pjIi" contenteditable="true" data-ph="Écris ici l’intention et les principes : ce que l’équipe cherche à obtenir, règles, repères, consignes clés…"></div></section>';
+    var ei=$('#pjIi');ei.innerHTML=o.i||'';
+    ei.oninput=function(){o.i=ei.innerHTML;save2();};
     var sr=document.createElement('div');sr.className='pjsubs2';
     var lb=document.createElement('b');lb.textContent='Développer :';sr.appendChild(lb);
     L.forEach(function(x,i){if(x.ax!==f.ax)return;var a=document.createElement('button');a.type='button';a.className='pjc pjsub';a.textContent=x.sh||x.t;a.onclick=function(){ci=i;introOn=false;show();};sr.appendChild(a);});
@@ -9194,7 +9194,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
       PJ.parts[P[0]].forEach(function(f,i){
         h+='<article class="fiche" data-k="'+k+'" data-i="'+i+'"><h3>'+esc(f.t)+'</h3>';
         var Li=PJ.parts[P[0]],firstOfAx=(i===0||Li[i-1].ax!==f.ax),io=(PJ.intro||{})[P[0]+'|'+f.ax]||{i:'',p:''};
-        if(P[0]!=='Présentation'&&firstOfAx&&((io.i||'').replace(/<[^>]*>|&nbsp;|\s/g,'')||(io.p||'').replace(/<[^>]*>|&nbsp;|\s/g,''))){h+='<div class="intro"><section><h4>Intention</h4><div>'+(io.i||'')+'</div></section><section><h4>Principes</h4><div>'+(io.p||'')+'</div></section></div>';}
+        if(P[0]!=='Présentation'&&firstOfAx&&((io.i||'').replace(/<[^>]*>|&nbsp;|\s/g,'')||(io.p||'').replace(/<[^>]*>|&nbsp;|\s/g,''))){h+='<div class="intro"><section><h4>Intention</h4><div>'+(io.i||'')+((io.i&&io.p)?'<br>':'')+(io.p||'')+'</div></section></div>';}
         if(f.dg&&f.dg.length){h+='<div class="typ">'+f.dg.map(function(d,n){return '<figure>'+render(d,/^F;/.test(d)?'F':'H')+'<span class="num">'+(n+1)+'</span></figure>';}).join('')+'</div>';}
         f.blocs.forEach(function(b){
           var hasS=b.s&&ENT[b.s];
@@ -9214,7 +9214,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
       '.ar{width:40px;height:24px;background:#fff;flex:none;clip-path:polygon(0 28%,60% 28%,60% 0,100% 50%,60% 100%,60% 72%,0 72%)}'+
       '.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:1200px;margin:0 auto;padding:0 14px}.card{position:relative;padding:16px;border-radius:16px;background:linear-gradient(160deg,var(--p-d3,#1c3f8c),var(--p-d2,#143466));border:1px solid rgba(255,255,255,.2)}.card h2{margin:0 0 4px;font-style:italic;text-transform:uppercase}.card h2 a{color:#fff;text-decoration:none}.card p{margin:0 0 8px;opacity:.85;font-size:14px}.card ul{margin:0;padding-left:18px;font-size:14px}.card li a{color:var(--p-lt,#cfdcff)}.n{position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--p-ac,#ed1680);display:grid;place-items:center;font-weight:800}'+
       '.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1200px;margin:0 auto;padding:14px;align-content:center;min-height:calc(100vh - 150px)}.tiles.ax{min-height:0;align-content:start}.tile{position:relative;overflow:hidden;display:grid;justify-items:center;align-content:center;gap:10px;min-height:clamp(120px,calc((100vh - 220px)/3),280px);border-radius:18px;border:1px solid rgba(255,255,255,.22);background:linear-gradient(160deg,var(--p-d3,#1c3f8c),var(--p-d2,#143466));color:#fff;text-align:center;cursor:pointer;font:inherit}.tiles.ax .tile{min-height:clamp(80px,12vh,110px)}.tile .ti{position:relative;width:clamp(44px,7vw,64px);height:clamp(44px,7vw,64px);color:var(--p-l1,#7a95d6)}.tiles.ax .ti{width:clamp(34px,5vw,46px);height:clamp(34px,5vw,46px)}.tile .ti svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.tile b{position:relative;font-size:clamp(20px,3.4vw,30px);font-style:italic;font-weight:800;text-transform:uppercase;line-height:1.05;padding:0 10px}.tiles.ax .tile b{font-size:clamp(15px,2.2vw,22px)}.tile .tbar{position:absolute;left:50%;bottom:8px;width:44px;height:4px;margin-left:-22px;border-radius:2px;background:var(--p-l1,#7a95d6)}.pjdeco{position:absolute;inset:0;color:var(--p-l1,#7a95d6);opacity:.2;pointer-events:none}.pjdeco svg{width:100%;height:100%;display:block}.axs{display:none}.js .axs.on{display:block}@media(max-width:600px){.tiles{gap:10px;padding:10px;min-height:calc(100vh - 110px);grid-auto-rows:1fr}.tiles.ax{min-height:0;grid-auto-rows:auto}.tile{min-height:120px}.tile b{font-size:clamp(15px,4.6vw,20px);overflow-wrap:anywhere}.tiles.ax .tile{min-height:92px}.tiles.ax .tile b{font-size:13.5px}.top{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px;gap:5px;scrollbar-width:none}.top .tt{display:none}.top .tb{flex:none;min-height:38px;padding:6px 11px;font-size:13px;white-space:nowrap}.chips.vis{top:50px}}'+
-      '.intro{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}.intro section{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18)}.intro h4{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--p-l1,#7a95d6)}@media(max-width:700px){.intro{grid-template-columns:1fr}}'+
+      '.intro{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 14px}.intro section{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18)}.intro h4{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--p-l1,#7a95d6)}@media(max-width:700px){.intro{grid-template-columns:1fr}}'+
       '.part{max-width:1200px;margin:28px auto 0;padding:0 14px}.pt{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:12px 16px;border-radius:14px;background:linear-gradient(90deg,var(--p-d0,#0a1530),var(--p-d2,#143466));border-bottom:4px solid var(--p-ac,#ed1680);font-size:clamp(20px,3vw,28px)}'+
       '.fiche{margin:0 0 22px;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);break-inside:avoid}.fiche h3{margin:0 0 12px;font-size:clamp(18px,2.6vw,24px);color:var(--p-lt,#cfdcff)}'+
       '.bloc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start;margin-bottom:14px}.bloc.rt .sch{order:2}.bloc.rt{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.bloc.nos{grid-template-columns:1fr}'+
