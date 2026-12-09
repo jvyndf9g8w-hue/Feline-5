@@ -734,6 +734,8 @@ body.phone #pjHead .pjtabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scr
 body.phone #pjHead .pjtab{padding:7px 11px;font-size:12.5px;white-space:nowrap}
 #pjPage .pjintro{display:grid;grid-template-columns:1fr 1fr;gap:12px}#pjPage .pjic{padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2)}#pjPage .pjic h3{margin:0 0 8px;font:800 18px system-ui;text-transform:uppercase;color:var(--p-l1)}#pjPage .pjic .pjitt{min-height:200px}body.phone #pjPage .pjintro,body.wc #pjPage .pjintro{grid-template-columns:1fr}@media(max-width:700px){#pjPage .pjintro{grid-template-columns:1fr}}
 #pjHead .pjtab.pjback{background:rgba(255,255,255,.22);margin-left:6px}
+#pjPage .pjsubs2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.18)}#pjPage .pjsubs2 b{font:800 13px system-ui;text-transform:uppercase;letter-spacing:.04em;color:var(--p-l1);margin-right:4px}
+#pjPage .pjsubs2 .pjc{border:0;border-radius:12px;padding:9px 14px;font:700 13px system-ui;background:rgba(255,255,255,.14);color:#fff;white-space:nowrap;cursor:pointer}#pjPage .pjsubs2 .pjplus{background:transparent;border:1px dashed rgba(255,255,255,.55)}
 #ptHub,#beepPage{display:none;gap:12px;color:#fff}
 body.fwork #ptHub,body.gwork #beepPage{display:grid}
 body.fwork .wrap>*:not(#ptHub),body.gwork .wrap>*:not(#beepPage){display:none!important}
@@ -9126,6 +9128,12 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     var ei=$('#pjIi'),ep=$('#pjIp');ei.innerHTML=o.i||'';ep.innerHTML=o.p||'';
     ei.oninput=function(){o.i=ei.innerHTML;save2();};ep.oninput=function(){o.p=ep.innerHTML;save2();};
     $('#pjGo').onclick=function(){introOn=false;show();};
+    var sr=document.createElement('div');sr.className='pjsubs2';
+    var lb=document.createElement('b');lb.textContent='Développer :';sr.appendChild(lb);
+    L.forEach(function(x,i){if(x.ax!==f.ax)return;var a=document.createElement('button');a.type='button';a.className='pjc pjsub';a.textContent=x.sh||x.t;a.onclick=function(){ci=i;introOn=false;show();};sr.appendChild(a);});
+    var ad=document.createElement('button');ad.type='button';ad.className='pjc pjplus';ad.textContent='＋ Sous-chapitre';
+    ad.onclick=function(){var t=prompt('Titre du nouveau sous-chapitre :');if(!t||!t.trim())return;var ix=0;L.forEach(function(x,i){if(x.ax===f.ax)ix=i;});L.splice(ix+1,0,{id:nid(),t:t.trim(),ax:f.ax,sh:t.trim(),dg:[],blocs:[{s:null,t:''}]});ci=ix+1;introOn=false;save2();show();};
+    sr.appendChild(ad);box.appendChild(sr);
     window.scrollTo(0,0);
   }
   function show(keep){
