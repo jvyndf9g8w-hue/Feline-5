@@ -714,6 +714,26 @@ body.jwork #sessBanner{display:none!important}
 #pjPage .pjtiles:not(.pjaxt) .ht2{min-height:clamp(150px,calc((100vh - 160px)/2),460px)}#pjPage .pjtiles:not(.pjaxt){gap:12px}#pjHead .pjtab.pjhome{background:var(--p-ac);margin-right:6px}
 #pjPage .pjtiles:not(.pjaxt) .ht2{min-height:clamp(120px,calc((100vh - 200px)/3),280px)}#pjPage .pjtiles:not(.pjaxt){align-content:center;min-height:calc(100vh - 200px)}#pjPage .pjaxt .ht2{min-height:clamp(70px,10vh,92px)}#pjPage .pjtiles .ht2 .ti{width:clamp(40px,6vw,60px);height:clamp(40px,6vw,60px)}#pjPage .pjaxt .ht2 .ti{width:clamp(34px,4.5vw,46px);height:clamp(34px,4.5vw,46px)}
 #pjPage .pjdeco{position:absolute;inset:0;color:var(--p-l1);opacity:.2;pointer-events:none}#pjPage .pjdeco svg{width:100%;height:100%;display:block}#pjPage .pjtiles .ht2>*:not(.pjdeco){position:relative}#pjPage .pjtiles .ht2 .ti{position:relative}#pjPage .pjtiles .ht2 .tb{position:absolute}
+/* iPhone : accueil régulier + projet compact */
+body.phone.hwork .hgrid2{grid-auto-rows:clamp(60px,calc((100vh - 310px)/5),96px)!important}
+body.phone #pjPage .snav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;padding:8px 10px}
+body.phone #pjPage .snav strong{order:-2;flex:1 1 100%;font-size:15px;text-align:center;line-height:1.15;white-space:normal}
+body.phone #pjPage .snav .grow{display:none}
+body.phone #pjPage .snav .btn{min-height:36px;padding:0 9px;font-size:12px;white-space:nowrap;flex:1 1 auto;justify-content:center}
+body.phone #pjPage .pjtiles:not(.pjaxt){min-height:calc(100vh - 210px);align-content:stretch;grid-auto-rows:1fr;grid-template-columns:1fr 1fr;gap:10px;padding:0}
+body.phone #pjPage .pjtiles:not(.pjaxt) .ht2{min-height:110px}
+body.phone #pjPage .pjtiles .ht2 b{font-size:clamp(14px,4.2vw,18px);letter-spacing:0;overflow-wrap:anywhere}
+body.phone #pjPage .pjtiles .ht2 .ti{width:42px;height:42px}
+body.phone #pjPage .pjtiles .ht2{gap:10px;padding:8px 6px}
+body.phone #pjPage .pjaxt{gap:8px}
+body.phone #pjPage .pjaxt .ht2{min-height:84px;padding:8px 6px}
+body.phone #pjPage .pjaxt .ht2 b{font-size:13.5px;line-height:1.1}
+body.phone #pjPage .pjaxt .ht2 .ti{width:30px;height:30px}
+body.phone #pjPage .pjtiles .ht2 .tb{display:none}
+body.phone #pjHead .pjtabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+body.phone #pjHead .pjtab{padding:7px 11px;font-size:12.5px;white-space:nowrap}
+#pjPage .pjintro{display:grid;grid-template-columns:1fr 1fr;gap:12px}#pjPage .pjic{padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2)}#pjPage .pjic h3{margin:0 0 8px;font:800 18px system-ui;text-transform:uppercase;color:var(--p-l1)}#pjPage .pjic .pjitt{min-height:200px}body.phone #pjPage .pjintro,body.wc #pjPage .pjintro{grid-template-columns:1fr}@media(max-width:700px){#pjPage .pjintro{grid-template-columns:1fr}}
+#pjHead .pjtab.pjback{background:rgba(255,255,255,.22);margin-left:6px}
 #ptHub,#beepPage{display:none;gap:12px;color:#fff}
 body.fwork #ptHub,body.gwork #beepPage{display:grid}
 body.fwork .wrap>*:not(#ptHub),body.gwork .wrap>*:not(#beepPage){display:none!important}
@@ -8897,7 +8917,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     '<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice"><path d="M-4 30c50 6 90 30 120 80" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><circle cx="150" cy="40" r="34" fill="none" stroke="currentColor" stroke-width="6"/><path d="M124 22c14 14 34 22 52 20M130 58c16 4 30 2 44-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>'
   ];
   function deco(k){return '<span class="pjdeco">'+DECO[k%DECO.length]+'</span>';}
-  var KEY2='hb-pj-v3',PJ=null,part=null,ci=0,axSel=null;
+  var KEY2='hb-pj-v3',PJ=null,part=null,ci=0,axSel=null,introOn=false;
   function nid(){return 'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
   function byT(t){var r=null;F.forEach(function(f){if(f.t===t)r=f;});return r;}
   function cut(h,m){var i=h.indexOf(m);return i<0?[h,'']:[h.slice(0,i),h.slice(i)];}
@@ -8957,10 +8977,16 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   function lib(){try{return window.__tacLib?window.__tacLib():[];}catch(_){return [];}}
   function thumbOf(e){try{var A=window.__tacAnim?window.__tacAnim(e):null;if(A)return A.svg;return window.__tacThumb?window.__tacThumb(e):null;}catch(_){return null;}}
   function zoomNode(n){var o=$('#pjZoom');o.innerHTML='';o.appendChild(n.cloneNode(true));o.hidden=false;}
+  function goBack(){
+    if(axSel===null){part=null;index();return;}
+    if(introOn||part==='Présentation'){axSel=null;introOn=false;show();return;}
+    introOn=true;show();
+  }
   function tabsRow(k){
     var r=document.createElement('div');r.className='pjr pjtabs';
-    var hb=document.createElement('button');hb.type='button';hb.className='pjtab pjhome';hb.textContent='🏠 Accueil projet';hb.onclick=function(){part=null;axSel=null;ci=0;show();};r.appendChild(hb);
-    PARTS.forEach(function(P,i){var b=document.createElement('button');b.type='button';b.className='pjtab'+(i===k?' on':'');b.textContent=P[0];b.onclick=function(){part=P[0];ci=0;axSel=null;show();};r.appendChild(b);});
+    var hb=document.createElement('button');hb.type='button';hb.className='pjtab pjhome';hb.textContent='🏠 Accueil projet';hb.onclick=function(){part=null;axSel=null;introOn=false;ci=0;show();};r.appendChild(hb);
+    PARTS.forEach(function(P,i){var b=document.createElement('button');b.type='button';b.className='pjtab'+(i===k?' on':'');b.textContent=P[0];b.onclick=function(){part=P[0];ci=0;axSel=null;introOn=false;show();};r.appendChild(b);});
+    var bk=document.createElement('button');bk.type='button';bk.className='pjtab pjback';bk.textContent='‹ Retour';bk.onclick=goBack;r.appendChild(bk);
     return r;
   }
   function index(){
@@ -8985,7 +9011,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     var AX=axes();
     Array.prototype.forEach.call(document.querySelectorAll('#pjBody .pjtile'),function(b){b.onclick=function(e){e.preventDefault();var d=b.getAttribute('data-a');
       if(d==='new'){var n=prompt('Nom du nouvel axe :');if(!n||!n.trim())return;list().push({id:nid(),t:n.trim(),ax:n.trim(),sh:n.trim(),dg:[],blocs:[{s:null,t:''}]});save2();axisIndex();return;}
-      var a=AX[+d],n0=0;list().forEach(function(f,i){if(f.ax===a&&!n0)n0=i+1;});ci=Math.max(0,n0-1);axSel=a;show();};});
+      var a=AX[+d],n0=0;list().forEach(function(f,i){if(f.ax===a&&!n0)n0=i+1;});ci=Math.max(0,n0-1);axSel=a;introOn=true;show();};});
     window.scrollTo(0,0);
   }
   function axes(){var o=[];list().forEach(function(f){if(o.indexOf(f.ax)<0)o.push(f.ax);});return o;}
@@ -8994,13 +9020,13 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     var cur=list()[ci],ax=cur?cur.ax:null,AX=axes();
     hd.appendChild(tabsRow(PARTS.map(function(P){return P[0];}).indexOf(part)));
     var r1=document.createElement('div');r1.className='pjr';
-    AX.forEach(function(a){var x=document.createElement('button');x.type='button';x.className='pjc pjax'+(a===ax?' on':'');x.textContent=a;x.onclick=function(){var n=0;list().forEach(function(f,i){if(f.ax===a&&!n&&i>=0)n=i+1;});ci=Math.max(0,n-1);show();};r1.appendChild(x);});
-    var nax=document.createElement('button');nax.type='button';nax.className='pjc pjplus';nax.textContent='＋ Axe';nax.onclick=function(){var n=prompt('Nom du nouvel axe :');if(!n||!n.trim())return;list().push({id:nid(),t:n.trim(),ax:n.trim(),sh:n.trim(),dg:[],blocs:[{s:null,t:''}]});ci=list().length-1;save2();show();};r1.appendChild(nax);
-    hd.appendChild(r1);
+    AX.forEach(function(a){var x=document.createElement('button');x.type='button';x.className='pjc pjax'+(a===ax?' on':'');x.textContent=a;x.onclick=function(){var n=0;list().forEach(function(f,i){if(f.ax===a&&!n&&i>=0)n=i+1;});ci=Math.max(0,n-1);introOn=true;show();};r1.appendChild(x);});
+    var nax=document.createElement('button');nax.type='button';nax.className='pjc pjplus';nax.textContent='＋ Axe';nax.onclick=function(){var n=prompt('Nom du nouvel axe :');if(!n||!n.trim())return;list().push({id:nid(),t:n.trim(),ax:n.trim(),sh:n.trim(),dg:[],blocs:[{s:null,t:''}]});ci=list().length-1;introOn=true;save2();show();};r1.appendChild(nax);
     var r2=document.createElement('div');r2.className='pjr pjr2';
-    var nIn=list().filter(function(f){return f.ax===ax;}).length;list().forEach(function(f,i){if(f.ax!==ax||nIn<2)return;var a=document.createElement('button');a.type='button';a.className='pjc pjsub'+(i===ci?' on':'');a.setAttribute('data-i',i);a.textContent=f.sh||f.t;a.onclick=function(){ci=i;show();};r2.appendChild(a);});
+    var nIn=list().filter(function(f){return f.ax===ax;}).length;list().forEach(function(f,i){if(f.ax!==ax||nIn<2)return;var a=document.createElement('button');a.type='button';a.className='pjc pjsub'+(i===ci?' on':'');a.setAttribute('data-i',i);a.textContent=f.sh||f.t;a.onclick=function(){ci=i;introOn=false;show();};r2.appendChild(a);});
     var ad=document.createElement('button');ad.type='button';ad.className='pjc pjplus';ad.textContent='＋ Sous-chapitre';ad.onclick=function(){var t=prompt('Titre du nouveau sous-chapitre :');if(!t||!t.trim())return;var cf=list()[ci],ax2=prompt('Axe de ce sous-chapitre (laisse tel quel pour garder l’axe actuel) :',cf?cf.ax:'Général');if(ax2===null)return;list().push({id:nid(),t:t.trim(),ax:(ax2.trim()||(cf?cf.ax:'Général')),sh:t.trim(),dg:[],blocs:[{s:null,t:''}]});ci=list().length-1;save2();show();};
-    r2.appendChild(ad);hd.appendChild(r2);
+    r2.appendChild(ad);if(!introOn)hd.appendChild(r2);
+    if(introOn){Array.prototype.forEach.call(hd.querySelectorAll('.pjsub.on'),function(n){n.classList.remove('on');});}
     var on=hd.querySelector('.pjsub.on');if(on&&on.scrollIntoView){try{on.scrollIntoView({block:'nearest',inline:'center'});}catch(_){}}
   }
   function picker(cb){
@@ -9092,9 +9118,20 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     });
     w.appendChild(g);host.appendChild(w);
   }
+  function introPage(){
+    var L=list(),f=L[ci];heads();var box=$('#pjBody');
+    var D=PJ.intro||(PJ.intro={}),k=part+'|'+f.ax,o=D[k]||(D[k]={i:'',p:''});
+    var subs=L.filter(function(x){return x.ax===f.ax;});
+    box.innerHTML='<div class="pjttl"><span class="pjar"></span><h2>'+esc(f.ax)+'</h2></div><div class="pjintro"><section class="pjic"><h3>Intention</h3><div class="pjitt" id="pjIi" contenteditable="true" data-ph="Écris ici l’intention : ce que l’équipe cherche à obtenir…"></div></section><section class="pjic"><h3>Principes</h3><div class="pjitt" id="pjIp" contenteditable="true" data-ph="Écris ici les principes de jeu : règles, repères, consignes clés…"></div></section></div><div class="pjnav"><button type="button" id="pjGo">Voir les schémas et le détail ›</button></div>';
+    var ei=$('#pjIi'),ep=$('#pjIp');ei.innerHTML=o.i||'';ep.innerHTML=o.p||'';
+    ei.oninput=function(){o.i=ei.innerHTML;save2();};ep.oninput=function(){o.p=ep.innerHTML;save2();};
+    $('#pjGo').onclick=function(){introOn=false;show();};
+    window.scrollTo(0,0);
+  }
   function show(keep){
     if(!part){index();return;}
     if(axSel===null){axisIndex();return;}
+    if(introOn&&part!=='Présentation'&&list().length){introPage();return;}
     var L=list();if(ci>=L.length)ci=Math.max(0,L.length-1);
     heads();var box=$('#pjBody');
     var f=L[ci];
@@ -9107,9 +9144,9 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
     $('#pjR').onclick=function(){if(ci<L.length-1){L.splice(ci+1,0,L.splice(ci,1)[0]);ci++;save2();show(true);}};
     $('#pjDel').onclick=function(){if(confirm('Supprimer le sous-chapitre « '+f.t+' » et son contenu ?')){L.splice(ci,1);save2();show();}};
     var nav=document.createElement('div');nav.className='pjnav';
-    nav.innerHTML='<button type="button" id="pjPrev">‹ '+(ci>0?'Précédent':'Sommaire')+'</button><span>'+part+' · '+(ci+1)+' / '+L.length+'</span><button type="button" id="pjNext">'+(ci<L.length-1?'Suivant ›':'Sommaire ›')+'</button>';
+    nav.innerHTML='<button type="button" id="pjPrev">‹ '+((ci>0&&(L[ci-1].ax===f.ax||part==='Présentation'))?'Précédent':(part==='Présentation'?'Sommaire':'Intention'))+'</button><span>'+part+' · '+(ci+1)+' / '+L.length+'</span><button type="button" id="pjNext">'+(ci<L.length-1?'Suivant ›':'Sommaire ›')+'</button>';
     box.appendChild(nav);
-    $('#pjPrev').onclick=function(){if(ci>0){ci--;show();}else index();window.scrollTo(0,0);};
+    $('#pjPrev').onclick=function(){if(ci>0&&(L[ci-1].ax===f.ax||part==='Présentation')){ci--;show();}else if(part==='Présentation'){index();}else{introOn=true;show();}window.scrollTo(0,0);};
     $('#pjNext').onclick=function(){if(ci<L.length-1){ci++;show();}else index();window.scrollTo(0,0);};
     var ib=$('#pjIdx');if(ib)ib.hidden=false;
     if(!keep)window.scrollTo(0,0);
@@ -9148,6 +9185,8 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
       h+='<section class="part" data-k="'+k+'"><h2 class="pt"><span class="ar"></span>'+(k+1)+'. '+P[0]+'</h2>';
       PJ.parts[P[0]].forEach(function(f,i){
         h+='<article class="fiche" data-k="'+k+'" data-i="'+i+'"><h3>'+esc(f.t)+'</h3>';
+        var Li=PJ.parts[P[0]],firstOfAx=(i===0||Li[i-1].ax!==f.ax),io=(PJ.intro||{})[P[0]+'|'+f.ax]||{i:'',p:''};
+        if(P[0]!=='Présentation'&&firstOfAx&&((io.i||'').replace(/<[^>]*>|&nbsp;|\s/g,'')||(io.p||'').replace(/<[^>]*>|&nbsp;|\s/g,''))){h+='<div class="intro"><section><h4>Intention</h4><div>'+(io.i||'')+'</div></section><section><h4>Principes</h4><div>'+(io.p||'')+'</div></section></div>';}
         if(f.dg&&f.dg.length){h+='<div class="typ">'+f.dg.map(function(d,n){return '<figure>'+render(d,/^F;/.test(d)?'F':'H')+'<span class="num">'+(n+1)+'</span></figure>';}).join('')+'</div>';}
         f.blocs.forEach(function(b){
           var hasS=b.s&&ENT[b.s];
@@ -9166,7 +9205,8 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
       '.hero{display:flex;gap:16px;align-items:center;margin:16px auto;max-width:1200px;padding:20px;border-radius:16px;background:linear-gradient(100deg,var(--p-d0,#0a1530),var(--p-d2,#143466));border-bottom:4px solid var(--p-ac,#ed1680)}.hero h1{margin:0;font-size:clamp(22px,4vw,38px);font-style:italic;text-transform:uppercase}.hero p{margin:4px 0 0;opacity:.85}'+
       '.ar{width:40px;height:24px;background:#fff;flex:none;clip-path:polygon(0 28%,60% 28%,60% 0,100% 50%,60% 100%,60% 72%,0 72%)}'+
       '.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:1200px;margin:0 auto;padding:0 14px}.card{position:relative;padding:16px;border-radius:16px;background:linear-gradient(160deg,var(--p-d3,#1c3f8c),var(--p-d2,#143466));border:1px solid rgba(255,255,255,.2)}.card h2{margin:0 0 4px;font-style:italic;text-transform:uppercase}.card h2 a{color:#fff;text-decoration:none}.card p{margin:0 0 8px;opacity:.85;font-size:14px}.card ul{margin:0;padding-left:18px;font-size:14px}.card li a{color:var(--p-lt,#cfdcff)}.n{position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--p-ac,#ed1680);display:grid;place-items:center;font-weight:800}'+
-      '.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1200px;margin:0 auto;padding:14px;align-content:center;min-height:calc(100vh - 150px)}.tiles.ax{min-height:0;align-content:start}.tile{position:relative;overflow:hidden;display:grid;justify-items:center;align-content:center;gap:10px;min-height:clamp(120px,calc((100vh - 220px)/3),280px);border-radius:18px;border:1px solid rgba(255,255,255,.22);background:linear-gradient(160deg,var(--p-d3,#1c3f8c),var(--p-d2,#143466));color:#fff;text-align:center;cursor:pointer;font:inherit}.tiles.ax .tile{min-height:clamp(80px,12vh,110px)}.tile .ti{position:relative;width:clamp(44px,7vw,64px);height:clamp(44px,7vw,64px);color:var(--p-l1,#7a95d6)}.tiles.ax .ti{width:clamp(34px,5vw,46px);height:clamp(34px,5vw,46px)}.tile .ti svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.tile b{position:relative;font-size:clamp(20px,3.4vw,30px);font-style:italic;font-weight:800;text-transform:uppercase;line-height:1.05;padding:0 10px}.tiles.ax .tile b{font-size:clamp(15px,2.2vw,22px)}.tile .tbar{position:absolute;left:50%;bottom:8px;width:44px;height:4px;margin-left:-22px;border-radius:2px;background:var(--p-l1,#7a95d6)}.pjdeco{position:absolute;inset:0;color:var(--p-l1,#7a95d6);opacity:.2;pointer-events:none}.pjdeco svg{width:100%;height:100%;display:block}.axs{display:none}.js .axs.on{display:block}@media(max-width:600px){.tiles{grid-template-columns:1fr;min-height:0}}'+
+      '.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1200px;margin:0 auto;padding:14px;align-content:center;min-height:calc(100vh - 150px)}.tiles.ax{min-height:0;align-content:start}.tile{position:relative;overflow:hidden;display:grid;justify-items:center;align-content:center;gap:10px;min-height:clamp(120px,calc((100vh - 220px)/3),280px);border-radius:18px;border:1px solid rgba(255,255,255,.22);background:linear-gradient(160deg,var(--p-d3,#1c3f8c),var(--p-d2,#143466));color:#fff;text-align:center;cursor:pointer;font:inherit}.tiles.ax .tile{min-height:clamp(80px,12vh,110px)}.tile .ti{position:relative;width:clamp(44px,7vw,64px);height:clamp(44px,7vw,64px);color:var(--p-l1,#7a95d6)}.tiles.ax .ti{width:clamp(34px,5vw,46px);height:clamp(34px,5vw,46px)}.tile .ti svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.tile b{position:relative;font-size:clamp(20px,3.4vw,30px);font-style:italic;font-weight:800;text-transform:uppercase;line-height:1.05;padding:0 10px}.tiles.ax .tile b{font-size:clamp(15px,2.2vw,22px)}.tile .tbar{position:absolute;left:50%;bottom:8px;width:44px;height:4px;margin-left:-22px;border-radius:2px;background:var(--p-l1,#7a95d6)}.pjdeco{position:absolute;inset:0;color:var(--p-l1,#7a95d6);opacity:.2;pointer-events:none}.pjdeco svg{width:100%;height:100%;display:block}.axs{display:none}.js .axs.on{display:block}@media(max-width:600px){.tiles{gap:10px;padding:10px;min-height:calc(100vh - 110px);grid-auto-rows:1fr}.tiles.ax{min-height:0;grid-auto-rows:auto}.tile{min-height:120px}.tile b{font-size:clamp(15px,4.6vw,20px);overflow-wrap:anywhere}.tiles.ax .tile{min-height:92px}.tiles.ax .tile b{font-size:13.5px}.top{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px;gap:5px;scrollbar-width:none}.top .tt{display:none}.top .tb{flex:none;min-height:38px;padding:6px 11px;font-size:13px;white-space:nowrap}.chips.vis{top:50px}}'+
+      '.intro{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}.intro section{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18)}.intro h4{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--p-l1,#7a95d6)}@media(max-width:700px){.intro{grid-template-columns:1fr}}'+
       '.part{max-width:1200px;margin:28px auto 0;padding:0 14px}.pt{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:12px 16px;border-radius:14px;background:linear-gradient(90deg,var(--p-d0,#0a1530),var(--p-d2,#143466));border-bottom:4px solid var(--p-ac,#ed1680);font-size:clamp(20px,3vw,28px)}'+
       '.fiche{margin:0 0 22px;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);break-inside:avoid}.fiche h3{margin:0 0 12px;font-size:clamp(18px,2.6vw,24px);color:var(--p-lt,#cfdcff)}'+
       '.bloc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start;margin-bottom:14px}.bloc.rt .sch{order:2}.bloc.rt{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.bloc.nos{grid-template-columns:1fr}'+
@@ -9211,7 +9251,7 @@ hint("Glisse une joueuse ou le ballon. « + Étape » copie la position actuelle
   window.__pjShow=function(){
     var on=/^#page=projet/.test(location.hash||'');
     if(!on){wasOn=false;return;}
-    if(!wasOn){wasOn=true;part=null;axSel=null;}
+    if(!wasOn){wasOn=true;part=null;axSel=null;introOn=false;}
     show(true);
   };
   var z=$('#pjZoom');if(z)z.onclick=function(){z.hidden=true;};
